@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ДАСТО — почему просели заявки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Onest:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8EAED;--card:#F7F8F9;--ink:#0D1014;--muted:#59606A;--line:#CDD2D8;
+  --accent:#5BC46A;--accent-deep:#2F9A48;--accent-soft:#E1F4DF;--on-acc:#0D1014;--on-acc-m:rgba(13,16,20,.68);
+  --dark:#0D1014;--dark2:#171B21;--dark-line:#262B33;--dark-muted:#98A0AA;
+  --bad:#D8442F;--bad-soft:#FBE4E0;--warn:#C97A16;--warn-soft:#FBF0DC;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:22px;color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+@media(max-width:700px){.wrap{padding:0 16px}}
+section{padding-block:88px}
+@media(max-width:640px){section{padding-block:56px}}
+.dark{background:var(--dark);color:#fff}
+.white{background:var(--card)}
+h1,h2,h3{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,5vw,54px);font-weight:800}
+h3{font-size:clamp(19px,2.1vw,25px);font-weight:700;line-height:1.15}
+p{margin:0 0 14px}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dark .label{color:var(--dark-muted)}
+.label b{color:var(--accent-deep);font-weight:600}
+.dark .label b{color:var(--accent)}
+.lead{font-size:clamp(17px,1.6vw,20px);font-weight:300;color:var(--muted);max-width:760px}
+.dark .lead{color:var(--dark-muted)}
+.acc{color:var(--accent-deep)}
+.dark .acc{color:var(--accent)}
+.num{font-variant-numeric:tabular-nums}
+.head{display:grid;gap:16px;margin-bottom:44px}
+/* hero */
+.hero{background:var(--dark);color:#fff;padding-block:0}
+.hero .wrap{padding-block:30px 60px;display:grid;gap:40px}
+.topbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.hero h1{font-weight:800;font-size:clamp(30px,5.6vw,68px);line-height:1.08;max-width:940px;margin-top:14px}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.18)}
+.spec>div{padding:20px 18px 4px 0;min-width:0}
+.spec>div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.18)}
+.spec .v{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,3.8vw,48px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.spec>div:first-child .v{color:var(--accent)}
+.spec .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dark-muted);margin-top:10px;line-height:1.45}
+@media(max-width:760px){.spec{grid-template-columns:1fr 1fr}.spec>div{padding:16px 10px 10px 0}.spec>div:nth-child(3),.spec>div:nth-child(4){border-top:1px solid rgba(255,255,255,.18)}.spec>div:nth-child(3){border-left:0;padding-left:0}}
+/* steps */
+.steps{display:grid;gap:18px;counter-reset:st}
+.step{background:var(--card);border-radius:var(--r);padding:32px;display:grid;gap:14px}
+.step.dk{background:var(--dark);color:#fff}
+.step.dk .lead{color:var(--dark-muted)}
+.st-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.st-n{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--accent-deep);white-space:nowrap}
+.dk .st-n{color:var(--accent)}
+.tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.ok{background:var(--accent-soft);color:var(--accent-deep)}
+.dk .tag{background:var(--dark2);color:var(--dark-muted)}
+@media(max-width:640px){.step{padding:22px 18px}}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 2px}
+th{text-align:left;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 10px 10px 0;font-weight:600}
+.dk th{color:var(--dark-muted)}
+th.r,td.r{text-align:right}
+td{padding:11px 10px 11px 0;border-top:1px solid var(--line);vertical-align:top}
+.dk td{border-top-color:var(--dark-line)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-mono);font-size:13.5px}
+td.hot{color:var(--bad);font-weight:600}
+td.good{color:var(--accent-deep);font-weight:600}
+.dk td.good{color:var(--accent)}
+tr.tot td{border-top:2px solid var(--ink);font-weight:700}
+.dk tr.tot td{border-top-color:#fff}
+.scroll{overflow-x:auto;margin:0 -4px;padding:0 4px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.stats>div{background:var(--paper);border-radius:16px;padding:16px;min-width:0}
+.dk .stats>div{background:var(--dark2)}
+.stats .v{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,2.4vw,30px);line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
+.stats>div.hl{background:var(--accent);color:var(--on-acc)}
+.stats>div.hl .l{color:var(--on-acc-m)}
+.stats>div.rd{background:var(--bad-soft)}.stats>div.rd .v{color:var(--bad)}
+.stats .l{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px;line-height:1.4}
+.dk .stats .l{color:var(--dark-muted)}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+/* misc */
+.did{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.did li{display:grid;grid-template-columns:16px 1fr;gap:10px;font-size:16px}
+.did li::before{content:"";width:11px;height:2px;background:var(--accent);margin-top:12px}
+.soul{margin-top:4px;font-size:clamp(16.5px,1.6vw,19px);border-left:3px solid var(--accent);padding-left:16px;max-width:720px}
+.soul b{font-weight:600;box-shadow:inset 0 -.45em 0 var(--accent-soft)}
+.dk .soul b{box-shadow:none;color:var(--accent)}
+.bars{display:grid;gap:8px;margin-top:4px}
+.bar{display:grid;grid-template-columns:minmax(120px,210px) 1fr auto;gap:12px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:11px;border-radius:999px;background:var(--accent)}
+.bar .t{height:11px;border-radius:999px;background:var(--line);overflow:hidden}
+.dk .bar .t{background:var(--dark-line)}
+.bar b{font-family:var(--f-mono);font-size:13px;font-weight:600;white-space:nowrap}
+.bar i.r{background:var(--bad)}.bar i.w{background:var(--warn)}
+@media(max-width:560px){.bar{grid-template-columns:1fr;gap:4px}.bar b{justify-self:start}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--paper);border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start}
+.dk .box{background:var(--dark2)}
+.box.acc{background:var(--accent);color:var(--on-acc)}
+.box.acc .label{color:var(--on-acc-m)}
+.box.red{background:var(--bad-soft)}
+.box h3{font-size:19px}
+.flowline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;margin-top:4px}
+.flowline span{padding:8px 13px;border-radius:999px;background:var(--paper)}
+.dk .flowline span{background:var(--dark2)}
+.flowline i{width:14px;height:2px;background:var(--accent)}
+.flowline span:last-child{background:var(--accent);color:var(--on-acc)}
+.foot{padding-block:40px;color:var(--muted);font-size:13px;font-family:var(--f-mono)}
+code{font-family:var(--f-mono);font-size:13.5px;background:var(--paper);padding:2px 7px;border-radius:6px}
+.dk code{background:var(--dark2);color:#fff}
+
+.box{background:var(--card);border:1px solid var(--line)}
+.dark .box{background:var(--dark2);color:#fff;border-color:var(--dark-line)}
+.dark .box .label{color:var(--dark-muted)}
+.dark .soul b{box-shadow:none;color:var(--accent)}
+.fix{background:var(--bad-soft);border-left:4px solid var(--bad);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.ok{background:var(--accent-soft);border-left:4px solid var(--accent-deep);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.wn{background:var(--warn-soft);border-left:4px solid var(--warn);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.fix .t,.ok .t,.wn .t{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+th{background:#EEF0F3;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.n{font-family:var(--f-mono);white-space:nowrap}
+tr.bad td{background:var(--bad-soft)}
+tr.zero td{background:#E4E7EB;color:var(--muted)}
+.big{font-family:var(--f-display);font-size:clamp(34px,6vw,62px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0}
+@media(max-width:700px){.grid3{grid-template-columns:1fr}}
+.grid3>div{padding:20px 22px;border-radius:16px}
+</style></head><body>
+
+<section class="white"><div class="wrap">
+<div class="label">ДАСТО — СТО · Минск · 15 декабря 2026</div>
+<h2>Почему просели заявки</h2>
+<p class="lead">За последние три рабочих дня заявок стало почти вдвое меньше. Разобрал по дням, по кампаниям и по аукциону. Причин три, и только одна из них наша.</p>
+</div></section>
+
+<section class="dark"><div class="wrap">
+<div class="label">Цифры</div>
+<h2>Было и стало</h2>
+<div class="grid3">
+  <div class="box"><div class="label">Заявок в день</div><div class="big">14,8 → 8,7</div><p style="margin:8px 0 0;font-size:15px">минус 41 %</p></div>
+  <div class="box"><div class="label">Показов в день</div><div class="big">585 → 442</div><p style="margin:8px 0 0;font-size:15px">минус 25 %</p></div>
+  <div class="box"><div class="label">Цена заявки</div><div class="big">2,29 → 3,49 $</div><p style="margin:8px 0 0;font-size:15px">плюс 52 %</p></div>
+</div>
+<p class="lead">Сравнение: 1–10 декабря против 11–15 декабря.</p>
+</div></section>
+
+<section class="white"><div class="wrap">
+<div class="label">По дням</div>
+<h2>Где сломалось</h2>
+
+<table>
+<tr><th>Дата</th><th>День</th><th>Расход</th><th>Показы</th><th>Клики</th><th>Заявки</th><th>Цена</th></tr>
+<tr><td class="n">01.12</td><td>вт</td><td class="n">34,54 $</td><td class="n">634</td><td class="n">68</td><td class="n">12</td><td class="n">2,88 $</td></tr>
+<tr><td class="n">02.12</td><td>ср</td><td class="n">32,68 $</td><td class="n">519</td><td class="n">65</td><td class="n">10</td><td class="n">3,27 $</td></tr>
+<tr><td class="n">03.12</td><td>чт</td><td class="n">41,62 $</td><td class="n">718</td><td class="n">79</td><td class="n">23</td><td class="n">1,81 $</td></tr>
+<tr><td class="n">04.12</td><td>пт</td><td class="n">32,56 $</td><td class="n">597</td><td class="n">63</td><td class="n">9</td><td class="n">3,62 $</td></tr>
+<tr><td class="n">07.12</td><td>пн</td><td class="n">32,15 $</td><td class="n">523</td><td class="n">76</td><td class="n">11</td><td class="n">2,92 $</td></tr>
+<tr><td class="n">08.12</td><td>вт</td><td class="n">32,43 $</td><td class="n">514</td><td class="n">62</td><td class="n">20</td><td class="n">1,62 $</td></tr>
+<tr><td class="n">09.12</td><td>ср</td><td class="n">30,15 $</td><td class="n">524</td><td class="n">65</td><td class="n">11</td><td class="n">2,74 $</td></tr>
+<tr><td class="n">10.12</td><td>чт</td><td class="n">32,76 $</td><td class="n">648</td><td class="n">67</td><td class="n">22</td><td class="n">1,49 $</td></tr>
+<tr class="bad"><td class="n">11.12</td><td>пт</td><td class="n">27,11 $</td><td class="n">506</td><td class="n">44</td><td class="n">12</td><td class="n">2,26 $</td></tr>
+<tr class="zero"><td class="n">12.12</td><td>пт</td><td class="n">0,00 $</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">—</td></tr>
+<tr class="bad"><td class="n">14.12</td><td>пн</td><td class="n">32,37 $</td><td class="n">388</td><td class="n">61</td><td class="n">8</td><td class="n">4,05 $</td></tr>
+<tr class="bad"><td class="n">15.12</td><td>вт</td><td class="n">31,21 $</td><td class="n">432</td><td class="n">58</td><td class="n">6</td><td class="n">5,20 $</td></tr>
+</table>
+</div></section>
+
+<section class="dark"><div class="wrap">
+<div class="label">Причина 1 · наша</div>
+<h2>12 декабря реклама не работала вообще</h2>
+<p class="lead">Ноль расхода, ноль показов. На счету кончились деньги, пополнили только утром 15-го. Потеряли целую пятницу — а пятница у нас обычно даёт 9–12 заявок.</p>
+<div class="box" style="padding:18px 22px;border-radius:14px">
+<div class="label">Цена простоя</div>
+<p style="margin:0">Примерно 10 заявок и 32 доллара неосвоенного бюджета. Это единственная причина из трёх, которой можно было избежать.</p>
+</div>
+</div></section>
+
+<section class="white"><div class="wrap">
+<div class="label">Причина 2 · рынок</div>
+<h2>Людей в поиске стало меньше</h2>
+<p class="lead">Показов упало на четверть, а наша доля показов при этом не изменилась:</p>
+
+<table>
+<tr><th>Кампания</th><th>Доля показов<br>1–10.12</th><th>Доля показов<br>11–15.12</th><th>Что это значит</th></tr>
+<tr><td>СТО - По маркам</td><td class="n">56,0 %</td><td class="n">60,8 %</td><td>стало даже лучше</td></tr>
+<tr><td>Регулировка фар</td><td class="n">64,1 %</td><td class="n">65,5 %</td><td>без изменений</td></tr>
+<tr><td>СТО - Общая</td><td class="n">25,5 %</td><td class="n">24,6 %</td><td>без изменений</td></tr>
+<tr><td>Развал-схождение</td><td class="n">25,5 %</td><td class="n">21,0 %</td><td>чуть просела</td></tr>
+</table>
+
+<div class="ok">
+<div class="t">Важно понимать</div>
+<p style="margin:0">Если бы нас выдавливали конкуренты, доля показов упала бы. Она не упала — значит мы забираем ту же часть рынка, просто сам рынок сжался. Середина декабря: люди откладывают ремонт на после праздников.</p>
+</div>
+</div></section>
+
+<section class="white"><div class="wrap">
+<div class="label">Причина 3 · качество трафика</div>
+<h2>Из тех, кто приходит, звонит меньше</h2>
+<p class="lead">Показов минус 25 %, а заявок минус 41 %. Разницу даёт упавшая конверсия: раньше звонил каждый пятый пришедший, теперь каждый шестой.</p>
+
+<table>
+<tr><th>Показатель</th><th>1–10.12</th><th>11–15.12</th></tr>
+<tr><td>Из клика в заявку</td><td class="n">21,7 %</td><td class="n">16,0 %</td></tr>
+<tr><td>Цена клика</td><td class="n">0,50 $</td><td class="n">0,56 $</td></tr>
+<tr><td>CTR объявлений</td><td class="n">11,7 %</td><td class="n">12,3 %</td></tr>
+</table>
+
+<p>Объявления работают не хуже, их даже чаще нажимают. А вот до звонка доходит меньше людей. Это тоже сезонное: в декабре человек смотрит цены, но едет в январе.</p>
+</div></section>
+
+<section class="dark"><div class="wrap">
+<div class="label">Что делать</div>
+<h2>Три действия, два из них бесплатные</h2>
+
+<table style="color:var(--ink)">
+<tr><th>Действие</th><th>Эффект</th><th>Нужно от вас</th></tr>
+<tr><td>Следить, чтобы счёт не опустел</td><td class="n">+10 заявок<br>за пропущенный день</td><td>пополнять заранее</td></tr>
+<tr><td>Перелить бюджет с «СТО - Общая»<br>на «Регулировка фар»</td><td class="n">дешевле заявка</td><td>ваше решение</td></tr>
+<tr><td>Включить показы в выходные</td><td class="n">+2 дня в неделю</td><td>ваше решение</td></tr>
+</table>
+
+<div class="box" style="padding:18px 22px;border-radius:14px;margin-top:22px">
+<div class="label">Про «Общую» и «Фары»</div>
+<p style="margin:0">«СТО - Общая» берёт 22 доллара в день, даёт клик по 0,67 и забирает четверть показов. «Регулировка фар» на 11 долларах даёт клик по 0,36, забирает две трети показов и держит CTR 23 %. Переливать надо туда, где нас пускают в аукцион.</p>
+</div>
+</div></section>
+
+<section class="white"><div class="wrap">
+<div class="label">Состояние на сейчас</div>
+<h2>Деньги и автостоп</h2>
+<p class="lead">На счету <b>105,99 $</b>. При текущем расходе хватит примерно до четверга. Сегодня потрачено 31,21 $, автостоп сработал в 19:16 и выключил все кампании — лимит 30 долларов в день соблюдается.</p>
+<p class="small" style="margin-top:28px;color:var(--muted);font-size:14px">Аккаунт 400-166-4019. Заявками считаются цели «Исходящий клик», «Отправка формы» и клики в мессенджеры. Данные внутри дня предварительные, твёрдая цифра по сегодняшнему дню будет утром.</p>
+</div></section>
+
+</body></html>

@@ -1,0 +1,207 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>АвтоБатя — план роста</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8EAED;--card:#F7F8F9;--ink:#0D1014;--muted:#59606A;--line:#CDD2D8;
+  --accent:#5BC46A;--accent-deep:#2F9A48;--accent-soft:#E1F4DF;--on-acc:#0D1014;--on-acc-m:rgba(13,16,20,.68);
+  --dark:#0D1014;--dark2:#171B21;--dark-line:#262B33;--dark-muted:#98A0AA;
+  --bad:#D8442F;--bad-soft:#FBE4E0;--warn:#C97A16;--warn-soft:#FBF0DC;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:22px;color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+@media(max-width:700px){.wrap{padding:0 16px}}
+section{padding-block:88px}
+@media(max-width:640px){section{padding-block:56px}}
+.dark{background:var(--dark);color:#fff}
+.white{background:var(--card)}
+h1,h2,h3{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,5vw,54px);font-weight:800}
+h3{font-size:clamp(19px,2.1vw,25px);font-weight:700;line-height:1.15}
+p{margin:0 0 14px}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dark .label{color:var(--dark-muted)}
+.label b{color:var(--accent-deep);font-weight:600}
+.dark .label b{color:var(--accent)}
+.lead{font-size:clamp(17px,1.6vw,20px);font-weight:300;color:var(--muted);max-width:760px}
+.dark .lead{color:var(--dark-muted)}
+.acc{color:var(--accent-deep)}
+.dark .acc{color:var(--accent)}
+.num{font-variant-numeric:tabular-nums}
+.head{display:grid;gap:16px;margin-bottom:44px}
+/* hero */
+.hero{background:var(--dark);color:#fff;padding-block:0}
+.hero .wrap{padding-block:30px 60px;display:grid;gap:40px}
+.topbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.hero h1{font-weight:800;font-size:clamp(30px,5.6vw,68px);line-height:1.08;max-width:940px;margin-top:14px}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.18)}
+.spec>div{padding:20px 18px 4px 0;min-width:0}
+.spec>div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.18)}
+.spec .v{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,3.8vw,48px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.spec>div:first-child .v{color:var(--accent)}
+.spec .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dark-muted);margin-top:10px;line-height:1.45}
+@media(max-width:760px){.spec{grid-template-columns:1fr 1fr}.spec>div{padding:16px 10px 10px 0}.spec>div:nth-child(3),.spec>div:nth-child(4){border-top:1px solid rgba(255,255,255,.18)}.spec>div:nth-child(3){border-left:0;padding-left:0}}
+/* steps */
+.steps{display:grid;gap:18px;counter-reset:st}
+.step{background:var(--card);border-radius:var(--r);padding:32px;display:grid;gap:14px}
+.step.dk{background:var(--dark);color:#fff}
+.step.dk .lead{color:var(--dark-muted)}
+.st-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.st-n{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--accent-deep);white-space:nowrap}
+.dk .st-n{color:var(--accent)}
+.tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.ok{background:var(--accent-soft);color:var(--accent-deep)}
+.dk .tag{background:var(--dark2);color:var(--dark-muted)}
+@media(max-width:640px){.step{padding:22px 18px}}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 2px}
+th{text-align:left;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 10px 10px 0;font-weight:600}
+.dk th{color:var(--dark-muted)}
+th.r,td.r{text-align:right}
+td{padding:11px 10px 11px 0;border-top:1px solid var(--line);vertical-align:top}
+.dk td{border-top-color:var(--dark-line)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-mono);font-size:13.5px}
+td.hot{color:var(--bad);font-weight:600}
+td.good{color:var(--accent-deep);font-weight:600}
+.dk td.good{color:var(--accent)}
+tr.tot td{border-top:2px solid var(--ink);font-weight:700}
+.dk tr.tot td{border-top-color:#fff}
+.scroll{overflow-x:auto;margin:0 -4px;padding:0 4px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.stats>div{background:var(--paper);border-radius:16px;padding:16px;min-width:0}
+.dk .stats>div{background:var(--dark2)}
+.stats .v{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,2.4vw,30px);line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
+.stats>div.hl{background:var(--accent);color:var(--on-acc)}
+.stats>div.hl .l{color:var(--on-acc-m)}
+.stats>div.rd{background:var(--bad-soft)}.stats>div.rd .v{color:var(--bad)}
+.stats .l{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px;line-height:1.4}
+.dk .stats .l{color:var(--dark-muted)}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+/* misc */
+.did{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.did li{display:grid;grid-template-columns:16px 1fr;gap:10px;font-size:16px}
+.did li::before{content:"";width:11px;height:2px;background:var(--accent);margin-top:12px}
+.soul{margin-top:4px;font-size:clamp(16.5px,1.6vw,19px);border-left:3px solid var(--accent);padding-left:16px;max-width:720px}
+.soul b{font-weight:600;box-shadow:inset 0 -.45em 0 var(--accent-soft)}
+.dk .soul b{box-shadow:none;color:var(--accent)}
+.bars{display:grid;gap:8px;margin-top:4px}
+.bar{display:grid;grid-template-columns:minmax(120px,210px) 1fr auto;gap:12px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:11px;border-radius:999px;background:var(--accent)}
+.bar .t{height:11px;border-radius:999px;background:var(--line);overflow:hidden}
+.dk .bar .t{background:var(--dark-line)}
+.bar b{font-family:var(--f-mono);font-size:13px;font-weight:600;white-space:nowrap}
+.bar i.r{background:var(--bad)}.bar i.w{background:var(--warn)}
+@media(max-width:560px){.bar{grid-template-columns:1fr;gap:4px}.bar b{justify-self:start}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--paper);border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start}
+.dk .box{background:var(--dark2)}
+.box.acc{background:var(--accent);color:var(--on-acc)}
+.box.acc .label{color:var(--on-acc-m)}
+.box.red{background:var(--bad-soft)}
+.box h3{font-size:19px}
+.flowline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;margin-top:4px}
+.flowline span{padding:8px 13px;border-radius:999px;background:var(--paper)}
+.dk .flowline span{background:var(--dark2)}
+.flowline i{width:14px;height:2px;background:var(--accent)}
+.flowline span:last-child{background:var(--accent);color:var(--on-acc)}
+.foot{padding-block:40px;color:var(--muted);font-size:13px;font-family:var(--f-mono)}
+code{font-family:var(--f-mono);font-size:13.5px;background:var(--paper);padding:2px 7px;border-radius:6px}
+.dk code{background:var(--dark2);color:#fff}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.leg{display:flex;gap:26px;font-size:13px;color:var(--muted);font-family:var(--f-mono);margin-top:10px}
+.leg i{display:inline-block;width:22px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px}
+.plain{background:var(--accent-soft);border-radius:16px;padding:16px 20px;font-size:15px;margin-top:18px;color:var(--ink)}
+</style></head><body>
+<header class="hero"><div class="wrap">
+<div class="topbar"><div class="label">АвтоБатя · Гомель</div><div class="label">14 декабря 2026</div></div>
+<h1>Заявки падают полгода.<br>Вот <span class="acc">откуда взять +82</span> в месяц.</h1>
+<p class="lead">Всё посчитано по вашему же кабинету. Ничего не выключаем — только добавляем то, чего сейчас нет.</p>
+<div class="spec">
+<div><div class="v">266</div><div class="k">заявок было<br>в июле</div></div>
+<div><div class="v">189</div><div class="k">стало<br>в ноябре</div></div>
+<div><div class="v">−29 %</div><div class="k">падение<br>за полгода</div></div>
+<div><div class="v">+82</div><div class="k">добираем<br>за 2 месяца</div></div>
+</div></div></header>
+<section class="white"><div class="wrap">
+<div class="head"><div class="label">Шаг 1 · что происходит</div><h2>Заявки идут вниз с июля</h2></div>
+<svg viewBox="0 0 980 330" style="width:100%;height:auto"><line x1="56" y1="276.0" x2="956" y2="276.0" stroke="var(--line)" stroke-width="1"/><text x="46" y="280.0" font-size="12" fill="var(--muted)" font-family="JetBrains Mono" text-anchor="end">0</text><line x1="56" y1="193.3" x2="956" y2="193.3" stroke="var(--line)" stroke-width="1"/><text x="46" y="197.3" font-size="12" fill="var(--muted)" font-family="JetBrains Mono" text-anchor="end">100</text><line x1="56" y1="110.7" x2="956" y2="110.7" stroke="var(--line)" stroke-width="1"/><text x="46" y="114.7" font-size="12" fill="var(--muted)" font-family="JetBrains Mono" text-anchor="end">200</text><line x1="56" y1="28.0" x2="956" y2="28.0" stroke="var(--line)" stroke-width="1"/><text x="46" y="32.0" font-size="12" fill="var(--muted)" font-family="JetBrains Mono" text-anchor="end">300</text><polyline fill="none" stroke="var(--bad)" stroke-width="3" points="56.0,98.3 156.0,55.8 256.0,80.1 356.0,124.6 456.0,125.2 556.0,119.9 656.0,158.6"/><polyline fill="none" stroke="var(--accent-deep)" stroke-width="3" stroke-dasharray="7 5" points="656.0,158.6 756.0,85.9 856.0,58.6 956.0,36.3"/><circle cx="56.0" cy="98.3" r="5" fill="var(--bad)"/><text x="56.0" y="84.3" font-size="13" font-weight="600" fill="var(--ink)" font-family="JetBrains Mono" text-anchor="middle">215</text><text x="56.0" y="308" font-size="12" fill="var(--muted)" font-family="Onest" text-anchor="middle">июнь</text><circle cx="156.0" cy="55.8" r="5" fill="var(--bad)"/><text x="156.0" y="41.8" font-size="13" font-weight="600" fill="var(--ink)" font-family="JetBrains Mono" text-anchor="middle">266</text><text x="156.0" y="308" font-size="12" fill="var(--muted)" font-family="Onest" text-anchor="middle">июль</text><circle cx="256.0" cy="80.1" r="5" fill="var(--bad)"/><text x="256.0" y="66.1" font-size="13" font-weight="600" fill="var(--ink)" font-family="JetBrains Mono" text-anchor="middle">237</text><text x="256.0" y="308" font-size="12" fill="var(--muted)" font-family="Onest" text-anchor="middle">август</text><circle cx="356.0" cy="124.6" r="5" fill="var(--bad)"/><text x="356.0" y="110.6" font-size="13" font-weight="600" fill="var(--ink)" font-family="JetBrains Mono" text-anchor="middle">183</text><text x="356.0" y="308" font-size="12" fill="var(--muted)" font-family="Onest" text-anchor="middle">сентябрь</text><circle cx="456.0" cy="125.2" r="5" fill="var(--bad)"/><text x="456.0" y="111.2" font-size="13" font-weight="600" fill="var(--ink)" font-family="JetBrains Mono" text-anchor="middle">182</text><text x="456.0" y="308" font-size="12" fill="var(--muted)" font-family="Onest" text-anchor="middle">октябрь</text><circle cx="556.0" cy="119.9" r="5" fill="var(--bad)"/><text x="556.0" y="105.9" font-size="13" font-weight="600" fill="var(--ink)" font-family="JetBrains Mono" text-anchor="middle">189</text><text x="556.0" y="308" font-size="12" fill="var(--muted)" font-family="Onest" text-anchor="middle">ноябрь</text><circle cx="656.0" cy="158.6" r="5" fill="var(--bad)"/><text x="656.0" y="144.6" font-size="13" font-weight="600" fill="var(--ink)" font-family="JetBrains Mono" text-anchor="middle">142</text><text x="656.0" y="308" font-size="12" fill="var(--muted)" font-family="Onest" text-anchor="middle">декабрь</text><circle cx="756.0" cy="85.9" r="5" fill="var(--accent-deep)"/><text x="756.0" y="71.9" font-size="13" font-weight="700" fill="var(--accent-deep)" font-family="JetBrains Mono" text-anchor="middle">230</text><text x="756.0" y="308" font-size="12" fill="var(--accent-deep)" font-family="Onest" text-anchor="middle" font-weight="600">+1 мес</text><circle cx="856.0" cy="58.6" r="5" fill="var(--accent-deep)"/><text x="856.0" y="44.6" font-size="13" font-weight="700" fill="var(--accent-deep)" font-family="JetBrains Mono" text-anchor="middle">263</text><text x="856.0" y="308" font-size="12" fill="var(--accent-deep)" font-family="Onest" text-anchor="middle" font-weight="600">+2 мес</text><circle cx="956.0" cy="36.3" r="5" fill="var(--accent-deep)"/><text x="956.0" y="22.3" font-size="13" font-weight="700" fill="var(--accent-deep)" font-family="JetBrains Mono" text-anchor="middle">290</text><text x="956.0" y="308" font-size="12" fill="var(--accent-deep)" font-family="Onest" text-anchor="middle" font-weight="600">+3 мес</text></svg>
+<div class="leg"><span><i style="background:var(--bad)"></i>факт</span><span><i style="background:var(--accent-deep)"></i>план</span></div>
+<p style="margin-top:22px">Бюджет почти не менялся — 460–570 $ в месяц. А заявок стало меньше на треть. <b>Декабрь идёт темпом 142</b> — это будет худший месяц.</p>
+</div></section>
+<section><div class="wrap">
+<div class="head"><div class="label">Шаг 2 · почему</div><h2>Работает пятая часть аккаунта</h2></div>
+<div class="stats">
+<div><div class="v">8</div><div class="l">кампаний<br>в аккаунте</div></div>
+<div class="hl"><div class="v">2</div><div class="l">из них<br>работают</div></div>
+<div><div class="v">11 229</div><div class="l">ключевых<br>слов собрано</div></div>
+<div class="hl"><div class="v">459</div><div class="l">работает<br>(это 4 %)</div></div>
+</div>
+<p style="margin-top:24px">Шесть кампаний стоят на паузе, в них 10 770 ключей. Я проверил историю — <b>эти ключи ни разу не показывались</b>. Их собрали и не запустили. То есть включить и сразу получить результат не выйдет, они пойдут как новые. Но работа по их сбору уже сделана.</p>
+<p style="margin-top:14px">Две работающие кампании закрывают четыре темы: тормоза, подвеска, диагностика, ТО. <b>Всё остальное, что вы делаете, не рекламируется вообще.</b></p>
+</div></section>
+<section class="dark"><div class="wrap">
+<div class="head"><div class="label">Шаг 3 · доказательство</div><h2>Темы без единого ключа уже дают заявки</h2>
+<p class="lead">Это ответ на вопрос «откуда ты знаешь». Запросы по этим темам просачиваются случайно, через общие ключи. Данные за 3 месяца.</p></div>
+<div class="scroll"><table>
+<tr><th>Тема</th><th class="r">Ключей в аккаунте</th><th class="r">Заявок за 3 мес</th><th class="r">Цена заявки</th></tr>
+<tr><td>Двигатель, замена масла</td><td class="num r hot">0</td><td class="num r">20,7</td><td class="num r good">1,34 $</td></tr>
+<tr><td>Коробка, сцепление</td><td class="num r hot">0</td><td class="num r">19,7</td><td class="num r good">1,18 $</td></tr>
+<tr><td>Рулевое</td><td class="num r hot">0</td><td class="num r">10,0</td><td class="num r">3,06 $</td></tr>
+<tr><td>Марки авто</td><td class="num r hot">0</td><td class="num r">6,7</td><td class="num r good">1,87 $</td></tr>
+<tr><td>Охлаждение, кондиционер</td><td class="num r hot">0</td><td class="num r">2,3</td><td class="num r good">1,91 $</td></tr>
+<tr class="tot"><td>Для сравнения: подвеска</td><td class="num r">188</td><td class="num r">58,7</td><td class="num r">2,03 $</td></tr>
+</table></div>
+<p class="soul" style="margin-top:26px">Заявки по коробке стоят <b>1,18 $</b> при вашей средней 2,54 $. И это без единого ключа, объявления и копейки бюджета. Если дать теме нормальную проработку, она вырастет кратно.</p>
+</div></section>
+<section class="white"><div class="wrap">
+<div class="head"><div class="label">Шаг 4 · план</div><h2>Откуда берутся +82 заявки</h2>
+<p class="lead">Семь направлений. Ни одно не требует трогать то, что уже работает.</p></div>
+<svg viewBox="0 0 980 472" style="width:100%;height:auto"><rect x="0" y="14" width="636" height="46" rx="12" fill="var(--accent-soft)"/><rect x="0" y="14" width="6" height="46" rx="3" fill="var(--accent-deep)"/><text x="20" y="36" font-size="15" font-weight="600" fill="var(--ink)" font-family="Onest">Марки авто</text><text x="20" y="52" font-size="11.5" fill="var(--muted)" font-family="Onest">ключи лежат в аккаунте, не включены</text><text x="618" y="44" font-size="19" font-weight="800" fill="var(--accent-deep)" font-family="Unbounded" text-anchor="end">+25</text><rect x="0" y="72" width="780" height="46" rx="12" fill="var(--accent-soft)"/><rect x="0" y="72" width="6" height="46" rx="3" fill="var(--accent-deep)"/><text x="20" y="94" font-size="15" font-weight="600" fill="var(--ink)" font-family="Onest">Яндекс.Директ</text><text x="20" y="110" font-size="11.5" fill="var(--muted)" font-family="Onest">площадки нет вообще</text><text x="762" y="102" font-size="19" font-weight="800" fill="var(--accent-deep)" font-family="Unbounded" text-anchor="end">+32</text><rect x="0" y="130" width="310" height="46" rx="12" fill="var(--accent-soft)"/><rect x="0" y="130" width="6" height="46" rx="3" fill="var(--accent-deep)"/><text x="20" y="152" font-size="15" font-weight="600" fill="var(--ink)" font-family="Onest">Двигатель и масло</text><text x="20" y="168" font-size="11.5" fill="var(--muted)" font-family="Onest">ни одного ключа</text><text x="292" y="160" font-size="19" font-weight="800" fill="var(--accent-deep)" font-family="Unbounded" text-anchor="end">+7</text><rect x="0" y="188" width="310" height="46" rx="12" fill="var(--accent-soft)"/><rect x="0" y="188" width="6" height="46" rx="3" fill="var(--accent-deep)"/><text x="20" y="210" font-size="15" font-weight="600" fill="var(--ink)" font-family="Onest">Коробка и сцепление</text><text x="20" y="226" font-size="11.5" fill="var(--muted)" font-family="Onest">ни одного ключа</text><text x="292" y="218" font-size="19" font-weight="800" fill="var(--accent-deep)" font-family="Unbounded" text-anchor="end">+7</text><rect x="0" y="246" width="310" height="46" rx="12" fill="var(--accent-soft)"/><rect x="0" y="246" width="6" height="46" rx="3" fill="var(--accent-deep)"/><text x="20" y="268" font-size="15" font-weight="600" fill="var(--ink)" font-family="Onest">Электрика</text><text x="20" y="284" font-size="11.5" fill="var(--muted)" font-family="Onest">ни одного ключа</text><text x="292" y="276" font-size="19" font-weight="800" fill="var(--accent-deep)" font-family="Unbounded" text-anchor="end">+5</text><rect x="0" y="304" width="310" height="46" rx="12" fill="var(--accent-soft)"/><rect x="0" y="304" width="6" height="46" rx="3" fill="var(--accent-deep)"/><text x="20" y="326" font-size="15" font-weight="600" fill="var(--ink)" font-family="Onest">Охлаждение и печка</text><text x="20" y="342" font-size="11.5" fill="var(--muted)" font-family="Onest">ни одного ключа</text><text x="292" y="334" font-size="19" font-weight="800" fill="var(--accent-deep)" font-family="Unbounded" text-anchor="end">+3</text><rect x="0" y="362" width="310" height="46" rx="12" fill="var(--accent-soft)"/><rect x="0" y="362" width="6" height="46" rx="3" fill="var(--accent-deep)"/><text x="20" y="384" font-size="15" font-weight="600" fill="var(--ink)" font-family="Onest">Рулевое</text><text x="20" y="400" font-size="11.5" fill="var(--muted)" font-family="Onest">ни одного ключа</text><text x="292" y="392" font-size="19" font-weight="800" fill="var(--accent-deep)" font-family="Unbounded" text-anchor="end">+3</text><line x1="0" y1="424" x2="800" y2="424" stroke="var(--line)" stroke-width="1"/><text x="20" y="454" font-size="16" font-weight="700" fill="var(--ink)" font-family="Onest">Всего добираем</text><text x="780" y="456" font-size="26" font-weight="800" fill="var(--accent-deep)" font-family="Unbounded" text-anchor="end">+82</text></svg>
+<div class="plain"><b>Откуда цифра по маркам.</b> У меня есть автосервис в Минске с такой же кампанией: 568 переходов в месяц, 266 $, каждый четвёртый переход становится заявкой. Гомель меньше Минска вчетверо — значит 142 перехода и 25 заявок. Ключи для этого у вас уже собраны, их надо только включить и настроить.</div>
+</div></section>
+<section><div class="wrap">
+<div class="head"><div class="label">Шаг 5 · деньги</div><h2>Сколько это в выручке</h2>
+<p class="lead">Считаю по вашим цифрам: средний чек 300 BYN, доезжает половина записавшихся.</p></div>
+<div class="scroll"><table>
+<tr><th>Когда</th><th>Что запускаем</th><th class="r">Бюджет</th><th class="r">Заявок</th><th class="r">Клиентов</th><th class="r">Выручка</th></tr>
+<tr><td>сейчас</td><td>две кампании</td><td class="num r">461 $</td><td class="num r">181</td><td class="num r">90</td><td class="num r">8 978 $</td></tr>
+<tr><td>месяц 1</td><td>марки, двигатель, коробка</td><td class="num r">600 $</td><td class="num r good">230</td><td class="num r">115</td><td class="num r">11 408 $</td></tr>
+<tr><td>месяц 2</td><td>электрика, рулевое, Яндекс</td><td class="num r">721 $</td><td class="num r good">263</td><td class="num r">131</td><td class="num r">13 043 $</td></tr>
+<tr class="tot"><td>месяц 3</td><td>карты, выдача, добор показов</td><td class="num r">780 $</td><td class="num r">290</td><td class="num r">145</td><td class="num r">14 384 $</td></tr>
+</table></div>
+<p style="margin-top:20px">Выручка растёт на <b>5 406 $ в месяц</b>. Бюджет при этом вырастает на 319 $, моя работа стоит 700 $. Вместе это 19 % от прироста.</p>
+<p style="margin-top:14px">Сайт на старте не трогаем — он работает, ломать нечего. Правки, карты и выдача идут с третьего месяца, когда реклама уже приносит.</p>
+</div></section>
+<section class="dark"><div class="wrap">
+<div class="head"><div class="label">Шаг 6 · условия</div><h2>Как работаем</h2></div>
+<p class="lead">700 $ в месяц. Google, Яндекс, карты, выдача.</p>
+<div class="scroll" style="margin-top:22px"><table>
+<tr><th>Месяц</th><th class="r">Беру на себя</th><th>Если не добрал</th></tr>
+<tr><td>первый</td><td class="num r">210 заявок</td><td>второй месяц работаю бесплатно</td></tr>
+<tr><td>второй</td><td class="num r">240 заявок</td><td>работаю дальше без оплаты, пока не выйду</td></tr>
+<tr><td>третий и далее</td><td class="num r">270 заявок</td><td>то же</td></tr>
+</table></div>
+<p style="margin-top:20px">Обещаю меньше, чем планирую. План 230 / 263 / 290, обещание 210 / 240 / 270 — запас мой.</p>
+<div class="two" style="margin-top:24px">
+<div class="box"><div class="label">Сверху</div>
+<ul class="did" style="margin-top:6px"><li>350–500 заявок в месяц — плюс 150 $</li><li>больше 500 — плюс 300 $</li></ul></div>
+<div class="box"><div class="label">От вас</div>
+<ul class="did" style="margin-top:6px"><li>бюджет не режем в середине месяца</li><li>заявки принимаете и перезваниваете</li><li>кабинеты ваши, за рекламу платите напрямую площадкам</li><li>отчёт раз в неделю</li></ul></div>
+</div>
+<p class="soul" style="margin-top:28px">База — 181 заявка. Всё, что выше, и есть моя работа.</p>
+</div></section>
+<div class="wrap foot">Google Ads API, аккаунт 358-996-0105, июнь–декабрь 2026. Заявки — цель «Запись». Цель «Проложить маршрут» в расчёт не берётся. Курс НБРБ на 14.12.2026: 3,0241 BYN за доллар. В аккаунте ничего не менялось.</div>
+</body></html>
