@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Утренний отчёт по аккаунту ДАСТО - СТО: вчерашний день + 7 дней, PDF на рабочий стол."""
+import json, urllib.request, urllib.parse, subprocess, datetime, os, pathlib
+
+CUST = '4001664019'
+KEYS = os.path.expanduser('~/Desktop/Реклама/04_ключи/google_ads_token.json')
+OUT = pathlib.Path(os.path.expanduser('~/Desktop/Реклама/dasto/otchety'))
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+
+# как кампании называются в отчёте и каким цветом подсвечены
+NAPRAVLENIYA = {
+    'СТО - Общая':        ('Общие запросы СТО',  '#2563eb', '#eff6ff'),
+    'СТО - По маркам':    ('Марки авто',         '#7c3aed', '#f5f3ff'),
+    'Развал-схождение':   ('Развал',             '#ea580c', '#fff7ed'),
+    'Регулировка фар':    ('Регулировка фар',    '#0891b2', '#ecfeff'),
+    'Проточка тормозных дисков': ('Проточка дисков', '#64748b', '#f8fafc'),
+    'Ремонт подвески':    ('Подвеска',           '#64748b', '#f8fafc'),
+    'Ремонт ДВС':         ('Двигатель',          '#64748b', '#f8fafc'),
+    'Ремонт глушителя':   ('Глушитель',          '#64748b', '#f8fafc'),
+}
+MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля',
+          'августа', 'сентября', 'октября', 'ноября', 'декабря']
+
+
+def ru(s):
+    return str(s).replace('.', ',')
+
+
+def money(v, suf=''):
+    return ru(f'{v:.2f}') + suf
+
+
+def nd(v, fmt='{:.2f}', suf=''):
+    return ru(fmt.format(v)) + suf if v is not None else '—'
+
+
+def napr(name):
+    return NAPRAVLENIYA.get(name, (name, '#64748b', '#f8fafc'))
+
+
+def token():
+    k = json.load(open(KEYS))
+    d = urllib.parse.urlencode({
+        'client_id': k['client_id'], 'client_secret': k['client_secret'],
+        'refresh_token': k['refresh_token'], 'grant_type': 'refresh_token'}).encode()
+    return json.load(urllib.request.urlopen(
+        urllib.request.Request(k['token_uri'], data=d)))['access_token']
+
+
+def gaql(at, query):
+    req = urllib.request.Request(
+        f'https://googleads.googleapis.com/v26/customers/{CUST}/googleAds:searchStream',
+        data=json.dumps({'query': query}).encode(),
+        headers={'Authorization': f'Bearer {at}', 'Content-Type': 'application/json'})
+    rows = []
+    for batch in json.load(urllib.request.urlopen(req)):
+        rows.extend(batch.get('results', []))
+    return rows
+
+
+def m(r, key, cast=float):
+    return cast(r.get('metrics', {}).get(key, 0) or 0)
+
+
+def campaigns(at, period):
+    rows = gaql(at, f'''SELECT campaign.name, metrics.impressions, metrics.clicks,
+        metrics.cost_micros, metrics.conversions
+        FROM campaign WHERE segments.date DURING {period}''')
+    out = []
+    for r in rows:
+        imp, cost = m(r, 'impressions', int), m(r, 'costMicros') / 1e6
+        if imp == 0 and cost == 0:
+            continue
+        label, color, bg = napr(r['campaign']['name'])
+        out.append({'label': label, 'color': color, 'bg': bg, 'imp': imp,
+                    'clicks': m(r, 'clicks', int), 'cost': cost,
+                    'conv': m(r, 'conversions')})
+    for r in out:
+        r['cpa'] = r['cost'] / r['conv'] if r['conv'] else None
+        r['cpc'] = r['cost'] / r['clicks'] if r['clicks'] else None
+    return sorted(out, key=lambda x: -x['conv'])
+
+
+def totals(rows):
+    t = {k: sum(r[k] for r in rows) for k in ('imp', 'clicks', 'cost', 'conv')}
+    t['cpc'] = t['cost'] / t['clicks'] if t['clicks'] else None
+    t['ctr'] = t['clicks'] / t['imp'] * 100 if t['imp'] else None
+    t['cpa'] = t['cost'] / t['conv'] if t['conv'] else None
+    return t
+
+
+def terms_by_napr(at):
+    rows = gaql(at, '''SELECT search_term_view.search_term, campaign.name,
+        metrics.clicks, metrics.cost_micros, metrics.conversions
+        FROM search_term_view WHERE segments.date DURING YESTERDAY AND metrics.conversions > 0''')
+    groups = {}
+    for r in rows:
+        label, color, bg = napr(r['campaign']['name'])
+        groups.setdefault(label, {'color': color, 'bg': bg, 'items': []})['items'].append(
+            {'term': r['searchTermView']['searchTerm'],
+             'cost': m(r, 'costMicros') / 1e6, 'conv': m(r, 'conversions')})
+    for g in groups.values():
+        g['items'].sort(key=lambda x: -x['conv'])
+        g['conv'] = sum(i['conv'] for i in g['items'])
+    return dict(sorted(groups.items(), key=lambda kv: -kv[1]['conv']))
+
+
+def kpi(value, label, accent=False):
+    cls = ' class="hero"' if accent else ''
+    return f'<div{cls}><div class="v">{value}</div><div class="l">{label}</div></div>'
+
+
+def napr_card(r, maxcost):
+    share = r['cost'] / maxcost * 100 if maxcost else 0
+    return f'''<div class="card" style="--c:{r['color']};--bg:{r['bg']}">
+  <div class="head"><span class="dot"></span><span class="ttl">{r['label']}</span>
+    <span class="conv">{r['conv']:.0f} заявок</span></div>
+  <div class="bar"><i style="width:{share:.0f}%"></i></div>
+  <div class="row"><span>Расход</span><b>{money(r['cost'], ' $')}</b></div>
+  <div class="row"><span>Цена заявки</span><b class="big">{nd(r['cpa'], suf=' $')}</b></div>
+  <div class="row"><span>Клики · цена клика</span><b>{r['clicks']} · {nd(r['cpc'], suf=' $')}</b></div>
+</div>'''
+
+
+def week_row(r, maxconv):
+    share = r['conv'] / maxconv * 100 if maxconv else 0
+    return f'''<tr><td class="n"><span class="dot sm" style="--c:{r['color']}"></span>{r['label']}</td>
+    <td>{money(r['cost'])}</td><td>{r['clicks']}</td>
+    <td><div class="mini" style="--c:{r['color']}"><i style="width:{share:.0f}%"></i></div>{r['conv']:.0f}</td>
+    <td class="{'good' if r['cpa'] and r['cpa'] < 3 else ''}">{nd(r['cpa'])}</td></tr>'''
+
+
+def terms_block(groups):
+    if not groups:
+        return '<div class="empty">Конверсии по запросам ещё не размечены</div>'
+    out = ''
+    for label, g in groups.items():
+        items = ''.join(
+            f'''<li><span class="t">{i['term']}</span>
+            <span class="c">{ru(f"{i['conv']:.1f}")}</span>
+            <span class="m">{money(i['cost'], ' $')}</span></li>''' for i in g['items'])
+        out += f'''<div class="tgroup" style="--c:{g['color']};--bg:{g['bg']}">
+          <div class="th"><span class="dot"></span>{label}</div><ul>{items}</ul></div>'''
+    return f'<div class="tgrid">{out}</div>'
+
+
+def html(day, rows, t, week, wt, groups):
+    maxcost = max((r['cost'] for r in rows), default=0)
+    maxconv = max((r['conv'] for r in week), default=0)
+    return f'''<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<style>
+@page {{ size: A4; margin: 11mm 12mm; }}
+* {{ box-sizing: border-box; }}
+body {{ font: 10pt/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color: #0f172a; background: #fff; margin: 0; }}
+.top {{ display: flex; align-items: baseline; justify-content: space-between;
+  border-bottom: 2.5px solid #0f172a; padding-bottom: 7px; margin-bottom: 14px; }}
+h1 {{ font-size: 16pt; margin: 0; letter-spacing: -.4px; }}
+h1 span {{ color: #2563eb; }}
+.date {{ color: #64748b; font-size: 9.5pt; }}
+.kpi {{ display: flex; gap: 7px; margin-bottom: 18px; }}
+.kpi > div {{ flex: 1; border: 1px solid #e2e8f0; border-radius: 9px; padding: 8px 10px; }}
+.kpi .v {{ font-size: 14.5pt; font-weight: 650; letter-spacing: -.5px; }}
+.kpi .l {{ font-size: 7.5pt; color: #64748b; text-transform: uppercase;
+  letter-spacing: .5px; margin-top: 3px; }}
+.kpi .hero {{ background: linear-gradient(135deg,#eff6ff,#f5f3ff); border-color: #bfdbfe; }}
+.kpi .hero .v {{ color: #1d4ed8; }}
+h2 {{ font-size: 9pt; text-transform: uppercase; letter-spacing: .7px;
+  color: #64748b; margin: 0 0 8px; font-weight: 650; }}
+.cards {{ display: flex; gap: 8px; margin-bottom: 18px; }}
+.card {{ flex: 1; border: 1px solid #e2e8f0; border-top: 3px solid var(--c);
+  border-radius: 9px; padding: 9px 11px 10px; background: var(--bg); }}
+.head {{ display: flex; align-items: flex-start; gap: 5px; margin-bottom: 7px;
+  min-height: 28px; }}
+.ttl {{ font-weight: 650; font-size: 10pt; flex: 1; letter-spacing: -.2px;
+  line-height: 1.2; }}
+.conv {{ color: var(--c); font-weight: 700; font-size: 9.5pt; white-space: nowrap;
+  margin-top: 1px; }}
+.dot {{ width: 7px; height: 7px; border-radius: 50%; background: var(--c);
+  display: inline-block; flex: none; margin-top: 3px; }}
+.dot.sm {{ width: 6px; height: 6px; margin-right: 6px; }}
+.bar {{ height: 4px; border-radius: 2px; background: #fff; overflow: hidden;
+  margin-bottom: 9px; border: 1px solid #e2e8f0; }}
+.bar i {{ display: block; height: 100%; background: var(--c); }}
+.row {{ display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 9pt; padding: 2.5px 0; }}
+.row span {{ color: #64748b; }}
+.row b {{ font-variant-numeric: tabular-nums; }}
+.row .big {{ color: var(--c); font-size: 11pt; font-weight: 700; }}
+.tgrid {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }}
+.tgroup {{ flex: 1 1 47%; border: 1px solid #e2e8f0; border-left: 3px solid var(--c);
+  border-radius: 8px; background: var(--bg); padding: 8px 10px; }}
+.th {{ display: flex; align-items: center; gap: 5px; font-weight: 650;
+  font-size: 9pt; margin-bottom: 5px; }}
+.tgroup ul {{ margin: 0; padding: 0; list-style: none; }}
+.tgroup li {{ display: flex; align-items: baseline; gap: 6px; font-size: 9pt;
+  padding: 2.5px 0; border-top: 1px solid rgba(15,23,42,.06); }}
+.tgroup li:first-child {{ border-top: none; }}
+.tgroup .t {{ flex: 1; }}
+.tgroup .c {{ font-weight: 700; color: var(--c); font-variant-numeric: tabular-nums; }}
+.tgroup .m {{ color: #64748b; font-variant-numeric: tabular-nums; width: 42px;
+  text-align: right; }}
+table {{ width: 100%; border-collapse: collapse; }}
+th {{ text-align: right; font-size: 7.5pt; color: #64748b; font-weight: 550;
+  padding: 0 7px 5px; border-bottom: 1px solid #e2e8f0; text-transform: uppercase;
+  letter-spacing: .4px; }}
+th:first-child, td.n {{ text-align: left; }}
+td {{ text-align: right; padding: 5.5px 7px; border-bottom: 1px solid #f1f5f9;
+  font-variant-numeric: tabular-nums; }}
+td.n {{ font-weight: 550; }}
+.mini {{ display: inline-block; width: 46px; height: 4px; border-radius: 2px;
+  background: #f1f5f9; margin-right: 7px; vertical-align: middle; overflow: hidden; }}
+.mini i {{ display: block; height: 100%; background: var(--c); }}
+.good {{ color: #047857; font-weight: 650; }}
+tfoot td {{ font-weight: 700; border-top: 2px solid #0f172a; border-bottom: none; }}
+.empty {{ color: #94a3b8; font-size: 9pt; margin-bottom: 18px; }}
+.foot {{ color: #94a3b8; font-size: 7.5pt; margin-top: 10px;
+  border-top: 1px solid #f1f5f9; padding-top: 6px; }}
+</style></head><body>
+
+<div class="top"><h1>ДАСТО <span>·</span> Google Ads</h1><div class="date">{day}</div></div>
+
+<div class="kpi">
+  {kpi(money(t['cost'], ' $'), 'Расход')}
+  {kpi(f"{t['conv']:.0f}", 'Заявок', True)}
+  {kpi(nd(t['cpa'], suf=' $'), 'Цена заявки', True)}
+  {kpi(f"{t['clicks']:.0f}", 'Кликов')}
+  {kpi(nd(t['cpc'], suf=' $'), 'Цена клика')}
+  {kpi(nd(t['ctr'], '{:.1f}', '%'), 'CTR')}
+</div>
+
+<h2>По направлениям</h2>
+<div class="cards">{''.join(napr_card(r, maxcost) for r in rows)}</div>
+
+<h2>Что принесло заявки</h2>
+{terms_block(groups)}
+
+<h2>За 7 дней</h2>
+<table><thead><tr><th>Направление</th><th>Расход, $</th><th>Клики</th>
+<th>Заявки</th><th>Цена заявки, $</th></tr></thead>
+<tbody>{''.join(week_row(r, maxconv) for r in week)}</tbody>
+<tfoot><tr><td class="n">Итого</td><td>{money(wt['cost'])}</td>
+<td>{wt['clicks']:.0f}</td><td>{wt['conv']:.0f}</td><td>{nd(wt['cpa'])}</td></tr></tfoot></table>
+
+<div class="foot">Конверсии доезжают до трёх суток — цифры за последние дни ещё подрастут.</div>
+</body></html>'''
+
+
+def main():
+    at = token()
+    rows, week = campaigns(at, 'YESTERDAY'), campaigns(at, 'LAST_7_DAYS')
+    t, wt = totals(rows), totals(week)
+    y = datetime.date.today() - datetime.timedelta(days=1)
+    day = f'{y.day} {MONTHS[y.month - 1]} {y.year}'
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    h, pdf = OUT / f'dasto-{y.isoformat()}.html', OUT / f'dasto-{y.isoformat()}.pdf'
+    h.write_text(html(day, rows, t, week, wt, terms_by_napr(at)), encoding='utf-8')
+    subprocess.run([CHROME, '--headless', '--disable-gpu', '--no-pdf-header-footer',
+                    f'--print-to-pdf={pdf}', h.as_uri()], check=True, capture_output=True)
+    print(pdf)
+    print(f"{day}: {money(t['cost'], ' $')}, {t['conv']:.0f} заявок"
+          + (f", {nd(t['cpa'], suf=' $')} за заявку" if t['cpa'] else ''))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,75 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1e1b4b;--ink2:#334155;--mut:#64748b;--line:#ede9fe;--wash:#faf8ff;
+--mesh:linear-gradient(110deg,#4f46e5,#9333ea 48%,#db2777);}
+@page{size:A4;margin:9mm}
+*{box-sizing:border-box;margin:0}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);font-size:9.5pt;line-height:1.42}
+.hero{background:var(--mesh);border-radius:18px;padding:20px 30px;color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),transparent 68%)}
+.hero h1{font-size:22pt;font-weight:800;letter-spacing:-.4px}
+.hero p{font-size:10pt;opacity:.9;margin-top:3px}
+.hero .date{position:absolute;right:30px;top:20px;font-size:9pt;font-weight:600;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:99px}
+h2{font-size:11.5pt;font-weight:700;margin:20px 0 10px;display:flex;align-items:center;gap:9px}
+h2:before{content:"";width:5px;height:17px;border-radius:3px;background:var(--mesh)}
+.card{background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+table{width:100%;border-collapse:collapse;font-size:9pt}
+th{text-align:right;font-size:7.5pt;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);padding:0 0 7px;border-bottom:1.5px solid var(--line)}
+th:first-child{text-align:left}
+td{text-align:right;padding:6px 0;border-bottom:1px solid #f4f1fe;font-variant-numeric:tabular-nums}
+td:first-child{text-align:left;font-weight:600}
+tr.bad td{color:#9f1239}
+tr.good td{color:#047857}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.br{display:grid;grid-template-columns:92px 1fr 48px 56px;align-items:center;gap:9px;margin-bottom:8px}
+.bl{font-size:9pt;font-weight:600}
+.bt{height:13px;border-radius:7px;background:#f1f5f9;overflow:hidden}
+.bt i{display:block;height:100%;border-radius:7px}
+.br b{font-size:10pt;font-weight:800;text-align:right}
+.br em{font-style:normal;font-size:9pt;color:var(--mut);text-align:right}
+.pt{break-inside:avoid;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:9px}
+.pth{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.num{font-size:9pt;font-weight:800;color:#fff;background:var(--mesh);width:23px;height:23px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.pth h3{font-size:10.4pt;font-weight:700;flex:1}
+.pth em{font-style:normal;font-size:7.5pt;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--tc);border:1.4px solid var(--tc);border-radius:99px;padding:2px 9px}
+.pt p{color:var(--ink2);font-size:9pt}
+.todo{margin-top:7px;padding:7px 11px;border-radius:9px;background:var(--wash);border-left:3px solid #9333ea;font-size:9pt;font-weight:600}
+.itog{margin-top:14px;border-radius:12px;padding:12px 18px;background:#fff7ed;border:1px solid #fed7aa;font-size:9.5pt;color:#9a3412}
+.itog b{font-size:11pt}
+.foot{margin-top:16px;padding-top:9px;border-top:1px solid var(--line);font-size:8pt;color:var(--mut)}
+</style></head><body>
+<div class="hero"><span class="date">данные за 30 дней</span>
+<h1>ДАСТО — где взять заявки</h1><p>Google Ads · что реально можно отрезать</p></div>
+
+<h2>Устройства — главная находка</h2>
+<div class="card">
+<div class="br"><span class="bl">Мобильные</span>
+      <span class="bt"><i style="width:100%;background:linear-gradient(90deg,#2563eb,#4f46e5)"></i></span>
+      <b>17,0%</b><em>2,62 $</em></div>
+<div class="br"><span class="bl">Десктоп</span>
+      <span class="bt"><i style="width:23%;background:linear-gradient(90deg,#db2777,#f472b6)"></i></span>
+      <b>3,9%</b><em>8,44 $</em></div>
+<div style="font-size:8.5pt;color:var(--mut);margin-top:9px">слева конверсия, справа цена заявки · планшеты: 8 кликов, 2,19 $, ноль заявок</div>
+</div>
+
+<div class="two" style="margin-top:14px">
+<div><h2>Группы, которые тянут вниз</h2><div class="card"><table>
+<thead><tr><th>Группа</th><th>Расход</th><th>Кл</th><th>Зв</th><th>CPA</th><th>CR</th></tr></thead>
+<tbody><tr class="bad"><td>Kia</td><td>8,03 $</td><td>20</td><td>0</td><td>—</td><td>0,0%</td></tr><tr class="bad"><td>Chevrolet</td><td>7,93 $</td><td>22</td><td>1</td><td>7,93 $</td><td>4,5%</td></tr><tr class="bad"><td>Toyota</td><td>7,14 $</td><td>13</td><td>1</td><td>7,14 $</td><td>7,7%</td></tr><tr class="bad"><td>Honda</td><td>12,73 $</td><td>25</td><td>3</td><td>4,24 $</td><td>12,0%</td></tr><tr class="bad"><td>Volvo</td><td>15,82 $</td><td>36</td><td>4</td><td>3,95 $</td><td>11,1%</td></tr><tr class="bad"><td>Группы марок</td><td>15,63 $</td><td>39</td><td>4</td><td>3,91 $</td><td>10,3%</td></tr><tr class="bad"><td>Renault</td><td>23,16 $</td><td>64</td><td>6</td><td>3,86 $</td><td>9,4%</td></tr></tbody></table></div></div>
+<div><h2>Группы, которые везут</h2><div class="card"><table>
+<thead><tr><th>Группа</th><th>Расход</th><th>Кл</th><th>Зв</th><th>CPA</th><th>CR</th></tr></thead>
+<tbody><tr class="good"><td>Ремонт авто</td><td>7,72 $</td><td>16</td><td>5</td><td>1,54 $</td><td>31,2%</td></tr><tr class="good"><td>Audi</td><td>5,28 $</td><td>10</td><td>3</td><td>1,76 $</td><td>30,0%</td></tr><tr class="good"><td>Nissan</td><td>14,19 $</td><td>31</td><td>8</td><td>1,77 $</td><td>25,8%</td></tr><tr class="good"><td>Opel</td><td>23,30 $</td><td>48</td><td>13</td><td>1,79 $</td><td>27,1%</td></tr><tr class="good"><td>Hyundai</td><td>16,42 $</td><td>36</td><td>9</td><td>1,82 $</td><td>25,0%</td></tr><tr class="good"><td>Ford</td><td>20,02 $</td><td>44</td><td>9</td><td>2,22 $</td><td>20,5%</td></tr><tr class="good"><td>Сход-развал</td><td>17,27 $</td><td>43</td><td>8</td><td>2,16 $</td><td>18,6%</td></tr><tr class="good"><td>Citroen</td><td>32,06 $</td><td>60</td><td>13</td><td>2,47 $</td><td>21,7%</td></tr></tbody></table></div></div>
+</div>
+
+<h2>Что делать</h2>
+<div class="pt"><div class="pth"><span class="num">01</span><h3>Десктоп сливает</h3><em style="--tc:#db2777">+11 заявок за 30 дней</em></div><p>С компьютеров 127 кликов за месяц дали 5 заявок — конверсия 3,9% против 17,0% на мобильных, цена заявки 8,44 $ против 2,62 $. Люди ищут автосервис с телефона; тот, кто пришёл с десктопа, как правило смотрит и уходит.</p><div class="todo">Поставить корректировку −100% на десктоп и планшеты. Освободится 44 $ в месяц, они уйдут на мобильный трафик.</div></div><div class="pt"><div class="pth"><span class="num">02</span><h3>Слабые марки съедают сильные</h3><em style="--tc:#db2777">+11 заявок за 30 дней</em></div><p>Внутри «По маркам» разброс цены заявки четырёхкратный. Kia: 20 кликов, 8,03 $, ноль заявок. Chevrolet 7,93 $ за заявку, Toyota 7,14 $. При этом Opel отдаёт по 1,79 $, Nissan по 1,77 $, Audi по 1,76 $.</p><div class="todo">Остановить Kia, Chevrolet и Toyota. Это 23,10 $ в месяц, которые сейчас дают 2 заявки, а в сильных группах дали бы 13.</div></div><div class="pt"><div class="pth"><span class="num">03</span><h3>Поиск по запросам ничего не даст</h3><em style="--tc:#64748b">без эффекта</em></div><p>Проверил все 310 поисковых запросов за месяц. Да, 228 из них не дали ни одной заявки и стоили 154 $. Но это длинный хвост: почти каждый — это 1–3 клика по нормальному целевому запросу вроде «сто пежо минск» или «коррекция фар минск».</p><div class="todo">Минусовать нечего. Отрезание хвоста сэкономит копейки и порежет охват.</div></div>
+
+<div class="itog"><b>Честный итог: это даст примерно +0,7 заявки в день</b><br>
+Два отреза вместе высвобождают 67 $ в месяц и превращают 7 заявок в 29 — прирост около 22 заявок за 30 дней.
+На фоне наших 12 в день это +6%, а не удвоение. Настройками до 20 заявок в день не дойти: мы упираемся
+в автостоп на 30 $, а он даёт примерно 67 кликов. Даже при лучшей за всю историю конверсии 25% это 17 заявок.
+<b>20 заявок в день — это вопрос бюджета, а не оптимизации.</b></div>
+
+<div class="foot">ДАСТО — СТО · 400-166-4019 · данные Google Ads за последние 30 дней · ничего в аккаунте не изменено</div>
+</body></html>

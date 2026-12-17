@@ -1,0 +1,87 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"><style>
+@page { size:A4; margin:12mm; }
+* { box-sizing:border-box; }
+
+:root { --ink:#000; --paper:#fff; --grey:#f2f2f2; --mute:#8a8a8a; --accent:#ff3b00;
+        --u:8px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font:10pt/1.35 Inter,Helvetica,Arial,sans-serif; font-weight:400; }
+.grid { display:grid; grid-template-columns:repeat(12,1fr); gap:var(--u); }
+header { display:grid; grid-template-columns:repeat(12,1fr); gap:var(--u);
+  border-bottom:3px solid var(--ink); padding-bottom:calc(var(--u)*1.5);
+  margin-bottom:calc(var(--u)*3); align-items:end; }
+h1 { grid-column:1/8; margin:0; font-size:30pt; font-weight:700; letter-spacing:-1.4px;
+  line-height:.92; text-transform:uppercase; }
+.meta { grid-column:9/13; text-align:right; font-size:8pt; line-height:1.5;
+  text-transform:uppercase; letter-spacing:.8px; }
+.meta b { display:block; font-size:11pt; letter-spacing:0; text-transform:none; }
+h2 { font-size:8pt; text-transform:uppercase; letter-spacing:1.6px; font-weight:700;
+  margin:0 0 var(--u); padding-bottom:4px; border-bottom:1px solid var(--ink); }
+section { margin-bottom:calc(var(--u)*3); }
+.kpi { grid-column:1/13; display:grid; grid-template-columns:repeat(6,1fr);
+  gap:var(--u); }
+.kpi > div { border-top:1px solid var(--ink); padding-top:6px; }
+.kpi .l { font-size:7pt; text-transform:uppercase; letter-spacing:1px;
+  color:var(--mute); }
+.kpi .v { font-size:19pt; font-weight:700; letter-spacing:-1px; margin-top:2px;
+  font-variant-numeric:tabular-nums; }
+.kpi .acc .v { color:var(--accent); }
+.col { grid-column:span 3; }
+.col .n { font-size:11pt; font-weight:700; letter-spacing:-.3px; margin-bottom:6px;
+  min-height:28px; }
+.col .big { font-size:26pt; font-weight:700; letter-spacing:-1.6px; line-height:1; }
+.col .cap { font-size:7pt; text-transform:uppercase; letter-spacing:1px;
+  color:var(--mute); margin-top:2px; }
+.rule { height:6px; background:var(--grey); margin:10px 0 8px; }
+.rule i { display:block; height:100%; background:var(--ink); }
+.kv { display:flex; justify-content:space-between; font-size:8.5pt; padding:2px 0;
+  border-top:1px solid var(--grey); font-variant-numeric:tabular-nums; }
+.kv span { color:var(--mute); }
+.terms { grid-column:1/13; display:grid; grid-template-columns:repeat(12,1fr);
+  gap:var(--u); }
+.tg { grid-column:span 3; }
+.tg .h { font-size:8pt; text-transform:uppercase; letter-spacing:1px; font-weight:700;
+  border-bottom:1px solid var(--ink); padding-bottom:3px; margin-bottom:4px; }
+.tg ul { margin:0; padding:0; list-style:none; font-size:8.5pt; }
+.tg li { display:flex; justify-content:space-between; gap:6px; padding:2px 0; }
+.tg li em { font-style:normal; color:var(--mute); font-variant-numeric:tabular-nums; }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+th { font-size:7pt; text-transform:uppercase; letter-spacing:1px; text-align:right;
+  padding:0 6px 5px; border-bottom:1px solid var(--ink); font-weight:700; }
+th:first-child, td:first-child { text-align:left; }
+td { text-align:right; padding:6px; border-bottom:1px solid var(--grey); font-size:9pt; }
+tfoot td { border-top:2px solid var(--ink); border-bottom:none; font-weight:700; }
+.foot { font-size:7pt; color:var(--mute); text-transform:uppercase; letter-spacing:.8px;
+  border-top:1px solid var(--ink); padding-top:6px; }
+
+</style></head><body><header><h1>ДАСТО<br>Google Ads</h1>
+<div class="meta"><b>13 ноября 2026</b>Аккаунт 400-166-4019<br>Отчёт за сутки</div></header>
+<section class="grid"><div class="kpi"><div class=""><div class="l">Расход</div><div class="v">35,25 $</div></div><div class="acc"><div class="l">Заявки</div><div class="v">9</div></div><div class="acc"><div class="l">Цена заявки</div><div class="v">3,92 $</div></div><div class=""><div class="l">Клики</div><div class="v">67</div></div><div class=""><div class="l">Цена клика</div><div class="v">0,53 $</div></div><div class=""><div class="l">CTR</div><div class="v">10,0%</div></div></div></section>
+<section><h2>По направлениям</h2><div class="grid"><div class="col"><div class="n">Общие запросы СТО</div>
+      <div class="big">4,91 $</div><div class="cap">за заявку</div>
+      <div class="rule"><i style="width:100%"></i></div>
+      <div class="kv"><span>Расход</span><b>19,64 $</b></div>
+      <div class="kv"><span>Заявки</span><b>4</b></div>
+      <div class="kv"><span>Клики</span><b>29 · 0,68 $</b></div></div><div class="col"><div class="n">Развал</div>
+      <div class="big">1,42 $</div><div class="cap">за заявку</div>
+      <div class="rule"><i style="width:22%"></i></div>
+      <div class="kv"><span>Расход</span><b>4,25 $</b></div>
+      <div class="kv"><span>Заявки</span><b>3</b></div>
+      <div class="kv"><span>Клики</span><b>11 · 0,39 $</b></div></div><div class="col"><div class="n">Регулировка фар</div>
+      <div class="big">4,20 $</div><div class="cap">за заявку</div>
+      <div class="rule"><i style="width:21%"></i></div>
+      <div class="kv"><span>Расход</span><b>4,20 $</b></div>
+      <div class="kv"><span>Заявки</span><b>1</b></div>
+      <div class="kv"><span>Клики</span><b>11 · 0,38 $</b></div></div><div class="col"><div class="n">Марки авто</div>
+      <div class="big">7,16 $</div><div class="cap">за заявку</div>
+      <div class="rule"><i style="width:36%"></i></div>
+      <div class="kv"><span>Расход</span><b>7,16 $</b></div>
+      <div class="kv"><span>Заявки</span><b>1</b></div>
+      <div class="kv"><span>Клики</span><b>16 · 0,45 $</b></div></div></div></section>
+<section><h2>Что принесло заявки</h2><div class="terms"><div class="tg"><div class="h">Развал</div><ul><li>развал схождение минск уручье<em>0,67 $</em></li><li>развал схождение минск уручье<em>0,28 $</em></li><li>развал схождение минск<em>0,53 $</em></li></ul></div><div class="tg"><div class="h">Общие запросы СТО</div><ul><li>сто уручье<em>0,58 $</em></li><li>сто минск первомайский район<em>0,37 $</em></li></ul></div><div class="tg"><div class="h">Регулировка фар</div><ul><li>регулировка фар минск<em>1,37 $</em></li></ul></div><div class="tg"><div class="h">Марки авто</div><ul><li>ремонт хендай<em>0,29 $</em></li></ul></div></div></section>
+<section><h2>Итоги недели</h2><table><thead><tr><th>Направление</th>
+<th>Расход, $</th><th>Клики</th><th>Заявки</th><th>Цена заявки, $</th></tr></thead>
+<tbody><tr><td>Марки авто</td><td>71,02</td><td>146</td><td>31</td><td>2,29</td></tr><tr><td>Общие запросы СТО</td><td>50,07</td><td>86</td><td>15</td><td>3,34</td></tr><tr><td>Регулировка фар</td><td>25,77</td><td>72</td><td>8</td><td>3,22</td></tr><tr><td>Развал</td><td>13,99</td><td>39</td><td>7</td><td>2,00</td></tr><tr><td>Проточка дисков</td><td>0,00</td><td>0</td><td>0</td><td>—</td></tr></tbody><tfoot><tr><td>Итого</td><td>160,85</td><td>343</td>
+<td>61</td><td>2,64</td></tr></tfoot></table></section>
+<div class="foot">Конверсии доезжают до трёх суток — цифры за последние дни ещё подрастут.</div></body></html>

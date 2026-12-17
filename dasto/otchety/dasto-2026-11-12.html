@@ -1,0 +1,150 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 11mm 12mm; }
+* { box-sizing: border-box; }
+body { font: 10pt/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color: #0f172a; background: #fff; margin: 0; }
+.top { display: flex; align-items: baseline; justify-content: space-between;
+  border-bottom: 2.5px solid #0f172a; padding-bottom: 7px; margin-bottom: 14px; }
+h1 { font-size: 16pt; margin: 0; letter-spacing: -.4px; }
+h1 span { color: #2563eb; }
+.date { color: #64748b; font-size: 9.5pt; }
+.kpi { display: flex; gap: 7px; margin-bottom: 18px; }
+.kpi > div { flex: 1; border: 1px solid #e2e8f0; border-radius: 9px; padding: 8px 10px; }
+.kpi .v { font-size: 14.5pt; font-weight: 650; letter-spacing: -.5px; }
+.kpi .l { font-size: 7.5pt; color: #64748b; text-transform: uppercase;
+  letter-spacing: .5px; margin-top: 3px; }
+.kpi .hero { background: linear-gradient(135deg,#eff6ff,#f5f3ff); border-color: #bfdbfe; }
+.kpi .hero .v { color: #1d4ed8; }
+h2 { font-size: 9pt; text-transform: uppercase; letter-spacing: .7px;
+  color: #64748b; margin: 0 0 8px; font-weight: 650; }
+.cards { display: flex; gap: 8px; margin-bottom: 18px; }
+.card { flex: 1; border: 1px solid #e2e8f0; border-top: 3px solid var(--c);
+  border-radius: 9px; padding: 9px 11px 10px; background: var(--bg); }
+.head { display: flex; align-items: flex-start; gap: 5px; margin-bottom: 7px;
+  min-height: 28px; }
+.ttl { font-weight: 650; font-size: 10pt; flex: 1; letter-spacing: -.2px;
+  line-height: 1.2; }
+.conv { color: var(--c); font-weight: 700; font-size: 9.5pt; white-space: nowrap;
+  margin-top: 1px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c);
+  display: inline-block; flex: none; margin-top: 3px; }
+.dot.sm { width: 6px; height: 6px; margin-right: 6px; }
+.bar { height: 4px; border-radius: 2px; background: #fff; overflow: hidden;
+  margin-bottom: 9px; border: 1px solid #e2e8f0; }
+.bar i { display: block; height: 100%; background: var(--c); }
+.row { display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 9pt; padding: 2.5px 0; }
+.row span { color: #64748b; }
+.row b { font-variant-numeric: tabular-nums; }
+.row .big { color: var(--c); font-size: 11pt; font-weight: 700; }
+.tgrid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tgroup { flex: 1 1 47%; border: 1px solid #e2e8f0; border-left: 3px solid var(--c);
+  border-radius: 8px; background: var(--bg); padding: 8px 10px; }
+.th { display: flex; align-items: center; gap: 5px; font-weight: 650;
+  font-size: 9pt; margin-bottom: 5px; }
+.tgroup ul { margin: 0; padding: 0; list-style: none; }
+.tgroup li { display: flex; align-items: baseline; gap: 6px; font-size: 9pt;
+  padding: 2.5px 0; border-top: 1px solid rgba(15,23,42,.06); }
+.tgroup li:first-child { border-top: none; }
+.tgroup .t { flex: 1; }
+.tgroup .c { font-weight: 700; color: var(--c); font-variant-numeric: tabular-nums; }
+.tgroup .m { color: #64748b; font-variant-numeric: tabular-nums; width: 42px;
+  text-align: right; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: right; font-size: 7.5pt; color: #64748b; font-weight: 550;
+  padding: 0 7px 5px; border-bottom: 1px solid #e2e8f0; text-transform: uppercase;
+  letter-spacing: .4px; }
+th:first-child, td.n { text-align: left; }
+td { text-align: right; padding: 5.5px 7px; border-bottom: 1px solid #f1f5f9;
+  font-variant-numeric: tabular-nums; }
+td.n { font-weight: 550; }
+.mini { display: inline-block; width: 46px; height: 4px; border-radius: 2px;
+  background: #f1f5f9; margin-right: 7px; vertical-align: middle; overflow: hidden; }
+.mini i { display: block; height: 100%; background: var(--c); }
+.good { color: #047857; font-weight: 650; }
+tfoot td { font-weight: 700; border-top: 2px solid #0f172a; border-bottom: none; }
+.empty { color: #94a3b8; font-size: 9pt; margin-bottom: 18px; }
+.foot { color: #94a3b8; font-size: 7.5pt; margin-top: 10px;
+  border-top: 1px solid #f1f5f9; padding-top: 6px; }
+</style></head><body>
+
+<div class="top"><h1>ДАСТО <span>·</span> Google Ads</h1><div class="date">12 ноября 2026</div></div>
+
+<div class="kpi">
+  <div><div class="v">24,09 $</div><div class="l">Расход</div></div>
+  <div class="hero"><div class="v">9</div><div class="l">Заявок</div></div>
+  <div class="hero"><div class="v">2,68 $</div><div class="l">Цена заявки</div></div>
+  <div><div class="v">49</div><div class="l">Кликов</div></div>
+  <div><div class="v">0,49 $</div><div class="l">Цена клика</div></div>
+  <div><div class="v">11,9%</div><div class="l">CTR</div></div>
+</div>
+
+<h2>По направлениям</h2>
+<div class="cards"><div class="card" style="--c:#7c3aed;--bg:#f5f3ff">
+  <div class="head"><span class="dot"></span><span class="ttl">Марки авто</span>
+    <span class="conv">7 заявок</span></div>
+  <div class="bar"><i style="width:100%"></i></div>
+  <div class="row"><span>Расход</span><b>12,26 $</b></div>
+  <div class="row"><span>Цена заявки</span><b class="big">1,75 $</b></div>
+  <div class="row"><span>Клики · цена клика</span><b>23 · 0,53 $</b></div>
+</div><div class="card" style="--c:#0891b2;--bg:#ecfeff">
+  <div class="head"><span class="dot"></span><span class="ttl">Регулировка фар</span>
+    <span class="conv">1 заявок</span></div>
+  <div class="bar"><i style="width:31%"></i></div>
+  <div class="row"><span>Расход</span><b>3,81 $</b></div>
+  <div class="row"><span>Цена заявки</span><b class="big">3,81 $</b></div>
+  <div class="row"><span>Клики · цена клика</span><b>9 · 0,42 $</b></div>
+</div><div class="card" style="--c:#2563eb;--bg:#eff6ff">
+  <div class="head"><span class="dot"></span><span class="ttl">Общие запросы СТО</span>
+    <span class="conv">1 заявок</span></div>
+  <div class="bar"><i style="width:38%"></i></div>
+  <div class="row"><span>Расход</span><b>4,65 $</b></div>
+  <div class="row"><span>Цена заявки</span><b class="big">4,65 $</b></div>
+  <div class="row"><span>Клики · цена клика</span><b>8 · 0,58 $</b></div>
+</div><div class="card" style="--c:#ea580c;--bg:#fff7ed">
+  <div class="head"><span class="dot"></span><span class="ttl">Развал</span>
+    <span class="conv">0 заявок</span></div>
+  <div class="bar"><i style="width:27%"></i></div>
+  <div class="row"><span>Расход</span><b>3,36 $</b></div>
+  <div class="row"><span>Цена заявки</span><b class="big">—</b></div>
+  <div class="row"><span>Клики · цена клика</span><b>9 · 0,37 $</b></div>
+</div></div>
+
+<h2>Что принесло заявки</h2>
+<div class="tgrid"><div class="tgroup" style="--c:#7c3aed;--bg:#f5f3ff">
+          <div class="th"><span class="dot"></span>Марки авто</div><ul><li><span class="t">ниссан сервис</span>
+            <span class="c">1,0</span>
+            <span class="m">0,66 $</span></li><li><span class="t">ремонт volvo минск</span>
+            <span class="c">1,0</span>
+            <span class="m">0,62 $</span></li><li><span class="t">ремонт фольксваген минск</span>
+            <span class="c">1,0</span>
+            <span class="m">0,90 $</span></li></ul></div><div class="tgroup" style="--c:#2563eb;--bg:#eff6ff">
+          <div class="th"><span class="dot"></span>Общие запросы СТО</div><ul><li><span class="t">сто минск</span>
+            <span class="c">1,0</span>
+            <span class="m">1,80 $</span></li></ul></div></div>
+
+<h2>За 7 дней</h2>
+<table><thead><tr><th>Направление</th><th>Расход, $</th><th>Клики</th>
+<th>Заявки</th><th>Цена заявки, $</th></tr></thead>
+<tbody><tr><td class="n"><span class="dot sm" style="--c:#7c3aed"></span>Марки авто</td>
+    <td>75,07</td><td>150</td>
+    <td><div class="mini" style="--c:#7c3aed"><i style="width:100%"></i></div>34</td>
+    <td class="good">2,23</td></tr><tr><td class="n"><span class="dot sm" style="--c:#2563eb"></span>Общие запросы СТО</td>
+    <td>46,97</td><td>80</td>
+    <td><div class="mini" style="--c:#2563eb"><i style="width:39%"></i></div>13</td>
+    <td class="">3,62</td></tr><tr><td class="n"><span class="dot sm" style="--c:#0891b2"></span>Регулировка фар</td>
+    <td>29,55</td><td>84</td>
+    <td><div class="mini" style="--c:#0891b2"><i style="width:27%"></i></div>9</td>
+    <td class="">3,28</td></tr><tr><td class="n"><span class="dot sm" style="--c:#ea580c"></span>Развал</td>
+    <td>12,92</td><td>36</td>
+    <td><div class="mini" style="--c:#ea580c"><i style="width:13%"></i></div>4</td>
+    <td class="good">2,98</td></tr><tr><td class="n"><span class="dot sm" style="--c:#64748b"></span>Проточка дисков</td>
+    <td>0,00</td><td>0</td>
+    <td><div class="mini" style="--c:#64748b"><i style="width:0%"></i></div>0</td>
+    <td class="">—</td></tr></tbody>
+<tfoot><tr><td class="n">Итого</td><td>164,51</td>
+<td>350</td><td>60</td><td>2,74</td></tr></tfoot></table>
+
+<div class="foot">Конверсии доезжают до трёх суток — цифры за последние дни ещё подрастут.</div>
+</body></html>

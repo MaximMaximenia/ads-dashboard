@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /send.php
+Disallow: /spasibo/
+Disallow: /docs/
+
+Sitemap: https://dasto.by/sitemap.xml
+Sitemap: https://dasto.by/sitemap-blog.php

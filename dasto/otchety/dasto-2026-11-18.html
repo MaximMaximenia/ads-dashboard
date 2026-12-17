@@ -1,0 +1,250 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<style>
+:root {
+  /* primitive */
+  --ink-900:#0b1220; --ink-700:#334155; --ink-500:#64748b; --ink-300:#94a3b8;
+  --line:#e6ebf2; --line-soft:#f1f5f9; --paper:#ffffff; --wash:#f8fafc;
+  --brand-600:#2563eb; --brand-050:#eff6ff; --brand-200:#bfdbfe;
+  --good-700:#047857;
+  /* semantic */
+  --fg:var(--ink-900); --fg-muted:var(--ink-500); --fg-faint:var(--ink-300);
+  --bg:var(--paper); --border:var(--line); --accent:var(--brand-600);
+  /* scale */
+  --s1:3px; --s2:6px; --s3:9px; --s4:13px; --s5:18px; --s6:26px;
+  --r-sm:7px; --r-md:10px;
+  --t-cap:7.4pt; --t-sm:8.8pt; --t-md:9.6pt; --t-lg:13pt; --t-xl:16.5pt; --t-2xl:21pt;
+}
+@page { size: A4; margin: 10mm 11mm; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font:var(--t-md)/1.42 -apple-system,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing: antialiased; }
+b, strong { font-weight:650; }
+
+/* header */
+.top { display:flex; align-items:flex-end; justify-content:space-between;
+  padding-bottom:var(--s3); margin-bottom:var(--s5);
+  border-bottom:2px solid var(--fg); }
+.brand { display:flex; align-items:center; gap:var(--s3); }
+.mark { width:24px; height:24px; border-radius:6px; flex:none;
+  background:linear-gradient(135deg,var(--brand-600),#7c3aed); }
+h1 { font-size:var(--t-xl); margin:0; letter-spacing:-.5px; line-height:1; }
+.sub1 { font-size:var(--t-cap); color:var(--fg-muted); letter-spacing:.6px;
+  text-transform:uppercase; margin-top:3px; }
+.date { text-align:right; }
+.date .d { font-size:var(--t-md); font-weight:650; }
+.date .w { font-size:var(--t-cap); color:var(--fg-muted); }
+
+/* section titles */
+h2 { font-size:var(--t-cap); text-transform:uppercase; letter-spacing:.9px;
+  color:var(--fg-muted); font-weight:650; margin:0 0 var(--s3);
+  display:flex; align-items:center; gap:var(--s3); }
+h2::after { content:""; flex:1; height:1px; background:var(--line); }
+section { margin-bottom:var(--s5); }
+
+/* kpi */
+.kpi { display:flex; gap:var(--s2); }
+.tile { flex:1; border:1px solid var(--border); border-radius:var(--r-md);
+  padding:var(--s3) var(--s4) var(--s4); background:var(--wash); }
+.tile .l { font-size:var(--t-cap); color:var(--fg-muted); text-transform:uppercase;
+  letter-spacing:.6px; }
+.tile .v { font-size:var(--t-lg); font-weight:700; letter-spacing:-.6px;
+  margin-top:var(--s1); font-variant-numeric:tabular-nums; }
+.tile .sub { font-size:var(--t-cap); color:var(--fg-faint); margin-top:1px; }
+.tile.hero { background:var(--brand-050); border-color:var(--brand-200); }
+.tile.hero .v { color:var(--brand-600); font-size:var(--t-2xl); }
+
+/* chart */
+.chart { border:1px solid var(--border); border-radius:var(--r-md);
+  padding:var(--s3) var(--s4) var(--s2); }
+.legend { display:flex; gap:var(--s5); font-size:var(--t-cap);
+  color:var(--fg-muted); margin-bottom:var(--s1); }
+.lg { display:flex; align-items:center; gap:5px; }
+.lg::before { content:""; width:14px; height:3px; border-radius:2px;
+  background:var(--brand-600); }
+.lg.bars::before { width:7px; height:9px; border-radius:2px; background:#c7d2fe; }
+svg .g { stroke:var(--line-soft); stroke-width:1; }
+svg .ax { fill:var(--fg-faint); font-size:7px;
+  font-family:-apple-system,Arial,sans-serif; }
+svg .bar { fill:#c7d2fe; }
+svg .area { fill:var(--brand-600); opacity:.07; }
+svg .ln { fill:none; stroke:var(--brand-600); stroke-width:2;
+  stroke-linejoin:round; stroke-linecap:round; }
+svg .pt { fill:var(--paper); stroke:var(--brand-600); stroke-width:1.8; }
+
+/* направления */
+.cards { display:flex; gap:var(--s2); }
+.card { flex:1; border:1px solid var(--border); border-radius:var(--r-md);
+  padding:var(--s3) var(--s4) var(--s4); background:var(--bg);
+  position:relative; overflow:hidden; }
+.card::before { content:""; position:absolute; inset:0 0 auto 0; height:3px;
+  background:var(--c); }
+.head { min-height:26px; margin:var(--s1) 0 var(--s2); }
+.ttl { font-weight:650; font-size:var(--t-md); letter-spacing:-.2px;
+  line-height:1.15; }
+.cpa { font-size:var(--t-lg); font-weight:700; color:var(--c);
+  letter-spacing:-.5px; font-variant-numeric:tabular-nums; }
+.cpa span { font-size:var(--t-cap); font-weight:500; color:var(--fg-muted);
+  margin-left:4px; letter-spacing:0; }
+.bar { height:3px; border-radius:2px; background:var(--line-soft);
+  overflow:hidden; margin:var(--s2) 0 var(--s3); }
+.bar i { display:block; height:100%; background:var(--c); }
+.row { display:flex; justify-content:space-between; align-items:baseline;
+  font-size:var(--t-sm); padding:2px 0; }
+.row span { color:var(--fg-muted); }
+.row b { font-variant-numeric:tabular-nums; }
+
+/* запросы */
+.tgrid { display:flex; flex-wrap:wrap; gap:var(--s2); }
+.tgroup { flex:1 1 47%; border:1px solid var(--border);
+  border-left:3px solid var(--c); border-radius:var(--r-sm);
+  background:var(--bg); padding:var(--s3) var(--s4); }
+.th { display:flex; align-items:center; gap:var(--s2); font-weight:650;
+  font-size:var(--t-sm); margin-bottom:var(--s2);
+  padding-bottom:var(--s2); border-bottom:1px solid var(--line-soft); }
+.th b { margin-left:auto; color:var(--c); font-variant-numeric:tabular-nums; }
+.tgroup ul { margin:0; padding:0; list-style:none; }
+.tgroup li { display:flex; align-items:baseline; gap:var(--s2);
+  font-size:var(--t-sm); padding:2.5px 0; }
+.tgroup .t { flex:1; }
+.tgroup .c { font-weight:650; color:var(--c); font-variant-numeric:tabular-nums; }
+.tgroup .m { color:var(--fg-muted); font-variant-numeric:tabular-nums;
+  width:40px; text-align:right; }
+.dot { width:7px; height:7px; border-radius:50%; background:var(--c);
+  display:inline-block; flex:none; }
+.dot.sm { width:6px; height:6px; margin-right:var(--s2); }
+
+/* таблица */
+table { width:100%; border-collapse:collapse; }
+th { text-align:right; font-size:var(--t-cap); color:var(--fg-muted);
+  font-weight:550; padding:0 var(--s2) var(--s2); letter-spacing:.5px;
+  border-bottom:1px solid var(--border); text-transform:uppercase; }
+th:first-child, td.n { text-align:left; }
+td { text-align:right; padding:var(--s2) var(--s2);
+  border-bottom:1px solid var(--line-soft); font-variant-numeric:tabular-nums; }
+td.n { font-weight:550; }
+.mini { display:inline-block; width:40px; height:4px; border-radius:2px;
+  background:var(--line-soft); margin-right:var(--s2); vertical-align:middle;
+  overflow:hidden; }
+.mini i { display:block; height:100%; background:var(--c); }
+.mini.soft i { opacity:.35; }
+.good { color:var(--good-700); font-weight:650; }
+tfoot td { font-weight:700; border-top:1.5px solid var(--fg); border-bottom:none; }
+
+.empty { color:var(--fg-faint); font-size:var(--t-sm);
+  border:1px dashed var(--border); border-radius:var(--r-sm); padding:var(--s4); }
+.foot { color:var(--fg-faint); font-size:var(--t-cap); margin-top:var(--s4);
+  border-top:1px solid var(--line-soft); padding-top:var(--s2); }
+</style></head><body>
+
+<div class="top">
+  <div class="brand"><div class="mark"></div>
+    <div><h1>ДАСТО — СТО</h1><div class="sub1">Google Ads · отчёт за день</div></div></div>
+  <div class="date"><div class="d">18 ноября 2026</div><div class="w">аккаунт 400-166-4019</div></div>
+</div>
+
+<section><div class="kpi">
+  <div class="tile "><div class="l">Расход</div><div class="v">33,02 $</div></div>
+  <div class="tile hero"><div class="l">Заявки</div><div class="v">8</div></div>
+  <div class="tile hero"><div class="l">Цена заявки</div><div class="v">4,13 $</div></div>
+  <div class="tile "><div class="l">Клики</div><div class="v">76</div></div>
+  <div class="tile "><div class="l">Цена клика</div><div class="v">0,43 $</div></div>
+  <div class="tile "><div class="l">CTR</div><div class="v">10,0%</div></div>
+</div></section>
+
+<section><h2>Динамика за 7 дней</h2><div class="chart">
+  <div class="legend"><span class="lg line">Расход, $</span><span class="lg bars">Заявки</span></div>
+  <svg viewBox="0 0 690 150" width="100%"><line class="g" x1="34" y1="12.0" x2="660" y2="12.0"/><text class="ax" x="28" y="15.0" text-anchor="end">41</text><line class="g" x1="34" y1="50.7" x2="660" y2="50.7"/><text class="ax" x="28" y="53.7" text-anchor="end">27</text><line class="g" x1="34" y1="89.3" x2="660" y2="89.3"/><text class="ax" x="28" y="92.3" text-anchor="end">14</text><line class="g" x1="34" y1="128.0" x2="660" y2="128.0"/><text class="ax" x="28" y="131.0" text-anchor="end">0</text><rect class="bar" x="75.3" y="58.2" width="42.6" height="69.8" rx="2"/><rect class="bar" x="200.5" y="58.2" width="42.6" height="69.8" rx="2"/><rect class="bar" x="325.7" y="65.9" width="42.6" height="62.1" rx="2"/><rect class="bar" x="450.9" y="27.1" width="42.6" height="100.9" rx="2"/><rect class="bar" x="576.1" y="65.9" width="42.6" height="62.1" rx="2"/><polygon class="area" points="96.6,128 96.6,59.1 221.8,27.1 347.0,38.3 472.2,34.0 597.4,33.5 597.4,128"/>
+  <polyline class="ln" points="96.6,59.1 221.8,27.1 347.0,38.3 472.2,34.0 597.4,33.5"/><circle class="pt" cx="96.6" cy="59.1" r="2.6"/><circle class="pt" cx="221.8" cy="27.1" r="2.6"/><circle class="pt" cx="347.0" cy="38.3" r="2.6"/><circle class="pt" cx="472.2" cy="34.0" r="2.6"/><circle class="pt" cx="597.4" cy="33.5" r="2.6"/><text class="ax" x="96.6" y="144" text-anchor="middle">12.11</text><text class="ax" x="221.8" y="144" text-anchor="middle">13.11</text><text class="ax" x="347.0" y="144" text-anchor="middle">16.11</text><text class="ax" x="472.2" y="144" text-anchor="middle">17.11</text><text class="ax" x="597.4" y="144" text-anchor="middle">18.11</text></svg>
+</div></section>
+
+<section><h2>По направлениям · вчера</h2>
+<div class="cards"><div class="card" style="--c:#7c3aed;--bg:#f5f3ff">
+  <div class="head"><span class="ttl">Марки авто</span></div>
+  <div class="cpa">1,96 $<span>за заявку</span></div>
+  <div class="bar"><i style="width:75%"></i></div>
+  <div class="row"><span>Расход</span><b>10,75 $</b></div>
+  <div class="row"><span>Заявки</span><b>6</b></div>
+  <div class="row"><span>Клики · клик</span><b>25 · 0,43 $</b></div>
+</div><div class="card" style="--c:#0891b2;--bg:#ecfeff">
+  <div class="head"><span class="ttl">Регулировка фар</span></div>
+  <div class="cpa">2,62 $<span>за заявку</span></div>
+  <div class="bar"><i style="width:37%"></i></div>
+  <div class="row"><span>Расход</span><b>5,23 $</b></div>
+  <div class="row"><span>Заявки</span><b>2</b></div>
+  <div class="row"><span>Клики · клик</span><b>18 · 0,29 $</b></div>
+</div><div class="card" style="--c:#2563eb;--bg:#eff6ff">
+  <div class="head"><span class="ttl">Общие запросы СТО</span></div>
+  <div class="cpa">28,49 $<span>за заявку</span></div>
+  <div class="bar"><i style="width:100%"></i></div>
+  <div class="row"><span>Расход</span><b>14,25 $</b></div>
+  <div class="row"><span>Заявки</span><b>0</b></div>
+  <div class="row"><span>Клики · клик</span><b>26 · 0,55 $</b></div>
+</div><div class="card" style="--c:#ea580c;--bg:#fff7ed">
+  <div class="head"><span class="ttl">Развал</span></div>
+  <div class="cpa">—<span>за заявку</span></div>
+  <div class="bar"><i style="width:20%"></i></div>
+  <div class="row"><span>Расход</span><b>2,79 $</b></div>
+  <div class="row"><span>Заявки</span><b>0</b></div>
+  <div class="row"><span>Клики · клик</span><b>7 · 0,40 $</b></div>
+</div></div></section>
+
+<section><h2>Что принесло заявки</h2><div class="tgrid"><div class="tgroup" style="--c:#7c3aed;--bg:#f5f3ff">
+          <div class="th"><span class="dot"></span>Марки авто
+          <b>3</b></div><ul><li><span class="t">ремонт бмв минск</span>
+            <span class="c">1,0</span>
+            <span class="m">0,27 $</span></li><li><span class="t">ремонт тойота минск</span>
+            <span class="c">1,0</span>
+            <span class="m">0,58 $</span></li><li><span class="t">сто французских авто</span>
+            <span class="c">1,0</span>
+            <span class="m">0,89 $</span></li></ul></div><div class="tgroup" style="--c:#0891b2;--bg:#ecfeff">
+          <div class="th"><span class="dot"></span>Регулировка фар
+          <b>1</b></div><ul><li><span class="t">регулировка фар минск</span>
+            <span class="c">1,0</span>
+            <span class="m">0,86 $</span></li></ul></div></div></section>
+
+<section><h2>Итоги недели</h2>
+<table><thead><tr><th>Направление</th><th>Расход, $</th><th>Клики</th>
+<th>Заявки</th><th>Цена заявки, $</th></tr></thead>
+<tbody><tr style="--c:#7c3aed">
+    <td class="n"><span class="dot sm"></span>Марки авто</td>
+    <td><div class="mini soft"><i style="width:88%"></i></div>50,83</td>
+    <td>120</td>
+    <td><div class="mini"><i style="width:100%"></i></div>24</td>
+    <td class="good">2,16</td></tr><tr style="--c:#2563eb">
+    <td class="n"><span class="dot sm"></span>Общие запросы СТО</td>
+    <td><div class="mini soft"><i style="width:100%"></i></div>57,45</td>
+    <td>92</td>
+    <td><div class="mini"><i style="width:49%"></i></div>11</td>
+    <td class="">5,00</td></tr><tr style="--c:#0891b2">
+    <td class="n"><span class="dot sm"></span>Регулировка фар</td>
+    <td><div class="mini soft"><i style="width:44%"></i></div>25,13</td>
+    <td>76</td>
+    <td><div class="mini"><i style="width:34%"></i></div>8</td>
+    <td class="">3,14</td></tr><tr style="--c:#ea580c">
+    <td class="n"><span class="dot sm"></span>Развал</td>
+    <td><div class="mini soft"><i style="width:25%"></i></div>14,61</td>
+    <td>42</td>
+    <td><div class="mini"><i style="width:17%"></i></div>4</td>
+    <td class="">3,65</td></tr><tr style="--c:#64748b">
+    <td class="n"><span class="dot sm"></span>Проточка дисков</td>
+    <td><div class="mini soft"><i style="width:1%"></i></div>0,58</td>
+    <td>2</td>
+    <td><div class="mini"><i style="width:0%"></i></div>0</td>
+    <td class="">—</td></tr><tr style="--c:#64748b">
+    <td class="n"><span class="dot sm"></span>Двигатель</td>
+    <td><div class="mini soft"><i style="width:4%"></i></div>2,18</td>
+    <td>5</td>
+    <td><div class="mini"><i style="width:0%"></i></div>0</td>
+    <td class="">—</td></tr><tr style="--c:#64748b">
+    <td class="n"><span class="dot sm"></span>Глушитель</td>
+    <td><div class="mini soft"><i style="width:10%"></i></div>5,79</td>
+    <td>6</td>
+    <td><div class="mini"><i style="width:0%"></i></div>0</td>
+    <td class="">—</td></tr></tbody>
+<tfoot><tr><td class="n">Итого</td><td>156,57</td>
+<td>343</td><td>47</td><td>3,33</td></tr></tfoot>
+</table></section>
+
+<div class="foot">Конверсии доезжают до трёх суток — цифры за последние дни ещё подрастут.</div>
+</body></html>

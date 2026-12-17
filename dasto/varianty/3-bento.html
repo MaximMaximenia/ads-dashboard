@@ -1,0 +1,97 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+@page { size:A4; margin:8mm; }
+* { box-sizing:border-box; }
+
+:root { --page:#f3f4f7; --card:#fff; --ink:#111827; --mute:#6b7280; --soft:#f3f4f6;
+  --accent:#4f46e5; --gap:10px; --r:20px; }
+body { margin:0; background:var(--page); color:var(--ink);
+  font:9.5pt/1.4 "Plus Jakarta Sans",Helvetica,Arial,sans-serif; }
+.b { background:var(--card); border-radius:var(--r); padding:14px 16px;
+  box-shadow:0 1px 3px rgba(17,24,39,.06); }
+.wrap { display:grid; grid-template-columns:repeat(6,1fr); gap:var(--gap); }
+.span6 { grid-column:span 6; } .span3 { grid-column:span 3; }
+.span2 { grid-column:span 2; } .span4 { grid-column:span 4; }
+.hero { grid-column:span 2; background:linear-gradient(140deg,#4f46e5,#7c3aed);
+  color:#fff; }
+.hero .v { font-size:30pt; font-weight:800; letter-spacing:-2px; line-height:1; }
+.hero .l { font-size:8pt; opacity:.8; text-transform:uppercase; letter-spacing:1px; }
+.hd { display:flex; align-items:center; justify-content:space-between; }
+.hd h1 { margin:0; font-size:17pt; font-weight:800; letter-spacing:-.7px; }
+.hd .s { font-size:8pt; color:var(--mute); margin-top:2px; }
+.hd .d { text-align:right; font-size:8pt; color:var(--mute); }
+.hd .d b { display:block; font-size:11pt; color:var(--ink); }
+.m .v { font-size:19pt; font-weight:800; letter-spacing:-1px;
+  font-variant-numeric:tabular-nums; }
+.m .l { font-size:7.5pt; color:var(--mute); text-transform:uppercase;
+  letter-spacing:.8px; margin-top:2px; }
+h2 { font-size:8pt; text-transform:uppercase; letter-spacing:1px; color:var(--mute);
+  font-weight:700; margin:0 0 10px; }
+.chip { display:inline-block; background:var(--c); color:#fff; border-radius:99px;
+  font-size:7.5pt; font-weight:700; padding:2px 8px; }
+.nm { font-weight:700; font-size:10pt; margin:8px 0 2px; letter-spacing:-.2px; }
+.cpa { font-size:21pt; font-weight:800; color:var(--c); letter-spacing:-1.2px;
+  font-variant-numeric:tabular-nums; }
+.cap { font-size:7.5pt; color:var(--mute); }
+.track { height:6px; border-radius:99px; background:var(--soft); margin:9px 0 7px;
+  overflow:hidden; }
+.track i { display:block; height:100%; background:var(--c); border-radius:99px; }
+.kv { display:flex; justify-content:space-between; font-size:8.5pt; padding:2px 0;
+  font-variant-numeric:tabular-nums; }
+.kv span { color:var(--mute); }
+.tl { margin:0; padding:0; list-style:none; font-size:8.5pt; }
+.tl li { display:flex; justify-content:space-between; gap:8px; padding:3px 0;
+  border-top:1px solid var(--soft); }
+.tl li:first-child { border-top:none; }
+.tl em { font-style:normal; color:var(--mute); font-variant-numeric:tabular-nums; }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+th { font-size:7.5pt; text-transform:uppercase; letter-spacing:.7px; color:var(--mute);
+  text-align:right; padding:0 8px 7px; font-weight:700; }
+th:first-child, td:first-child { text-align:left; }
+td { text-align:right; padding:6px 8px; border-top:1px solid var(--soft); }
+td:first-child { font-weight:600; }
+tfoot td { font-weight:800; border-top:2px solid var(--ink); }
+.dot { width:8px; height:8px; border-radius:99px; background:var(--c);
+  display:inline-block; margin-right:7px; }
+.foot { grid-column:span 6; font-size:7.5pt; color:var(--mute); padding:0 4px; }
+
+</style></head><body><div class="wrap">
+<div class="b span6 hd"><div><h1>ДАСТО — СТО</h1>
+  <div class="s">Google Ads · отчёт за день</div></div>
+  <div class="d"><b>13 ноября 2026</b>аккаунт 400-166-4019</div></div>
+<div class="b hero"><div class="l">Заявки</div><div class="v">9</div></div>
+<div class="b hero" style="background:linear-gradient(140deg,#0ea5e9,#2563eb)">
+  <div class="l">Цена заявки</div><div class="v">3,92&nbsp;$</div></div>
+<div class="b m span2"><div class="v">35,25 $</div><div class="l">Расход</div></div>
+<div class="b m span2"><div class="v">67</div><div class="l">Клики</div></div><div class="b m span2"><div class="v">0,53 $</div><div class="l">Цена клика</div></div><div class="b m span2"><div class="v">10,0%</div><div class="l">CTR</div></div>
+<div class="b span3" style="--c:#2563eb">
+      <span class="chip">4 заявок</span><div class="nm">Общие запросы СТО</div>
+      <div class="cpa">4,91 $</div><div class="cap">за заявку</div>
+      <div class="track"><i style="width:100%"></i></div>
+      <div class="kv"><span>Расход</span><b>19,64 $</b></div>
+      <div class="kv"><span>Клики · клик</span><b>29 · 0,68 $</b></div></div><div class="b span3" style="--c:#ea580c">
+      <span class="chip">3 заявок</span><div class="nm">Развал</div>
+      <div class="cpa">1,42 $</div><div class="cap">за заявку</div>
+      <div class="track"><i style="width:22%"></i></div>
+      <div class="kv"><span>Расход</span><b>4,25 $</b></div>
+      <div class="kv"><span>Клики · клик</span><b>11 · 0,39 $</b></div></div><div class="b span3" style="--c:#0891b2">
+      <span class="chip">1 заявок</span><div class="nm">Регулировка фар</div>
+      <div class="cpa">4,20 $</div><div class="cap">за заявку</div>
+      <div class="track"><i style="width:21%"></i></div>
+      <div class="kv"><span>Расход</span><b>4,20 $</b></div>
+      <div class="kv"><span>Клики · клик</span><b>11 · 0,38 $</b></div></div><div class="b span3" style="--c:#7c3aed">
+      <span class="chip">1 заявок</span><div class="nm">Марки авто</div>
+      <div class="cpa">7,16 $</div><div class="cap">за заявку</div>
+      <div class="track"><i style="width:36%"></i></div>
+      <div class="kv"><span>Расход</span><b>7,16 $</b></div>
+      <div class="kv"><span>Клики · клик</span><b>16 · 0,45 $</b></div></div>
+<div class="b span3" style="--c:#ea580c">
+      <h2><span class="dot"></span>Развал</h2><ul class="tl"><li>развал схождение минск уручье<em>0,67 $</em></li><li>развал схождение минск уручье<em>0,28 $</em></li><li>развал схождение минск<em>0,53 $</em></li></ul></div><div class="b span3" style="--c:#2563eb">
+      <h2><span class="dot"></span>Общие запросы СТО</h2><ul class="tl"><li>сто уручье<em>0,58 $</em></li><li>сто минск первомайский район<em>0,37 $</em></li></ul></div><div class="b span3" style="--c:#0891b2">
+      <h2><span class="dot"></span>Регулировка фар</h2><ul class="tl"><li>регулировка фар минск<em>1,37 $</em></li></ul></div><div class="b span3" style="--c:#7c3aed">
+      <h2><span class="dot"></span>Марки авто</h2><ul class="tl"><li>ремонт хендай<em>0,29 $</em></li></ul></div>
+<div class="b span6"><h2>Итоги недели</h2><table><thead><tr><th>Направление</th>
+<th>Расход, $</th><th>Клики</th><th>Заявки</th><th>Цена заявки, $</th></tr></thead>
+<tbody><tr><td><span class="dot" style="--c:#7c3aed"></span>Марки авто</td><td>71,02</td><td>146</td><td>31</td><td>2,29</td></tr><tr><td><span class="dot" style="--c:#2563eb"></span>Общие запросы СТО</td><td>50,07</td><td>86</td><td>15</td><td>3,34</td></tr><tr><td><span class="dot" style="--c:#0891b2"></span>Регулировка фар</td><td>25,77</td><td>72</td><td>8</td><td>3,22</td></tr><tr><td><span class="dot" style="--c:#ea580c"></span>Развал</td><td>13,99</td><td>39</td><td>7</td><td>2,00</td></tr><tr><td><span class="dot" style="--c:#64748b"></span>Проточка дисков</td><td>0,00</td><td>0</td><td>0</td><td>—</td></tr></tbody><tfoot><tr><td>Итого</td><td>160,85</td><td>343</td>
+<td>61</td><td>2,64</td></tr></tfoot></table></div>
+<div class="foot">Конверсии доезжают до трёх суток — цифры за последние дни ещё подрастут.</div></div></body></html>

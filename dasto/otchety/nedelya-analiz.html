@@ -1,0 +1,180 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#1e1b4b; --ink2:#334155; --mut:#64748b; --faint:#a5b4fc;
+ --line:#ede9fe; --paper:#fff; --wash:#faf8ff;
+ --mesh:linear-gradient(110deg,#4f46e5,#9333ea 48%,#db2777);
+ --s2:6px; --s3:10px; --s4:14px; --s5:20px; --s6:30px;
+}
+@page{size:A4; margin:9mm}
+*{box-sizing:border-box; margin:0}
+body{font-family:Outfit,system-ui,sans-serif; color:var(--ink); background:var(--paper); font-size:9.6pt; line-height:1.42}
+.hero{background:var(--mesh); border-radius:18px; padding:var(--s5) var(--s6); color:#fff; position:relative; overflow:hidden}
+.hero:after{content:""; position:absolute; right:-70px; top:-90px; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.3),transparent 68%)}
+.hero h1{font-size:23pt; font-weight:800; letter-spacing:-.4px}
+.hero p{font-size:10pt; opacity:.9; margin-top:3px; font-weight:400}
+.hero .date{position:absolute; right:var(--s6); top:var(--s5); font-size:9.5pt; font-weight:600; background:rgba(255,255,255,.2); padding:4px 12px; border-radius:99px}
+.kpi{display:grid; grid-template-columns:repeat(6,1fr); gap:var(--s2); margin-top:var(--s4)}
+.k{background:var(--wash); border:1px solid var(--line); border-radius:12px; padding:9px 11px}
+.k span{display:block; font-size:7.6pt; color:var(--mut); text-transform:uppercase; letter-spacing:.5px; font-weight:600}
+.k b{font-size:15pt; font-weight:800; letter-spacing:-.3px}
+h2{font-size:11.5pt; font-weight:700; margin:var(--s5) 0 var(--s3); display:flex; align-items:center; gap:9px}
+h2:before{content:""; width:5px; height:17px; border-radius:3px; background:var(--mesh)}
+.card{background:var(--wash); border:1px solid var(--line); border-radius:14px; padding:var(--s4) var(--s5)}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:var(--s4)}
+.crrow{display:grid; grid-template-columns:118px 1fr 46px; align-items:center; gap:9px; margin-bottom:7px}
+.crname{font-size:9pt; font-weight:600}
+.crtrack{height:12px; border-radius:6px; background:#f1f5f9; overflow:hidden}
+.crtrack i{display:block; height:100%; border-radius:6px}
+.crval{font-size:10pt; font-weight:800; text-align:right}
+.crtot{padding-top:6px; border-top:1px dashed var(--line)}
+.crtot .crname,.crtot .crval{color:var(--mut)}
+table{width:100%; border-collapse:collapse; font-size:9pt}
+th{text-align:right; font-size:7.6pt; text-transform:uppercase; letter-spacing:.5px; color:var(--mut); padding:0 0 7px; border-bottom:1.5px solid var(--line)}
+th:first-child{text-align:left}
+td{text-align:right; padding:7px 0; border-bottom:1px solid #f4f1fe; font-variant-numeric:tabular-nums}
+td:first-child{text-align:left; font-weight:600}
+tr:last-child td{border-bottom:0; color:var(--mut)}
+.pt{break-inside:avoid; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:var(--s4); margin-bottom:9px}
+.pth{display:flex; align-items:center; gap:9px; margin-bottom:6px}
+.num{font-size:9pt; font-weight:800; color:#fff; background:var(--mesh); width:23px; height:23px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex:0 0 auto}
+.pth h3{font-size:10.4pt; font-weight:700; flex:1}
+.pth em{font-style:normal; font-size:7.6pt; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--tc); border:1.4px solid var(--tc); border-radius:99px; padding:2px 9px}
+.pt p{color:var(--ink2); font-size:9.1pt}
+.todo{margin-top:7px; padding:7px 11px; border-radius:9px; background:var(--wash); border-left:3px solid #9333ea; font-size:9pt; font-weight:600}
+.foot{margin-top:var(--s5); padding-top:9px; border-top:1px solid var(--line); font-size:8pt; color:var(--mut); display:flex; justify-content:space-between}
+.warn{margin-top:var(--s4); border-radius:12px; padding:10px var(--s4); background:#fff7ed; border:1px solid #fed7aa; font-size:9pt; color:#9a3412; font-weight:600}
+.page2{break-before:page}
+</style></head><body>
+<div class="hero"><span class="date">7–13 ноября 2026</span>
+<h1>ДАСТО — СТО</h1><p>Google Ads · разбор недели и точки роста</p></div>
+
+<div class="kpi"><div class="k"><span>Расход</span><b>160,85 $</b></div>
+<div class="k"><span>Заявки</span><b>61</b></div>
+<div class="k"><span>Цена заявки</span><b>2,64 $</b></div>
+<div class="k"><span>Клики</span><b>343</b></div>
+<div class="k"><span>Цена клика</span><b>0,47 $</b></div>
+<div class="k"><span>Конверсия</span><b>17,8%</b></div></div>
+
+<h2>Куда уходит бюджет и откуда приходят заявки</h2>
+<div class="card"><svg viewBox="0 0 660 210" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="g0" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
+<linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+<linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#9333ea"/><stop offset="1" stop-color="#c026d3"/></linearGradient>
+<linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#db2777"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+</defs>
+<text x="0" y="19" font-size="11.5" font-weight="600" fill="#1e1b4b">Марки авто</text>
+<rect x="150" y="10" width="357.2" height="11" rx="5.5" fill="url(#g0)"/>
+<text x="514.2" y="19" font-size="10" font-weight="700" fill="#4f46e5">44,2%</text>
+<rect x="150" y="27" width="411.2" height="11" rx="5.5" fill="url(#g0)" opacity=".34"/>
+<text x="568.2" y="36" font-size="10" font-weight="700" fill="#94a3b8">50,8%</text>
+<text x="0" y="65" font-size="11.5" font-weight="600" fill="#1e1b4b">Общие запросы СТО</text>
+<rect x="150" y="56" width="251.9" height="11" rx="5.5" fill="url(#g1)"/>
+<text x="408.9" y="65" font-size="10" font-weight="700" fill="#4f46e5">31,1%</text>
+<rect x="150" y="73" width="199.0" height="11" rx="5.5" fill="url(#g1)" opacity=".34"/>
+<text x="356.0" y="82" font-size="10" font-weight="700" fill="#94a3b8">24,6%</text>
+<text x="0" y="111" font-size="11.5" font-weight="600" fill="#1e1b4b">Регулировка фар</text>
+<rect x="150" y="102" width="129.6" height="11" rx="5.5" fill="url(#g2)"/>
+<text x="286.6" y="111" font-size="10" font-weight="700" fill="#4f46e5">16,0%</text>
+<rect x="150" y="119" width="106.1" height="11" rx="5.5" fill="url(#g2)" opacity=".34"/>
+<text x="263.1" y="128" font-size="10" font-weight="700" fill="#94a3b8">13,1%</text>
+<text x="0" y="157" font-size="11.5" font-weight="600" fill="#1e1b4b">Развал</text>
+<rect x="150" y="148" width="70.4" height="11" rx="5.5" fill="url(#g3)"/>
+<text x="227.4" y="157" font-size="10" font-weight="700" fill="#4f46e5">8,7%</text>
+<rect x="150" y="165" width="92.8" height="11" rx="5.5" fill="url(#g3)" opacity=".34"/>
+<text x="249.8" y="174" font-size="10" font-weight="700" fill="#94a3b8">11,5%</text>
+<g font-size="9.5" fill="#64748b"><rect x="150" y="197" width="20" height="7" rx="3.5" fill="#4f46e5"/><text x="176" y="204">доля расхода</text><rect x="268" y="197" width="20" height="7" rx="3.5" fill="#4f46e5" opacity=".34"/><text x="294" y="204">доля заявок</text></g>
+</svg></div>
+
+<h2>Цена заявки по направлениям</h2>
+<div class="card"><svg viewBox="0 0 660 210" width="100%" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="c0" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
+<linearGradient id="c1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+<linearGradient id="c2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9333ea"/><stop offset="1" stop-color="#c026d3"/></linearGradient>
+<linearGradient id="c3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#db2777"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+</defs>
+<line x1="0" x2="660" y1="125.8" y2="125.8" stroke="#ede9fe"/>
+<text x="0" y="121.8" font-size="8.5" fill="#a5b4fc">1 $</text>
+<line x1="0" x2="660" y1="83.6" y2="83.6" stroke="#ede9fe"/>
+<text x="0" y="79.6" font-size="8.5" fill="#a5b4fc">2 $</text>
+<line x1="0" x2="660" y1="41.3" y2="41.3" stroke="#ede9fe"/>
+<text x="0" y="37.3" font-size="8.5" fill="#a5b4fc">3 $</text>
+<rect x="63.2" y="71.3" width="86" height="96.7" rx="9" fill="url(#c0)"/>
+<text x="106.2" y="63.3" text-anchor="middle" font-size="13" font-weight="800" fill="#1e1b4b">2,29 $</text>
+<text x="106.2" y="183.0" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Марки авто</text>
+<text x="106.2" y="196.0" text-anchor="middle" font-size="9" fill="#94a3b8">31 заявок</text>
+<rect x="212.4" y="27.0" width="86" height="141.0" rx="9" fill="url(#c1)"/>
+<text x="255.4" y="19.0" text-anchor="middle" font-size="13" font-weight="800" fill="#1e1b4b">3,34 $</text>
+<text x="255.4" y="183.0" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">СТО</text>
+<text x="255.4" y="196.0" text-anchor="middle" font-size="9" fill="#94a3b8">15 заявок</text>
+<rect x="361.6" y="32.0" width="86" height="136.0" rx="9" fill="url(#c2)"/>
+<text x="404.6" y="24.0" text-anchor="middle" font-size="13" font-weight="800" fill="#1e1b4b">3,22 $</text>
+<text x="404.6" y="183.0" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Регулировка фар</text>
+<text x="404.6" y="196.0" text-anchor="middle" font-size="9" fill="#94a3b8">8 заявок</text>
+<rect x="510.8" y="83.6" width="86" height="84.4" rx="9" fill="url(#c3)"/>
+<text x="553.8" y="75.6" text-anchor="middle" font-size="13" font-weight="800" fill="#1e1b4b">2,00 $</text>
+<text x="553.8" y="183.0" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Развал</text>
+<text x="553.8" y="196.0" text-anchor="middle" font-size="9" fill="#94a3b8">7 заявок</text>
+<line x1="0" x2="660" y1="56.5" y2="56.5" stroke="#db2777" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="660" y="51.5" text-anchor="end" font-size="9.5" font-weight="700" fill="#db2777">среднее 2,64 $</text>
+</svg></div>
+
+<div class="two">
+<div><h2>Конверсия клик → заявка</h2><div class="card"><div class="crrow">
+          <span class="crname">Марки авто</span>
+          <span class="crtrack"><i style="width:84.9%;background:linear-gradient(90deg,#2563eb,#4f46e5)"></i></span>
+          <b class="crval">21,2%</b></div>
+<div class="crrow">
+          <span class="crname">Общие запросы СТО</span>
+          <span class="crtrack"><i style="width:69.8%;background:linear-gradient(90deg,#4f46e5,#7c3aed)"></i></span>
+          <b class="crval">17,4%</b></div>
+<div class="crrow">
+          <span class="crname">Регулировка фар</span>
+          <span class="crtrack"><i style="width:44.4%;background:linear-gradient(90deg,#9333ea,#c026d3)"></i></span>
+          <b class="crval">11,1%</b></div>
+<div class="crrow">
+          <span class="crname">Развал</span>
+          <span class="crtrack"><i style="width:71.8%;background:linear-gradient(90deg,#db2777,#f472b6)"></i></span>
+          <b class="crval">17,9%</b></div>
+<div class="crrow crtot">
+      <span class="crname">Среднее</span>
+      <span class="crtrack"><i style="width:71.1%;background:#cbd5e1"></i></span>
+      <b class="crval">17,8%</b></div></div></div>
+<div><h2>Таблица недели</h2><div class="card"><table>
+<thead><tr><th>Направление</th><th>Расход</th><th>Клики</th><th>Заявки</th><th>CPA</th><th>CPC</th><th>CR</th></tr></thead>
+<tbody><tr><td>Марки авто</td><td>71,02 $</td><td>146</td><td>31</td><td>2,29 $</td><td>0,49 $</td><td>21,2%</td></tr>
+<tr><td>Общие запросы СТО</td><td>50,07 $</td><td>86</td><td>15</td><td>3,34 $</td><td>0,58 $</td><td>17,4%</td></tr>
+<tr><td>Регулировка фар</td><td>25,77 $</td><td>72</td><td>8</td><td>3,22 $</td><td>0,36 $</td><td>11,1%</td></tr>
+<tr><td>Развал</td><td>13,99 $</td><td>39</td><td>7</td><td>2,00 $</td><td>0,36 $</td><td>17,9%</td></tr>
+<tr><td>Проточка дисков</td><td>0,00 $</td><td>0</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Итого</td><td>160,85 $</td><td>343</td><td>61</td><td>2,64 $</td><td>0,47 $</td><td>17,8%</td></tr>
+</tbody></table></div></div>
+</div>
+
+<div class="page2"><h2>Точки роста</h2>
+<div class="pt">
+  <div class="pth"><span class="num">01</span><h3>Развал недогружен</h3><em style="--tc:#059669">рост</em></div>
+  <p>Лучшая цена заявки на аккаунте — 2,00 $ при 8,7% бюджета. Направление забирает 11,5% заявок, тратя почти вдвое меньше своей доли. Потолок по спросу не проверен: бюджет упирается в лимит раньше, чем выключается показ.</p>
+  <div class="todo">Поднять дневной бюджет и смотреть, держится ли CPA до 2,30 $.</div></div>
+<div class="pt">
+  <div class="pth"><span class="num">02</span><h3>Регулировка фар — дешёвый клик, слабая посадочная</h3><em style="--tc:#db2777">починить</em></div>
+  <p>Клик 0,36 $ — вместе с Развалом самый дешёвый. Но конверсия 11,1% против 17,8% средних: трафик приходит, а заявку не оставляют. Проблема не в аукционе, а в том, что видит человек после клика.</p>
+  <div class="todo">Разобрать страницу фар: цена, срок, один понятный шаг. Трафик уже оплачен.</div></div>
+<div class="pt">
+  <div class="pth"><span class="num">03</span><h3>Общие запросы СТО съедают треть бюджета</h3><em style="--tc:#d97706">подрезать</em></div>
+  <p>31,1% расхода дают 24,6% заявок. Клик 0,58 $ — самый дорогой, CPA 3,34 $ — выше среднего на 27%. Это нормально для широкой семантики, но в поисковых запросах лежит прямой мусор.</p>
+  <div class="todo">Согласовать минусовку: петруся бровки 30, асавтомастер, кедышко 24, ольшевского — 1,72 $ за неделю.</div></div>
+<div class="pt">
+  <div class="pth"><span class="num">04</span><h3>Марки авто — опора аккаунта</h3><em style="--tc:#4f46e5">держать</em></div>
+  <p>44,2% бюджета дают 50,8% заявок при CPA 2,29 $ ниже среднего. Единственное направление, которое отдаёт заявок больше своей доли расхода. Трогать нечего, кроме масштаба.</p>
+  <div class="todo">Держать как есть, наращивать только после Развала.</div></div>
+<div class="pt">
+  <div class="pth"><span class="num">05</span><h3>Проточка дисков стоит на нуле</h3><em style="--tc:#64748b">проверить</em></div>
+  <p>За неделю 0 расхода, 0 кликов, 0 заявок. Направление либо выключено, либо не проходит аукцион. Сезон при этом рабочий.</p>
+  <div class="todo">Проверить статус и ставку, прежде чем считать направление мёртвым.</div></div>
+<div class="warn">Лимит расходов аккаунта — 60,49 $ из 2165,00 $. При темпе 23 $/день это два дня. Кампании с выходных стоят на паузе, запуск — по вашему слову.</div>
+<div class="foot"><span>ДАСТО — СТО · 400-166-4019 · dasto.by</span><span>Данные — последняя удачная выгрузка 13.11.2026. Доступ к API сейчас отозван (invalid_grant).</span></div>
+</div>
+</body></html>
