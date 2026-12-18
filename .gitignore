@@ -15,3 +15,5 @@ __pycache__/
 06_звонки/
 06_офлайн/
 *.mp3
+*.key
+materialy/

@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ДАСТО — показатель качества: что можно сделать, 18.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Onest:wght@300;400;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8EAED;--card:#F7F8F9;--ink:#0D1014;--muted:#59606A;--line:#CDD2D8;
+  --accent:#5BC46A;--accent-deep:#2F9A48;--accent-soft:#E1F4DF;--on-acc:#0D1014;--on-acc-m:rgba(13,16,20,.68);
+  --dark:#0D1014;--dark2:#171B21;--dark-line:#262B33;--dark-muted:#98A0AA;
+  --bad:#D8442F;--bad-soft:#FBE4E0;--warn:#C97A16;--warn-soft:#FBF0DC;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:22px;color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+@media(max-width:700px){.wrap{padding:0 16px}}
+section{padding-block:88px}
+@media(max-width:640px){section{padding-block:56px}}
+.dark{background:var(--dark);color:#fff}
+.white{background:var(--card)}
+h1,h2,h3{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,5vw,54px);font-weight:800}
+h3{font-size:clamp(19px,2.1vw,25px);font-weight:700;line-height:1.15}
+p{margin:0 0 14px}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dark .label{color:var(--dark-muted)}
+.label b{color:var(--accent-deep);font-weight:600}
+.dark .label b{color:var(--accent)}
+.lead{font-size:clamp(17px,1.6vw,20px);font-weight:300;color:var(--muted);max-width:760px}
+.dark .lead{color:var(--dark-muted)}
+.acc{color:var(--accent-deep)}
+.dark .acc{color:var(--accent)}
+.num{font-variant-numeric:tabular-nums}
+.head{display:grid;gap:16px;margin-bottom:44px}
+/* hero */
+.hero{background:var(--dark);color:#fff;padding-block:0}
+.hero .wrap{padding-block:30px 60px;display:grid;gap:40px}
+.topbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.hero h1{font-weight:800;font-size:clamp(30px,5.6vw,68px);line-height:1.08;max-width:940px;margin-top:14px}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.18)}
+.spec>div{padding:20px 18px 4px 0;min-width:0}
+.spec>div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.18)}
+.spec .v{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,3.8vw,48px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.spec>div:first-child .v{color:var(--accent)}
+.spec .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dark-muted);margin-top:10px;line-height:1.45}
+@media(max-width:760px){.spec{grid-template-columns:1fr 1fr}.spec>div{padding:16px 10px 10px 0}.spec>div:nth-child(3),.spec>div:nth-child(4){border-top:1px solid rgba(255,255,255,.18)}.spec>div:nth-child(3){border-left:0;padding-left:0}}
+/* steps */
+.steps{display:grid;gap:18px;counter-reset:st}
+.step{background:var(--card);border-radius:var(--r);padding:32px;display:grid;gap:14px}
+.step.dk{background:var(--dark);color:#fff}
+.step.dk .lead{color:var(--dark-muted)}
+.st-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.st-n{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--accent-deep);white-space:nowrap}
+.dk .st-n{color:var(--accent)}
+.tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.ok{background:var(--accent-soft);color:var(--accent-deep)}
+.dk .tag{background:var(--dark2);color:var(--dark-muted)}
+@media(max-width:640px){.step{padding:22px 18px}}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 2px}
+th{text-align:left;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 10px 10px 0;font-weight:600}
+.dk th{color:var(--dark-muted)}
+th.r,td.r{text-align:right}
+td{padding:11px 10px 11px 0;border-top:1px solid var(--line);vertical-align:top}
+.dk td{border-top-color:var(--dark-line)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-mono);font-size:13.5px}
+td.hot{color:var(--bad);font-weight:600}
+td.good{color:var(--accent-deep);font-weight:600}
+.dk td.good{color:var(--accent)}
+tr.tot td{border-top:2px solid var(--ink);font-weight:700}
+.dk tr.tot td{border-top-color:#fff}
+.scroll{overflow-x:auto;margin:0 -4px;padding:0 4px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.stats>div{background:var(--paper);border-radius:16px;padding:16px;min-width:0}
+.dk .stats>div{background:var(--dark2)}
+.stats .v{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,2.4vw,30px);line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
+.stats>div.hl{background:var(--accent);color:var(--on-acc)}
+.stats>div.hl .l{color:var(--on-acc-m)}
+.stats>div.rd{background:var(--bad-soft)}.stats>div.rd .v{color:var(--bad)}
+.stats .l{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px;line-height:1.4}
+.dk .stats .l{color:var(--dark-muted)}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+/* misc */
+.did{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.did li{display:grid;grid-template-columns:16px 1fr;gap:10px;font-size:16px}
+.did li::before{content:"";width:11px;height:2px;background:var(--accent);margin-top:12px}
+.soul{margin-top:4px;font-size:clamp(16.5px,1.6vw,19px);border-left:3px solid var(--accent);padding-left:16px;max-width:720px}
+.soul b{font-weight:600;box-shadow:inset 0 -.45em 0 var(--accent-soft)}
+.dk .soul b{box-shadow:none;color:var(--accent)}
+.bars{display:grid;gap:8px;margin-top:4px}
+.bar{display:grid;grid-template-columns:minmax(120px,210px) 1fr auto;gap:12px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:11px;border-radius:999px;background:var(--accent)}
+.bar .t{height:11px;border-radius:999px;background:var(--line);overflow:hidden}
+.dk .bar .t{background:var(--dark-line)}
+.bar b{font-family:var(--f-mono);font-size:13px;font-weight:600;white-space:nowrap}
+.bar i.r{background:var(--bad)}.bar i.w{background:var(--warn)}
+@media(max-width:560px){.bar{grid-template-columns:1fr;gap:4px}.bar b{justify-self:start}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--paper);border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start}
+.dk .box{background:var(--dark2)}
+.box.acc{background:var(--accent);color:var(--on-acc)}
+.box.acc .label{color:var(--on-acc-m)}
+.box.red{background:var(--bad-soft)}
+.box h3{font-size:19px}
+.flowline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;margin-top:4px}
+.flowline span{padding:8px 13px;border-radius:999px;background:var(--paper)}
+.dk .flowline span{background:var(--dark2)}
+.flowline i{width:14px;height:2px;background:var(--accent)}
+.flowline span:last-child{background:var(--accent);color:var(--on-acc)}
+.foot{padding-block:40px;color:var(--muted);font-size:13px;font-family:var(--f-mono)}
+code{font-family:var(--f-mono);font-size:13.5px;background:var(--paper);padding:2px 7px;border-radius:6px}
+.dk code{background:var(--dark2);color:#fff}
+
+.hb-t{height:11px;border-radius:999px;background:var(--line);overflow:hidden;min-width:120px}
+.hb-t i{display:block;height:100%;float:left}
+.hb-t.split i{border-radius:0}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.k{font-weight:600}
+td.w{width:40%}
+td.bad,.bad{color:#B4341B;font-weight:700}
+td.good,.good{color:#2F7A3F}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin:18px 0}
+.lead{font-size:17px;line-height:1.55}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;
+     background:#FBE3DD;color:#B4341B;margin-left:8px;vertical-align:middle}
+.tag.ok{background:var(--accent-soft);color:#2F7A3F}
+ol.fix{line-height:1.6;padding-left:20px} ol.fix li{margin:10px 0}
+.small{color:var(--muted);font-size:13px}
+</style>
+</head><body>
+<header class="hero"><div class="wrap">
+<div class="topbar"><div class="label">ДАСТО · СТО · Минск</div><div class="label">18 декабря 2026</div></div>
+<h1>Показатель качества:<br>что можно сделать</h1>
+<p class="lead">Разбор по урокам курса, которые вы прислали, сверенный с фактическими настройками аккаунта и страницами сайта. Ничего в аккаунте не менялось.</p>
+<div class="spec">
+<div><div class="v">6,3</div><div class="k">средний показатель<br>качества</div></div>
+<div><div class="v">176</div><div class="k">ключей, и все<br>на фразовом типе</div></div>
+<div><div class="v">2 из 6</div><div class="k">видов расширений<br>объявлений</div></div>
+<div><div class="v">80–88 %</div><div class="k">потеря первого места<br>по рангу</div></div>
+</div></div></header>
+<section class="dark"><div class="wrap">
+<div class="head"><div class="label">Главное из урока · <b>почему само не выправится</b></div>
+<h2>Мы в замкнутом круге</h2>
+<p class="lead">Автор курса описывает его прямо, и мы в него попали. Каждое звено тянет вниз следующее.</p></div>
+<div class="steps">
+<div class="step dk"><div class="st-h"><div class="st-n">01</div><h3>Низкий показатель качества</h3></div>
+<p class="lead">Google ставит объявление ниже, чем могло бы при той же ставке.</p></div>
+<div class="step dk"><div class="st-h"><div class="st-n">02</div><h3>Низкая позиция</h3></div>
+<p class="lead">Мы теряем первое место по рангу в 80–88 % аукционов. Не из-за бюджета — по бюджету потерь ноль.</p></div>
+<div class="step dk"><div class="st-h"><div class="st-n">03</div><h3>Низкий CTR</h3></div>
+<p class="lead">Чем ниже объявление на странице, тем реже по нему кликают. Это закон, а не особенность нашей ниши.</p></div>
+<div class="step dk"><div class="st-h"><div class="st-n">04</div><h3>Показатель качества падает ещё ниже</h3></div>
+<p class="lead">Ожидаемый CTR — одна из трёх составляющих оценки. Круг замкнулся.</p></div>
+</div>
+<p class="soul" style="margin-top:28px">Выход, который даёт автор: <b>в начале поднять ставки, чтобы взять верхнюю позицию и набрать CTR</b>, а потом отпускать. Пока мы сидим внизу, оценка сама не вырастет.</p>
+</div></section>
+<section class="white"><div class="wrap">
+<div class="head"><div class="label">Сколько это стоит · <b>за 30 дней</b></div>
+<h2>Плохая оценка бьёт не по цене клика</h2>
+<p class="lead">Я проверил, и моё прежнее утверждение не подтвердилось: клик по ключу с низкой оценкой даже дешевле. Теряем мы на качестве трафика и на позиции.</p></div>
+<div class="scroll"><table>
+<tr><th>Оценка качества</th><th class="r">Расход</th><th class="r">Клики</th><th class="r">Цена клика</th><th class="r">Заявки</th><th class="r">Цена заявки</th></tr>
+<tr><td>3–5 — плохо</td><td class="num r">237,14 $</td><td class="num r">512</td><td class="num r">0,46 $</td><td class="num r">83,5</td><td class="num r hot">2,84 $</td></tr>
+<tr><td>6–7 — норма</td><td class="num r">403,71 $</td><td class="num r">766</td><td class="num r">0,53 $</td><td class="num r">168,0</td><td class="num r">2,40 $</td></tr>
+<tr><td>8+ — хорошо</td><td class="num r">17,29 $</td><td class="num r">25</td><td class="num r">0,69 $</td><td class="num r">11,0</td><td class="num r good">1,57 $</td></tr>
+<tr class="tot"><td>Итого</td><td class="num r">658,13 $</td><td class="num r">1303</td><td class="num r">0,51 $</td><td class="num r">262,5</td><td class="num r">2,51 $</td></tr>
+</table></div>
+<p class="soul" style="margin-top:22px">На ключи с плохой оценкой уходит <b>36 % бюджета</b>, и заявка с них дороже почти вдвое, чем с хороших.</p>
+</div></section>
+<section><div class="wrap">
+<div class="head"><div class="label">Сверка по урокам · <b>факт по аккаунту и сайту</b></div>
+<h2>Что у нас есть,<br>а чего нет</h2></div>
+<div class="grid2">
+<div class="box"><div class="label">Есть и работает</div>
+<ul class="did">
+<li>Релевантность объявлений — выше среднего у 125 ключей из 146</li>
+<li>Ключевые слова в заголовках объявлений</li>
+<li>Узкие группы: от 3 до 17 групп на кампанию</li>
+<li>Адаптивная вёрстка</li>
+<li>Скорость: Core Web Vitals чистые, 0 проблемных адресов</li>
+<li>Страницы «О компании» и «Контакты» — сделаны 17.12</li>
+<li>Политика конфиденциальности</li>
+<li>Уникальный текст, по объёму не меньше конкурентов</li>
+<li>Минус-слова ведутся</li>
+</ul></div>
+<div class="box" style="background:var(--bad-soft)"><div class="label">Нет — и урок об этом прямо говорит</div>
+<ul class="did">
+<li>Точного типа соответствия нет ни у одного ключа из 176</li>
+<li>Расширений всего два вида из шести возможных</li>
+<li>Пользовательского соглашения на сайте нет</li>
+<li>Title везде заканчивается названием сайта вместо ключа</li>
+<li>85 ключей по маркам ведут на главную, где марки нет в тексте</li>
+<li>Показатель отказов как фактор оценки ни разу не смотрели</li>
+</ul></div>
+</div></div></section>
+<section class="white"><div class="wrap">
+<div class="head"><div class="label">Что можно сделать · <b>по порядку</b></div>
+<h2>Шаги</h2>
+<p class="lead">Сверху — то, что даёт больше всего при наименьшем риске. Ни один шаг не выполнен: жду вашего слова по каждому.</p></div>
+<div class="steps">
+
+<div class="step"><div class="st-h"><div class="st-n">ШАГ 1</div><h3>Добрать расширения объявлений</h3>
+<span class="tag ok">риска нет</span><span class="tag">20 минут</span></div>
+<p class="lead">Сейчас стоят только уточнения и дополнительные ссылки. Нет структурированных описаний, номера телефона, адреса и цен. В уроке два объявления сравниваются рядом: с полным набором расширений объявление втрое больше по площади, и клик уходит к нему.</p>
+<p class="lead">Структуру кампаний не трогает, ключи не трогает, откатывается в один клик.</p></div>
+
+<div class="step"><div class="st-h"><div class="st-n">ШАГ 2</div><h3>Добавить пользовательское соглашение</h3>
+<span class="tag ok">риска нет</span><span class="tag">работа по сайту</span></div>
+<p class="lead">Урок 7 называет его прямо, вместе с политикой конфиденциальности: Google смотрит, что бизнес ничего не скрывает. Политика у нас есть, соглашения нет. Это новая страница — существующие не затрагивает.</p></div>
+
+<div class="step"><div class="st-h"><div class="st-n">ШАГ 3</div><h3>Переписать title: убрать название сайта, поставить ключи</h3>
+<span class="tag warn">правка существующих страниц</span><span class="tag">по одной</span></div>
+<p class="lead">Урок 4: «не надо писать название сайта, не нужны слова без нагрузки — title максимально короткий, максимум ключевых слов». У нас каждый title заканчивается на «| СТО Дасто», и это место можно отдать ключу.</p>
+<p class="lead">Так уже сделано со страницей развала: добавил «сход развал» в title и H1. Остальные — по вашему слову, по одной странице, с копией перед каждой правкой.</p></div>
+
+<div class="step"><div class="st-h"><div class="st-n">ШАГ 4</div><h3>Вынести доказанные ключи в точное соответствие</h3>
+<span class="tag warn">меняет структуру</span><span class="tag">обсудить</span></div>
+<p class="lead">Все 176 ключей сейчас на фразовом типе. Урок 2: ключ, который уже доказал, что приносит клиентов, надо вынести в отдельную группу с точным типом — и его оценка станет выше, чем у того же ключа с тем же объявлением внутри общей группы.</p>
+<p class="lead">Начать стоит с нескольких самых результативных, а не со всех сразу.</p></div>
+
+<div class="step"><div class="st-h"><div class="st-n">ШАГ 5</div><h3>Ключ «автосервис» — вывести из общей группы</h3>
+<span class="tag bad">74,18 $ за месяц</span><span class="tag">оценка 3</span></div>
+<p class="lead">Самый широкий запрос в аккаунте: по нему ищут что угодно, и хорошей оценки у него не будет никогда. Он тянет вниз среднюю по кампании «СТО - Общая». Либо отключить, либо вынести отдельно с минимальной ставкой.</p></div>
+
+<div class="step dk"><div class="st-h"><div class="st-n">ШАГ 6</div><h3>Страницы марок — отложено по вашему решению</h3>
+<span class="tag">не делаем</span></div>
+<p class="lead">85 ключей по маркам ведут на главную, где слова «BMW», «Мерседес», «Peugeot» нет ни в тегах, ни в тексте. Страницы под 16 марок готовы и лежат на сайте, но в рекламу не подключены — вы сказали не трогать, чтобы не сломать.</p></div>
+
+</div></div></section>
+<section><div class="wrap">
+<div class="head"><div class="label">Проверено и не подтвердилось · <b>чтобы не искать там</b></div>
+<h2>Что причиной не является</h2></div>
+<div class="scroll"><table>
+<tr><th>Версия</th><th>Чем проверено</th><th>Итог</th></tr>
+<tr><td>Сайт медленный</td><td>Core Web Vitals в Search Console, реальные данные за 90 дней</td><td class="good">12 адресов эффективных, 0 проблемных</td></tr>
+<tr><td>Мало текста на страницах</td><td>Сравнение с tonymotors.by, autoprofi.by, vsesto.by</td><td class="good">6,5–7,5 тыс. знаков — мы в середине</td></tr>
+<tr><td>Объявления нерелевантны</td><td>Поле «Релевантность объявлений» по всем ключам</td><td class="good">выше среднего у 125 из 146</td></tr>
+<tr><td>Кампании ведут не туда</td><td>Целевые адреса из объявлений</td><td>«Фары» и «Развал» ведут на свои страницы, и всё равно оценка ниже среднего</td></tr>
+<tr><td>Сайт не адаптивный</td><td>Проверка на мобильном разрешении</td><td class="good">вёрстка нормальная</td></tr>
+<tr><td>В присланном архиве есть ответ</td><td>Поиск по тексту 7 файлов</td><td>Quality Score, Google Ads, CTR — 0 упоминаний</td></tr>
+</table></div></div></section>
+<section class="dark"><div class="wrap">
+<div class="head"><div class="label">Сроки · <b>чего ждать</b></div>
+<h2>Быстро не будет</h2></div>
+<div class="grid2">
+<div class="box" style="background:var(--dark2)"><div class="label">Что говорит урок</div>
+<p class="lead" style="color:var(--dark-muted)">Автор курса предупреждает: отображаемая оценка обновляется с задержкой в неделю-две, поэтому правки приходится делать «вслепую» — проверять результат сразу бессмысленно.</p></div>
+<div class="box" style="background:var(--dark2)"><div class="label">Что это значит для нас</div>
+<p class="lead" style="color:var(--dark-muted)">Сайт вырос с 12 страниц до 45 только 17 декабря. Google их ещё индексирует. Даже если сделать всё из списка сегодня, цифра сдвинется не раньше чем через две-четыре недели.</p></div>
+</div>
+<p class="soul" style="margin-top:28px">Поэтому звать стороннего специалиста прямо сейчас смысла мало: <b>он упрётся в ту же стену ожидания</b>. Через месяц будет что показать и от чего отталкиваться.</p>
+</div></section>
+<footer style="background:var(--card);padding:40px 0"><div class="wrap">
+<div class="label">ДАСТО · показатель качества · 18.12.2026 · данные за 30 дней по 17.12 · расшифровка уроков сохранена в Реклама/materialy</div>
+</div></footer>
+</body></html>
