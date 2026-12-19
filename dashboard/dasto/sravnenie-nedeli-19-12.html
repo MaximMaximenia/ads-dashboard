@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<title>Минск и Гомель — сравнение недели</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Onest:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --paper:#E8EAED;--card:#F7F8F9;--ink:#0D1014;--muted:#59606A;--line:#CDD2D8;
+  --accent:#5BC46A;--accent-deep:#2F9A48;--accent-soft:#E1F4DF;
+  --dark:#0D1014;--dark-muted:#98A0AA;
+  --bad:#D8442F;--bad-soft:#FBE4E0;--warn:#C97A16;--warn-soft:#FBF0DC;
+  --blue:#1A73E8;--blue-soft:#E8F0FE;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--f-body);font-size:13px;line-height:1.5}
+.page{width:210mm;height:297mm;overflow:hidden;padding:13mm 12mm;margin:0 auto;background:#fff;page-break-after:always;position:relative}
+.page:last-child{page-break-after:auto}
+h1,h2{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.06;margin:0}
+h1{font-size:26px;font-weight:800}
+h2{font-size:17px;font-weight:800;margin:0 0 8px}
+p{margin:0 0 8px}
+.label{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);font-weight:300;font-size:13px}
+.mono{font-family:var(--f-mono)}
+.hero{background:var(--dark);color:#fff;margin:-13mm -12mm 7mm;padding:11mm 12mm 9mm}
+.hero .lead{color:var(--dark-muted);margin-top:7px;max-width:155mm}
+.hero .label{color:var(--dark-muted)}
+.sec{margin-bottom:6mm}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:5px}
+th{text-align:left;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 6px 5px 0;border-bottom:1px solid var(--line);font-weight:400}
+td{padding:6px 6px 6px 0;border-bottom:1px solid #E4E7EA;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{font-family:var(--f-mono);font-size:10px;color:var(--muted);white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--accent-soft);color:var(--accent-deep)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.note{border-left:3px solid var(--accent-deep);padding:8px 0 8px 12px;background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:0 9px 9px 0;margin:7px 0}
+.note.bad{border-left-color:var(--bad);background:linear-gradient(90deg,var(--bad-soft),transparent 70%)}
+.note.warn{border-left-color:var(--warn);background:linear-gradient(90deg,var(--warn-soft),transparent 70%)}
+.note b{font-size:13px}
+.ftr{position:absolute;bottom:6mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:8px;color:var(--muted);border-top:1px solid var(--line);padding-top:4px}
+.shot{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%}
+.mark{position:absolute;border:2.5px solid var(--bad);border-radius:7px;box-shadow:0 0 0 3px rgba(216,68,47,.14)}
+.mark.g{border-color:var(--accent-deep);box-shadow:0 0 0 3px rgba(47,154,72,.16)}
+.tagm{position:absolute;font-family:var(--f-mono);font-size:8.5px;font-weight:600;background:var(--bad);color:#fff;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.tagm.g{background:var(--accent-deep)}
+.cap{font-size:10.5px;color:var(--muted);margin-top:5px;font-family:var(--f-mono)}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page{margin:0}}
+.bars{display:grid;gap:4px;margin-top:6px}
+.bar{display:grid;grid-template-columns:46px 1fr 56px;gap:7px;align-items:center;font-size:10.5px}
+.bar .d{font-family:var(--f-mono);color:var(--muted)}
+.bar .t{height:15px;border-radius:4px;background:var(--accent)}
+.bar .t.lo{background:var(--bad)}
+.bar .t.md{background:var(--warn)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right;font-family:var(--f-mono)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:6px}
+.kpi .c{border:1.5px solid var(--line);border-radius:11px;padding:10px}
+.kpi .c .v{font-family:var(--f-display);font-weight:800;font-size:19px;line-height:1;letter-spacing:-.03em}
+.kpi .c .k{font-family:var(--f-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px;line-height:1.35}
+.kpi .c.bad{border-color:var(--bad);background:var(--bad-soft)}
+.kpi .c.bad .v{color:var(--bad)}
+.kpi .c.ok{border-color:var(--accent-deep);background:var(--accent-soft)}
+.kpi .c.ok .v{color:var(--accent-deep)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+.two .col{border:1.5px solid var(--line);border-radius:12px;padding:10px 11px}
+.two .col h3{font-family:var(--f-display);font-weight:800;font-size:13px;margin:0 0 7px;letter-spacing:-.02em}
+.two .col .row{display:flex;justify-content:space-between;font-size:11.5px;padding:3px 0;border-bottom:1px solid #EEF0F2}
+.two .col .row:last-child{border:0}
+.two .col .row b{font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:11px}
+.dn{display:grid;gap:3px;margin-top:5px}
+.dn .r{display:grid;grid-template-columns:50px 1fr 1fr;gap:6px;align-items:center;font-size:10px}
+.dn .r .d{font-family:var(--f-mono);color:var(--muted)}
+.dn .r .bb{display:flex;align-items:center;gap:5px}
+.dn .r .bb i{height:13px;border-radius:3px;background:var(--accent);display:block}
+.dn .r .bb i.lo{background:var(--bad)}
+.dn .r .bb i.md{background:var(--warn)}
+.dn .r .bb span{font-family:var(--f-mono);font-size:9.5px;color:var(--muted)}
+.hdr2{display:grid;grid-template-columns:50px 1fr 1fr;gap:6px;font-family:var(--f-mono);font-size:9px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:7px}
+</style></head><body>
+
+<div class="page">
+  <div class="hero">
+    <div class="label">ДАСТО Минск и АвтоБатя Гомель · 19 декабря 2026</div>
+    <h1>Просадка общая,<br>в обоих городах</h1>
+    <p class="lead">Люди приходят те же, а записываться перестали. И в Минске, и в Гомеле — в одни и те же дни.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Неделя к неделе</h2>
+    <div class="two">
+      <div class="col">
+        <h3>Минск</h3>
+        <div class="row"><span>Кликов было / стало</span><b>314 → 296</b></div>
+        <div class="row"><span>Заявок было / стало</span><b>84 → 46</b></div>
+        <div class="row"><span>Из клика в заявку</span><b style="color:var(--bad)">26,7% → 15,5%</b></div>
+        <div class="row"><span>Цена заявки</span><b style="color:var(--bad)">1,84 $ → 3,69 $</b></div>
+      </div>
+      <div class="col">
+        <h3>Гомель</h3>
+        <div class="row"><span>Кликов было / стало</span><b>187 → 166</b></div>
+        <div class="row"><span>Заявок было / стало</span><b>43 → 26</b></div>
+        <div class="row"><span>Из клика в заявку</span><b style="color:var(--bad)">22,9% → 15,6%</b></div>
+        <div class="row"><span>Цена заявки</span><b style="color:var(--bad)">2,14 $ → 4,70 $</b></div>
+      </div>
+    </div>
+    <div class="note bad">
+      <b>Кликов стало меньше всего на 6% и 11%. А заявок — вдвое меньше в обоих городах.</b><br>
+      Главное: после просадки доля записавшихся в двух разных городах сошлась почти в одну цифру — 15,5% и 15,6%. Разные сайты, разные кампании, разные люди. Совпасть так они могли только по внешней причине.
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>По дням: падают синхронно</h2>
+    <div class="hdr2"><span></span><span>Минск — доля записавшихся</span><span>Гомель — доля записавшихся</span></div>
+    <div class="dn">
+      <div class="r"><span class="d">07.12 пн</span><span class="bb"><i style="width:49%"></i><span>17,1%</span></span><span class="bb"><i style="width:57%"></i><span>20,1%</span></span></div>
+      <div class="r"><span class="d">08.12 вт</span><span class="bb"><i style="width:92%"></i><span>32,2%</span></span><span class="bb"><i style="width:59%"></i><span>20,8%</span></span></div>
+      <div class="r"><span class="d">09.12 ср</span><span class="bb"><i style="width:53%"></i><span>18,4%</span></span><span class="bb"><i style="width:86%"></i><span>30,0%</span></span></div>
+      <div class="r"><span class="d">10.12 чт</span><span class="bb"><i style="width:100%"></i><span>35,8%</span></span><span class="bb"><i style="width:100%"></i><span>43,0%</span></span></div>
+      <div class="r"><span class="d">11.12 пт</span><span class="bb"><i style="width:97%"></i><span>34,1%</span></span><span class="bb"><i style="width:93%"></i><span>40,0%</span></span></div>
+      <div class="r"><span class="d">14.12 пн</span><span class="bb"><i class="md" style="width:51%"></i><span>18,0%</span></span><span class="bb"><i class="md" style="width:45%"></i><span>19,2%</span></span></div>
+      <div class="r"><span class="d">15.12 вт</span><span class="bb"><i class="lo" style="width:29%"></i><span>10,3%</span></span><span class="bb"><i class="md" style="width:36%"></i><span>15,4%</span></span></div>
+      <div class="r"><span class="d">16.12 ср</span><span class="bb"><i class="md" style="width:54%"></i><span>19,1%</span></span><span class="bb"><i class="lo" style="width:32%"></i><span>13,8%</span></span></div>
+      <div class="r"><span class="d">17.12 чт</span><span class="bb"><i class="md" style="width:56%"></i><span>20,0%</span></span><span class="bb"><i class="md" style="width:58%"></i><span>24,9%</span></span></div>
+      <div class="r"><span class="d">18.12 пт</span><span class="bb"><i class="lo" style="width:23%"></i><span>8,1%</span></span><span class="bb"><i class="lo" style="width:8%"></i><span>3,4%</span></span></div>
+    </div>
+    <div class="cap">10 и 11 декабря — лучшие дни в обоих городах. 18 декабря — худшие в обоих</div>
+  </div>
+
+  <div class="sec" style="margin-top:5mm">
+    <h2>18 декабря отдельно</h2>
+    <div class="two">
+      <div class="col">
+        <h3>Минск</h3>
+        <div class="row"><span>Кликов</span><b>49</b></div>
+        <div class="row"><span>Заявок</span><b style="color:var(--bad)">4</b></div>
+        <div class="row"><span>Потрачено</span><b>33,66 $</b></div>
+        <div class="row"><span>Цена заявки</span><b style="color:var(--bad)">8,43 $</b></div>
+      </div>
+      <div class="col">
+        <h3>Гомель</h3>
+        <div class="row"><span>Кликов</span><b>29</b></div>
+        <div class="row"><span>Заявок</span><b style="color:var(--bad)">1</b></div>
+        <div class="row"><span>Потрачено</span><b>23,38 $</b></div>
+        <div class="row"><span>Цена заявки</span><b style="color:var(--bad)">23,38 $</b></div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:7px">78 человек пришли на два сайта и оставили 5 заявок на двоих. В обычный день с такого числа кликов выходит 16–18.</p>
+  </div>
+
+  <div class="ftr"><span>Минск и Гомель · сравнение недели</span><span>стр. 1 из 2</span></div>
+</div>
+
+<div class="page">
+  <div class="sec">
+    <h2>А была ли вообще просадка</h2>
+    <table>
+      <tr><th>Неделя с</th><th>Клики</th><th>Заявки</th><th>Доля</th><th>Цена</th></tr>
+      <tr><td>2 ноября</td><td class="n">291</td><td class="n">41</td><td class="n">14,1%</td><td class="n">3,60 $</td></tr>
+      <tr><td>9 ноября</td><td class="n">343</td><td class="n">61</td><td class="n">17,8%</td><td class="n">2,64 $</td></tr>
+      <tr><td>16 ноября</td><td class="n">348</td><td class="n">57</td><td class="n">16,4%</td><td class="n">2,92 $</td></tr>
+      <tr><td>23 ноября</td><td class="n">301</td><td class="n">69</td><td class="n">22,9%</td><td class="n">2,14 $</td></tr>
+      <tr><td>30 ноября</td><td class="n">346</td><td class="n">69</td><td class="n">20,0%</td><td class="n">2,48 $</td></tr>
+      <tr style="background:var(--accent-soft)"><td><b>7 декабря</b></td><td class="n">314</td><td class="n">84</td><td class="n"><b>26,7%</b></td><td class="n"><b>1,84 $</b></td></tr>
+      <tr style="background:var(--warn-soft)"><td><b>14 декабря</b></td><td class="n">296</td><td class="n">46</td><td class="n"><b>15,5%</b></td><td class="n"><b>3,69 $</b></td></tr>
+    </table>
+    <div class="note warn">
+      <b>Неделя 7 декабря была лучшей за полтора месяца, а не нынешняя — худшей.</b><br>
+      Обычный уровень с ноября — 14–20%. Сейчас 15,5%, то есть ровно в этом коридоре. Просело не «вообще», а по сравнению с одной очень удачной неделей.
+      <br><br>
+      Но 18 декабря выбивается и из этого: 8,1% в Минске и 3,4% в Гомеле — ниже любого дня за полтора месяца.
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Что проверил и отмёл</h2>
+    <table>
+      <tr><th>Версия</th><th>Проверка</th></tr>
+      <tr><td>Пошёл мусорный трафик</td><td>Нет. В обоих кабинетах только поиск Google, партнёрских площадок нет вообще</td></tr>
+      <tr><td>Сменились устройства</td><td>Нет. Как было 95% с телефонов, так и осталось. Упала доля записавшихся внутри самих телефонов: 28% → 16%</td></tr>
+      <tr><td>Сломалась одна из целей</td><td>Нет. Упали все сразу: в Минске нажатия на телефон −43%, вайбер −83%, телеграм −67%. Техническая поломка уронила бы одну</td></tr>
+      <tr><td>Виноваты правки в кабинете</td><td>Не сходится по времени. В Минске правил только я, в Гомеле — другой человек с телефона, а просели оба одинаково и в одни дни</td></tr>
+    </table>
+    <div class="note">
+      <b>Что остаётся.</b> Форма, где человек пишет имя и телефон, просела меньше всех — на 20%, тогда как быстрые нажатия на телефон и мессенджеры рухнули на 43–83%. Похоже, люди перед Новым годом смотрят и откладывают: позвонить прямо сейчас готовы куда реже, а кто решился — доходит до конца.
+    </div>
+  </div>
+
+  <div class="ftr"><span>Минск и Гомель · сравнение недели</span><span>стр. 2 из 2</span></div>
+</div>
+
+</body></html>
