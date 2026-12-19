@@ -4,155 +4,223 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carface — аудит Google Ads</title>
-<meta name="claude:search" content="Аудит рекламного аккаунта Google Ads студии тонировки: цифры за 30 дней, что мешает рекламе, ошибки в объявлениях, конверсиях и гео, проблемы сайта и план правок. Светлый отчёт с блоками находок и полями для комментариев.">
+<meta name="claude:search" content="Аудит рекламного аккаунта Google Ads студии тонировки: график расхода по дням с простоями, доля показов, структура конверсий, схема пути клиента, часы и дни, запросы, ошибки объявления и сайта, калькулятор прогноза заявок и выручки и план правок. Светлый отчёт с полями для комментариев.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--panel:#eef1f3;--steel:#d5dbe0;--ink:#111417;--mut:#58616a;--red:#e8251a;--ok:#14864b}
+:root{color-scheme:light;--bg:#fff;--panel:#eef1f3;--steel:#d5dbe0;--ink:#111417;--mut:#58616a;--red:#e8251a;--ok:#14864b;--blue:#2a6fdb}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.w{max-width:1040px;margin:0 auto;padding:0 18px}
-header{background:var(--steel);padding:36px 0 30px}
-h1{font:700 clamp(30px,5vw,46px)/1.05 'Inter Tight',sans-serif;margin:0 0 12px}
-h2{font:700 26px/1.15 'Inter Tight',sans-serif;margin:0 0 12px}
-h3{font:600 18px/1.3 'Inter Tight',sans-serif;margin:18px 0 6px}
-.lead{font-size:18px;max-width:760px;margin:0}
-.sub{color:var(--mut);font-size:14px;margin-top:10px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 0}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+header{background:var(--steel);padding:34px 0 28px}
+h1{font:700 clamp(30px,5vw,48px)/1.05 'Inter Tight',sans-serif;margin:0 0 12px}
+h2{font:700 clamp(22px,3vw,30px)/1.15 'Inter Tight',sans-serif;margin:0 0 10px}
+h3{font:600 17px/1.3 'Inter Tight',sans-serif;margin:16px 0 6px}
+p{max-width:780px}
+.lead{font-size:18px;margin:0}
+.sub{color:var(--mut);font-size:14px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0 0}
 .kpi div{background:#fff;padding:14px 16px;border-radius:10px}
-.kpi b{display:block;font:700 30px/1.1 'Inter Tight',sans-serif}
+.kpi b{display:block;font:700 32px/1.1 'Inter Tight',sans-serif}
 .kpi span{color:var(--mut);font-size:13px}
 .kpi .bad b{color:var(--red)}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;padding:12px 0;font-size:14px;white-space:nowrap;position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--steel)}
+nav a{color:var(--ink)}
 section{padding:34px 0;border-bottom:1px solid var(--steel)}
-.scroll{display:flex;gap:16px;overflow-x:auto;padding:12px 0;font-size:14px;white-space:nowrap}
-.scroll a{color:var(--ink)}
-.f{background:var(--panel);border-radius:10px;padding:14px 16px;margin:10px 0}
-.f.crit{border-left:5px solid var(--red)}
-.f.good{border-left:5px solid var(--ok)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;align-items:start}
+.f{background:var(--panel);border-radius:10px;padding:13px 16px;margin:10px 0}
 .f p{margin:4px 0}
-.tag{font-size:13px;font-weight:600;color:var(--red)}
-.good .tag{color:var(--ok)}
-.bars div{display:grid;grid-template-columns:90px minmax(0,1fr) 120px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
-.bars i{display:block;height:16px;background:var(--ink);border-radius:3px}
-.bars .r i{background:var(--red)}
+.f.crit{border-left:5px solid var(--red)}.f.good{border-left:5px solid var(--ok)}.f.mid{border-left:5px solid var(--blue)}
+.tag{font-size:13px;font-weight:600;color:var(--red)}.good .tag{color:var(--ok)}.mid .tag{color:var(--blue)}
+svg{display:block;width:100%}
+svg text{font:12px Inter,sans-serif;fill:var(--mut)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.stack{display:flex;height:46px;border-radius:8px;overflow:hidden;margin:10px 0 6px}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+.bars div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 110px;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.bars i{display:block;height:15px;background:var(--ink);border-radius:3px}
+.bars .r i{background:var(--red)}.bars .o i{background:var(--ok)}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.path div{background:var(--panel);border-radius:10px;padding:12px;font-size:14px;position:relative}
+.path b{display:block;font:600 15px 'Inter Tight',sans-serif;margin-bottom:4px}
+.path .x{outline:3px solid var(--red)}
+.path .x::after{content:"сломано";position:absolute;top:-10px;right:8px;background:var(--red);color:#fff;font-size:11px;padding:1px 6px;border-radius:4px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+label{display:block;font-size:14px;margin:10px 0 2px}
+label span{float:right;font-weight:600}
+input[type=range]{width:100%;height:32px;accent-color:var(--ink)}
+.out{background:var(--ink);color:#fff;border-radius:12px;padding:18px}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #333;font-size:15px}
+.out .row b{font:700 20px 'Inter Tight',sans-serif}
+.out .big b{font-size:30px;color:#7be3a6}
+.warn{color:#ffb4ae;font-size:13px;margin-top:8px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--steel);vertical-align:top}
-th{font-weight:600}
-ol li{margin:8px 0}
-textarea{width:100%;min-height:64px;font:16px Inter,sans-serif;padding:10px;border:1px solid var(--steel);border-radius:8px;margin-top:10px}
-textarea:focus,button:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+.tl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px dashed var(--steel);font-size:15px}
+.tl b{font-family:'Inter Tight',sans-serif}
+textarea{width:100%;min-height:60px;font:16px Inter,sans-serif;padding:10px;border:1px solid var(--steel);border-radius:8px;margin-top:12px}
+textarea:focus,button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 button{font:600 16px Inter,sans-serif;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer}
 #ok{margin-left:10px;color:var(--ok)}
-@media(max-width:600px){.bars div{grid-template-columns:70px minmax(0,1fr) 92px}}
+@media(max-width:600px){.bars div{grid-template-columns:minmax(0,120px) minmax(0,1fr) 80px}}
 </style>
 </head>
 <body>
 <header><div class="w">
-<h1>Реклама работает, но сама себя душит</h1>
-<p class="lead">Аккаунт «Тонировка Минск» (608-120-9300) ведёт на carface.by. Деньги на счёте кончились, и реклама стояла 16 дней. Остальное время её ограничивает слишком низкая цель стратегии. Реальных заявок с формы мало, а 4 из 5 «конверсий» — непонятные «исходящие клики».</p>
-<p class="sub">Данные из Google Ads через API и интерфейс, 19.11–19.12.2026. В кабинете я ничего не менял.</p>
+<h1>Реклама крутилась 44 дня из 105</h1>
+<p class="lead">Carface, аккаунт «Тонировка Минск» (608-120-9300). Когда реклама идёт, она работает: клик $0,33, CTR 13%, запросы целевые. Теряем на трёх вещах: деньги на счёте кончаются, стратегия зажата, звонки не считаются.</p>
+<p class="sub">Данные из Google Ads, 06.09–19.12.2026. В кабинете я ничего не менял.</p>
 <div class="kpi">
-<div><b>$42,90</b><span>расход за 30 дней</span></div>
-<div><b>129</b><span>кликов, CTR 13,5%, клик $0,33</span></div>
-<div class="bad"><b>3</b><span>заявки с формы за 30 дней ($14,3 за штуку)</span></div>
-<div class="bad"><b>27%</b><span>доля показов, 71% теряется из-за рейтинга</span></div>
-<div class="bad"><b>16 дней</b><span>без показов, 29.11–14.12</span></div>
+<div><b>$171</b><span>расход с запуска</span></div>
+<div><b>524</b><span>клика, $0,33 за клик</span></div>
+<div><b>21</b><span>заявка с формы, $8,15 за штуку</span></div>
+<div class="bad"><b>61</b><span>день без показов из 105</span></div>
+<div class="bad"><b>18%</b><span>доля показов сейчас, было ~50%</span></div>
 </div>
 </div></header>
 
-<div class="w"><nav class="scroll"><a href="#money">Деньги</a><a href="#strategy">Стратегия</a><a href="#conv">Конверсии</a><a href="#ads">Объявление</a><a href="#kw">Ключи</a><a href="#geo">Гео и время</a><a href="#site">Сайт</a><a href="#ok-list">Что в порядке</a><a href="#plan">План</a></nav></div>
+<div class="w"><nav class="scroll"><a href="#time">Простои</a><a href="#share">Доля показов</a><a href="#conv">Конверсии</a><a href="#path">Путь клиента</a><a href="#when">Часы и дни</a><a href="#terms">Запросы</a><a href="#ads">Объявление</a><a href="#site">Сайт</a><a href="#fc">Прогноз</a><a href="#plan">План</a></nav></div>
 
 <main class="w">
 
-<section id="money" data-b="Деньги">
-<h2>16 дней без рекламы: на счёте кончились деньги</h2>
-<p>Счёт пополняется вручную, предоплатой. В ноябре внесли $60 и откатали $59,96. С 29.11 показов ноль, в истории изменений за этот период пусто. 17.12 пополнили на $68, и реклама пошла. Сейчас на счёте $62,81, это примерно месяц при текущем темпе.</p>
-<div class="bars">
-<div><span>Сентябрь</span><i style="width:89%"></i><span>$65,92</span></div>
-<div><span>Октябрь</span><i style="width:100%"></i><span>$74,09</span></div>
-<div><span>Ноябрь</span><i style="width:81%"></i><span>$59,96</span></div>
-<div class="r"><span>Декабрь</span><i style="width:7%"></i><span>$5,22 (до 19.12)</span></div>
-</div>
-<div class="f crit"><span class="tag">Исправить</span><p>Включить автопополнение или договориться с клиентом пополнять при остатке $15. Каждый простой сбрасывает обучение стратегии.</p></div>
+<section id="time" data-b="Простои">
+<h2>Три простоя: деньги на счёте кончались</h2>
+<p>Каждый столбик — день. Красная полоса — дни без единого показа. Счёт пополняется вручную, предоплатой: в ноябре внесли $60 и откатали $59,96, потом 16 дней тишины, 17.12 пополнили на $68.</p>
+<div class="legend"><span><i style="background:var(--ink)"></i>расход за день</span><span><i style="background:var(--ok)"></i>заявка с формы</span><span><i style="background:#f6c9c6"></i>реклама стоит</span></div>
+<svg id="chDays" height="230"></svg>
+<div class="f crit"><span class="tag">Исправить</span><p>Включить автопополнение или пополнять при остатке $15. После каждого простоя стратегия заново учится, и первые дни идут хуже.</p></div>
 </section>
 
-<section id="strategy" data-b="Стратегия">
-<h2>Стратегия режет показы сама</h2>
-<p>Кампания одна, поиск, «Максимум конверсий» с целевой ценой конверсии $2,39. Бюджет $7 в день, а тратится $1,5–3: дело не в бюджете. Из-за бюджета теряется 2% показов, из-за рейтинга 71%. За последние 10 дней доля показов упала до 16%.</p>
-<p>Причина в цели $2,39: она посчитана по «конверсиям», где большинство — исходящие клики (следующий блок). Под реальные заявки такая цена слишком низкая, и Google просто не входит в аукцион.</p>
-<div class="f crit"><span class="tag">Исправить</span><p>Сначала навести порядок в конверсиях. Потом поднять цель до $5–6 или временно снять её совсем, бюджет оставить $7. Ждать рост доли показов и звонков за 7–10 дней.</p></div>
+<section id="share" data-b="Доля показов">
+<h2>Показываемся в 1 случае из 5</h2>
+<div class="g2">
+<div>
+<h3>Доля показов по неделям, %</h3>
+<svg id="chShare" height="220"></svg>
+<p class="sub">До 21.11 держалась около 50%. После 21.11 упала до 18–26%. В тот день владелец добавлял ключи с телефона. Что ещё поменялось, в истории не видно.</p>
+</div>
+<div>
+<h3>Куда уходят показы, 30 дней</h3>
+<div class="stack"><div style="width:27%;background:var(--ok)">27% наши</div><div style="width:71%;background:var(--red)">71% проиграли по рейтингу</div><div style="width:2%;background:var(--mut)"></div></div>
+<p class="sub">Из-за бюджета теряется 2%: дело не в деньгах. Бюджет $7 в день, а тратится $1,5–3.</p>
+<div class="f crit"><span class="tag">Причина</span><p>«Максимум конверсий» с целевой ценой $2,39. Цель посчитана по «исходящим кликам», под реальные заявки она слишком низкая, и Google просто не заходит в аукцион.</p></div>
+</div>
+</div>
 </section>
 
 <section id="conv" data-b="Конверсии">
-<h2>4 из 5 «конверсий» — неизвестно что</h2>
-<table>
-<tr><th>Действие</th><th>Учёт</th><th>30 дней</th><th>С 06.09</th></tr>
-<tr><td>Исходящий клик</td><td>основное, каждое</td><td>12</td><td>49</td></tr>
-<tr><td>Отправка формы</td><td>основное, одна на клик</td><td>3</td><td>21</td></tr>
-</table>
-<p>На сайте нет внешних ссылок, кроме шрифтов. Что именно GTM считает «исходящим кликом», через API не видно, в GTM я не заходил. Стратегия оптимизируется на это действие как на заявку.</p>
-<p>Звонков с сайта (клик по номеру) отдельной конверсией нет. Звонков из объявления (кнопка «Позвонить») тоже нет. При этом 96% кликов с телефонов, а скидка обещана «при звонке с сайта», то есть основной канал не меряется.</p>
-<div class="f crit"><span class="tag">Исправить</span><p>«Исходящий клик» перевести во второстепенные. Добавить основными «клик по номеру на сайте» и «звонок из объявления» от 30 секунд. Форму оставить. Сверить с клиентом, сколько реально звонков и заявок пришло в декабре.</p></div>
+<h2>Стратегия учится не на тех действиях</h2>
+<div class="g2">
+<div>
+<h3>Что Google считает заявкой, по месяцам</h3>
+<div class="legend"><span><i style="background:var(--ok)"></i>форма</span><span><i style="background:#b8c0c8"></i>«исходящий клик»</span></div>
+<svg id="chConv" height="210"></svg>
+</div>
+<div>
+<h3>Что есть и чего нет</h3>
+<div class="bars">
+<div class="o"><span>Форма → «спасибо»</span><i style="width:30%"></i><span>21 с запуска</span></div>
+<div><span>«Исходящий клик»</span><i style="width:70%;background:#b8c0c8"></i><span>49, неясно что</span></div>
+<div class="r"><span>Клик по номеру</span><i style="width:2%"></i><span>не считается</span></div>
+<div class="r"><span>Звонок из объявления</span><i style="width:2%"></i><span>не считается</span></div>
+</div>
+<p class="sub">96% кликов с телефонов, скидка обещана «при звонке с сайта», а звонки нигде не учитываются. Внешних ссылок на сайте нет, что GTM называет «исходящим кликом», через API не видно.</p>
+</div>
+</div>
+<div class="f crit"><span class="tag">Исправить</span><p>«Исходящий клик» перевести во второстепенные. Основными сделать форму, клик по номеру на сайте и звонок из объявления от 30 секунд.</p></div>
+</section>
+
+<section id="path" data-b="Путь клиента">
+<h2>Путь клиента: где рвётся</h2>
+<div class="path">
+<div><b>Запрос</b>«тонировка авто минск» — 58% всех кликов</div>
+<div class="x"><b>Объявление</b>Показ только в 18% случаев, опечатки, акция «полировка бесплатно»</div>
+<div><b>Сайт</b>Одна страница, цены от 250 BYN, в шапке ошибка в номере</div>
+<div class="x"><b>Звонок</b>Основной канал, не считается</div>
+<div class="x"><b>Форма → Telegram</b>Работает, но ключ бота открыт в коде</div>
+<div><b>Клиент</b>Сколько доехало, неизвестно: нужна сверка с владельцем</div>
+</div>
+</section>
+
+<section id="when" data-b="Часы и дни">
+<h2>Вечер и раннее утро — без заявок</h2>
+<div class="g2">
+<div><h3>Клики и конверсии по часам, с запуска</h3><div class="legend"><span><i style="background:var(--ink)"></i>клики</span><span><i style="background:var(--ok)"></i>конверсии</span></div><svg id="chHour" height="210"></svg>
+<p class="sub">8 ч и 19–21 ч: 93 клика, 1 конверсия. Мастерская работает 9–20, реклама 8–22.</p></div>
+<div><h3>По дням недели</h3><svg id="chDow" height="210"></svg>
+<p class="sub">Лучше всего четверг и суббота. Корректировки по дням пока рано: мало данных.</p></div>
+</div>
+<div class="f mid"><span class="tag">Улучшить</span><p>Расписание 9:00–20:00. Гео: вместо 5 кругов по 1–5 км поставить «Минск, только присутствие»: 110 из 129 кликов за месяц пришли от людей вне кругов, 3 клика из-за границы.</p></div>
+</section>
+
+<section id="terms" data-b="Запросы">
+<h2>Запросы чистые, два ключа тянут всё</h2>
+<div class="legend"><span>расход с запуска, $ · клики · конверсии</span></div>
+<div class="bars" id="terms"></div>
+<div class="f good"><span class="tag">В порядке</span><p>59 минус-слов отсекают окна, плёнку, «своими руками». Мусора почти нет.</p></div>
+<div class="f mid"><span class="tag">Добавить</span><p>«тонировка стекол минск» (на паузе, а люди ищут), «тонировка задней полусферы», «тонировка задних стекол». Показатель качества 6–8 — норм.</p></div>
 </section>
 
 <section id="ads" data-b="Объявление">
-<h2>Одно объявление, всё закреплено, есть опечатки</h2>
-<p>Одно адаптивное объявление, эффективность «Средняя». 13 из 14 заголовков закреплены по позициям, Google почти не может их комбинировать.</p>
-<h3>Опечатки, видны клиентам</h3>
-<p>«Даём гарантию 10 <b>глет</b>», «пузырей. <b>.</b>Работаем», «Тонировка машины в <b>Минск</b>».</p>
-<h3>Утверждения, которых нет на сайте (сверить с клиентом)</h3>
-<p>«Работаем с 2015 года», «Более 2000 довольных клиентов», «Рассчитать цену за 2 минуты» (калькулятора нет), ссылка «Тонировка фар» (такой услуги на сайте нет).</p>
-<h3>Расширения</h3>
-<p>Промоакция: «Полировка фар, скидка 100%», то есть бесплатно. На сайте полировка за 49 BYN при тонировке, на новых креативах тоже 49. Обещание в рекламе и на сайте расходится.</p>
-<p>Все ссылки ведут на одну главную. В кабинете два дубля: «Тонировка полусферы» и «Тонировка фар». Уточнения отсутствуют. В блоке «Удобства» стоит «Цена вас приятно удивит» вместо цены. Логотипа и картинок нет.</p>
-<div class="f crit"><span class="tag">Исправить</span><p>Исправить опечатки. Снять закрепления, кроме одного H1 с «Тонировка авто в Минске». Добавить второе объявление с ценой «от 290 BYN», как в креативах (на сайте пока «от 250», выровнять). Промоакцию привести к 49 BYN. Добавить уточнения: «Без снятия обшивок», «Стерильный бокс», «Гарантия 10 лет письменно», «Работаем без выходных». Добавить логотип и 3–4 фото работ.</p></div>
-</section>
-
-<section id="kw" data-b="Ключи">
-<h2>Ключи чистые, запросы целевые</h2>
-<p>42 ключа (5 на паузе), каждый в широком и фразовом соответствии. Показатель качества 6–8, у «тонировка авто уручье» 5. Два ключа, «тонировка авто минск» и «тонировка минск», забирают 58% расхода. Минус-слов 59, мусора в запросах почти нет: окна, плёнка, «своими руками» отсечены.</p>
-<p>Люди ищут то, что на паузе или не добавлено: «тонировка стёкол в минске» ($1,47 за 30 дней), «тонировка задней полусферы минск» (3 клика через широкое).</p>
-<div class="f"><span class="tag">Улучшить</span><p>Включить «тонировка стекол минск». Добавить фразой «тонировка задней полусферы» и «тонировка задних стекол». Запросы с названиями конкурентов (Bosston, Carlab и др.) пока без показов, минусовать не нужно.</p></div>
-</section>
-
-<section id="geo" data-b="Гео и время">
-<h2>Гео кругами, вечер впустую</h2>
-<p>Гео: 5 кругов радиусом 1–5 км, режим «присутствие или интерес». 110 из 129 кликов пришли от людей вне кругов, 3 клика из Германии, Казахстана и Турции ($1,22). Мастерская одна (Карвата, 88г), и тонировать едут со всего Минска.</p>
-<p>Время: реклама 8:00–22:00, мастерская 9:00–20:00.</p>
-<div class="bars">
-<div><span>9–11 ч</span><i style="width:55%"></i><span>20 кл., 0 конв.</span></div>
-<div><span>11–18 ч</span><i style="width:100%"></i><span>68 кл., 15 конв.</span></div>
-<div class="r"><span>18–22 ч</span><i style="width:56%"></i><span>41 кл., 0 конв.</span></div>
-</div>
-<div class="f"><span class="tag">Улучшить</span><p>Заменить круги на «Минск» с режимом «только присутствие». Расписание 9:00–20:00, либо вечер оставить с понижением ставки −30%, раз форма работает круглосуточно. Устройства не трогать: 96% кликов и все конверсии с телефонов.</p></div>
+<h2>Одно объявление, всё прибито гвоздями</h2>
+<table>
+<tr><th>Что</th><th>Сейчас</th><th>Как надо</th></tr>
+<tr><td>Объявления</td><td>Одно, эффективность «Средняя»</td><td>Два: второе с ценой «от 290 BYN» и акцией</td></tr>
+<tr><td>Закрепления</td><td>13 из 14 заголовков закреплены</td><td>Только один H1 «Тонировка авто в Минске»</td></tr>
+<tr><td>Опечатки</td><td>«10 глет», «. .Работаем», «в Минск»</td><td>Исправить</td></tr>
+<tr><td>Нет на сайте</td><td>«с 2015 года», «2000 клиентов», «цена за 2 минуты», «тонировка фар»</td><td>Подтвердить у владельца или убрать</td></tr>
+<tr><td>Промоакция</td><td>Полировка фар −100%</td><td>«Полировка фар 49 BYN при тонировке», как на сайте и в креативах</td></tr>
+<tr><td>Ссылки</td><td>6 штук, два дубля, все на главную</td><td>4 ссылки на якоря: цены, работы, гарантия, контакты</td></tr>
+<tr><td>Уточнения</td><td>Нет</td><td>Без снятия обшивок · Стерильный бокс · Гарантия 10 лет · Без выходных</td></tr>
+<tr><td>Картинки, логотип</td><td>Нет</td><td>Логотип + 4 фото работ</td></tr>
+</table>
 </section>
 
 <section id="site" data-b="Сайт">
-<h2>Сайт: открытый ключ бота и опечатка в номере</h2>
-<div class="f crit"><span class="tag">Срочно</span><p>Токен телеграм-бота лежит открытым текстом в файле tg.js, его видит любой посетитель. С ним можно слать спам в чат заявок или перехватить бота. Нужно сделать новый токен у @BotFather и отправлять заявки через обработчик на хостинге (PHP), а не из браузера. Это первое, что делаем с доступом к хостингу.</p></div>
-<div class="f crit"><span class="tag">Исправить</span><p>В шапке номер написан «+375 29 32-260-60», в остальных местах «322-60-60». Ссылка для звонка правильная, но глазами читается другой номер.</p></div>
-<div class="f"><span class="tag">Улучшить</span><p>Попап «Осталось 4 места по акции» не меняется: это видно при повторном заходе. Цены есть только на заднюю полусферу, нет «вкруг» и лобового. Нет якорей для ссылок объявления (#тарифы, #работы). Акцию с полировкой надо привести к одному виду в рекламе, на сайте и в креативах.</p></div>
-<p class="sub">Страница «спасибо» после формы есть, метки Google Ads и Метрики (111021405) стоят. Настройки GTM и Метрики я не открывал.</p>
+<h2>Сайт: две срочные вещи</h2>
+<div class="f crit"><span class="tag">Срочно</span><p>Ключ телеграм-бота лежит открытым текстом в tg.js. С ним кто угодно может слать спам в чат заявок или увести бота. Сменить ключ у @BotFather, заявки отправлять через обработчик на хостинге (hoster.by).</p></div>
+<div class="f crit"><span class="tag">Исправить</span><p>В шапке номер «+375 29 32-260-60», везде остальное «322-60-60».</p></div>
+<div class="f mid"><span class="tag">Улучшить</span><p>Цены «от 250» → привести к «от 290» как в рекламе или наоборот. Попап «Осталось 4 места» не меняется. Нет цен на «вкруг» и лобовое. Добавить якоря для ссылок объявления. Акция с фарами — 49 BYN везде.</p></div>
 </section>
 
-<section id="ok-list" data-b="Что в порядке">
-<h2>Что трогать не надо</h2>
-<div class="f good"><span class="tag">Работает</span><p>CTR 13,5% и клик $0,33: объявление цепляет. Запросы целевые, минус-слова собраны хорошо. Партнёры и КМС выключены, Google советует их включить, но не надо. Только поиск, только мобильные, ставка на форму через страницу «спасибо».</p></div>
-<p class="sub">Последние правки в кабинете были 21.11, ключи добавляли с телефона из приложения Google Ads под почтой владельца.</p>
+<section id="fc" data-b="Прогноз">
+<h2>Прогноз: двигай ползунки</h2>
+<p>Стартовые значения из аккаунта: клик $0,33, заявка с формы 4% кликов (21 из 524). Звонки и доезд не знаем, это допущения: поставь цифры владельца.</p>
+<div class="calc">
+<div>
+<label for="b">Бюджет в день, $ <span id="bv"></span></label><input id="b" type="range" min="2" max="20" step="1" value="7">
+<label for="cpc">Цена клика, $ <span id="cpcv"></span></label><input id="cpc" type="range" min="0.2" max="0.8" step="0.01" value="0.33">
+<label for="cr">Заявки с формы, % кликов <span id="crv"></span></label><input id="cr" type="range" min="1" max="10" step="0.5" value="4">
+<label for="cl">Звонков на одну заявку с формы (допущение) <span id="clv"></span></label><input id="cl" type="range" min="0" max="4" step="0.5" value="1">
+<label for="cv">Доезжает до мастерской, % (допущение) <span id="cvv"></span></label><input id="cv" type="range" min="10" max="90" step="5" value="50">
+<label for="ch">Средний чек, BYN <span id="chv"></span></label><input id="ch" type="range" min="250" max="900" step="10" value="290">
+<label for="fx">Курс, BYN за $ (поставь текущий) <span id="fxv"></span></label><input id="fx" type="range" min="2.5" max="3.8" step="0.05" value="3.2">
+</div>
+<div class="out" aria-live="polite">
+<div class="row"><span>Расход в месяц</span><b id="o1"></b></div>
+<div class="row"><span>Кликов в месяц</span><b id="o2"></b></div>
+<div class="row"><span>Заявок с формы</span><b id="o3"></b></div>
+<div class="row"><span>Звонков</span><b id="o4"></b></div>
+<div class="row"><span>Клиентов</span><b id="o5"></b></div>
+<div class="row big"><span>Выручка</span><b id="o6"></b></div>
+<div class="row"><span>Реклама на 1 клиента</span><b id="o7"></b></div>
+<div class="warn" id="o8"></div>
+</div>
+</div>
+<p class="sub">Потолок рынка: при 100% доли показов около 3 500 показов в месяц по Минску, это ~470 кликов при нынешнем CTR. Больше по этим запросам не купить.</p>
 </section>
 
 <section id="plan" data-b="План">
-<h2>План правок (делаю только после твоего ок)</h2>
-<ol>
-<li>Автопополнение или договорённость о пополнении на остатке $15.</li>
-<li>Конверсии: «исходящий клик» во второстепенные, добавить клик по номеру и звонок из объявления.</li>
-<li>Стратегия: цель с $2,39 на $5–6 или без цели на 2 недели.</li>
-<li>Объявление: опечатки, закрепления, второе объявление с ценой, промоакция на 49 BYN, уточнения, логотип, фото.</li>
-<li>Гео «Минск, только присутствие», расписание 9–20.</li>
-<li>Ключи: включить «тонировка стекол минск», добавить «задняя полусфера».</li>
-<li>Хостинг: новый токен бота, обработчик формы на сервере, номер в шапке, якоря.</li>
-</ol>
-<p class="sub">Чего рекламой не исправить: рынок маленький, при 100% доли показов это около 3 500 показов в месяц по Минску. Рост заявок кратный только вместе с сайтом и звонками, которые сейчас не считаются.</p>
+<h2>План правок (делаю после твоего ок)</h2>
+<div class="tl">
+<div><b>День 1</b><span>Пополнение без простоев. Сайт: новый ключ бота, обработчик формы, номер в шапке.</span></div>
+<div><b>День 1–2</b><span>Конверсии: звонки основными, «исходящий клик» второстепенным.</span></div>
+<div><b>День 2</b><span>Объявление: опечатки, закрепления, второе объявление, акция 49 BYN, уточнения, логотип, фото. Гео «Минск», время 9–20. Ключи «стекла», «задняя полусфера».</span></div>
+<div><b>День 3</b><span>Стратегия: цель $5–6 или без цели на 2 недели.</span></div>
+<div><b>День 10–14</b><span>Сверка с владельцем: сколько звонков и заявок пришло, сколько доехало. Решаем по бюджету.</span></div>
+</div>
 </section>
 
 <section data-b="Общий">
@@ -164,13 +232,54 @@ button{font:600 16px Inter,sans-serif;background:var(--ink);color:#fff;border:0;
 
 <script>
 {
-  const secs=[...document.querySelectorAll('section[data-b]')];
-  secs.forEach((s,i)=>{const t=document.createElement('textarea');t.id='c'+i;t.placeholder='Комментарий к блоку «'+s.dataset.b+'»';s.appendChild(t)});
-  document.getElementById('copy').addEventListener('click',async()=>{
-    const txt=secs.map((s,i)=>{const v=document.getElementById('c'+i).value.trim();return v?'['+s.dataset.b+'] '+v:''}).filter(Boolean).join('\n\n');
-    const ok=document.getElementById('ok');
-    try{await navigator.clipboard.writeText(txt||'(пусто)');ok.textContent='Скопировано'}catch(e){ok.textContent='Не вышло скопировать, выдели текст вручную'}
-  });
+const D={"days": [["09-06", 0.0, 0, 0, 0, 0], ["09-07", 0.0, 0, 0, 0, 0], ["09-08", 0.0, 0, 0, 0, 0], ["09-09", 0.0, 0, 0, 0, 0], ["09-10", 0.0, 0, 0, 0, 0], ["09-11", 0.0, 0, 0, 0, 0], ["09-12", 0.0, 0, 0, 0, 0], ["09-13", 0.0, 0, 0, 0, 0], ["09-14", 0.0, 0, 0, 0, 0], ["09-15", 0.0, 0, 0, 0, 0], ["09-16", 0.0, 0, 0, 0, 0], ["09-17", 0.0, 0, 0, 0, 0], ["09-18", 5.24, 13, 31, 0, 0], ["09-19", 5.14, 14, 58, 0, 4], ["09-20", 5.24, 15, 54, 2, 1], ["09-21", 5.18, 15, 71, 0, 1], ["09-22", 5.16, 17, 65, 0, 3], ["09-23", 4.85, 17, 77, 1, 1], ["09-24", 4.53, 16, 91, 1, 0], ["09-25", 4.76, 16, 66, 0, 0], ["09-26", 0.0, 0, 0, 0, 0], ["09-27", 0.0, 0, 0, 0, 0], ["09-28", 5.42, 18, 87, 1, 2], ["09-29", 4.92, 18, 79, 0, 0], ["09-30", 4.48, 17, 110, 2.33, 2], ["10-01", 5.1, 17, 88, 0.67, 3], ["10-02", 5.29, 20, 80, 0, 0], ["10-03", 5.95, 21, 86, 1, 3], ["10-04", 3.69, 13, 41, 0, 2], ["10-05", 0.0, 0, 2, 0, 0], ["10-06", 0.0, 0, 1, 0, 0], ["10-07", 0.0, 0, 1, 0, 0], ["10-08", 0.0, 0, 0, 0, 0], ["10-09", 0.0, 0, 2, 0, 0], ["10-10", 0.0, 0, 0, 0, 0], ["10-11", 0.0, 0, 0, 0, 0], ["10-12", 0.0, 0, 1, 0, 0], ["10-13", 0.0, 0, 2, 0, 0], ["10-14", 5.13, 15, 73, 1, 0], ["10-15", 9.09, 24, 77, 3, 2], ["10-16", 6.94, 24, 86, 1, 6], ["10-17", 8.52, 22, 116, 1, 2], ["10-18", 6.35, 18, 66, 0, 0], ["10-19", 5.67, 21, 68, 0, 1], ["10-20", 0.0, 0, 0, 0, 0], ["10-21", 0.0, 0, 0, 0, 0], ["10-22", 0.0, 0, 0, 0, 0], ["10-23", 0.0, 0, 0, 0, 0], ["10-24", 0.0, 0, 0, 0, 0], ["10-25", 0.0, 0, 0, 0, 0], ["10-26", 0.0, 0, 0, 0, 0], ["10-27", 0.0, 0, 0, 0, 0], ["10-28", 0.0, 0, 0, 0, 0], ["10-29", 0.0, 0, 0, 0, 0], ["10-30", 0.0, 0, 0, 0, 0], ["10-31", 0.0, 0, 0, 0, 0], ["11-01", 0.0, 0, 0, 0, 0], ["11-02", 0.0, 0, 0, 0, 0], ["11-03", 0.0, 0, 0, 0, 0], ["11-04", 0.0, 0, 0, 0, 0], ["11-05", 0.0, 0, 0, 0, 0], ["11-06", 0.0, 0, 0, 0, 0], ["11-07", 0.0, 0, 0, 0, 0], ["11-08", 0.0, 0, 0, 0, 0], ["11-09", 0.0, 0, 0, 0, 0], ["11-10", 0.0, 0, 0, 0, 0], ["11-11", 0.0, 0, 0, 0, 0], ["11-12", 0.0, 0, 0, 0, 0], ["11-13", 0.0, 0, 0, 0, 0], ["11-14", 0.0, 0, 0, 0, 0], ["11-15", 0.0, 0, 0, 0, 0], ["11-16", 0.19, 1, 14, 0, 0], ["11-17", 4.11, 8, 74, 0, 1], ["11-18", 5.75, 11, 76, 1, 2], ["11-19", 3.07, 7, 52, 0, 5], ["11-20", 3.04, 9, 64, 0, 0], ["11-21", 6.01, 18, 99, 0, 1], ["11-22", 3.48, 11, 76, 0, 1], ["11-23", 6.31, 23, 136, 0, 0], ["11-24", 9.85, 24, 164, 2, 0], ["11-25", 2.89, 9, 66, 0, 1], ["11-26", 1.99, 6, 103, 0, 1], ["11-27", 1.23, 7, 92, 0, 0], ["11-28", 2.17, 6, 57, 0, 1], ["11-29", 0.0, 0, 0, 0, 0], ["11-30", 0.0, 0, 0, 0, 0], ["12-01", 0.0, 0, 0, 0, 0], ["12-02", 0.0, 0, 0, 0, 0], ["12-03", 0.0, 0, 0, 0, 0], ["12-04", 0.0, 0, 0, 0, 0], ["12-05", 0.0, 0, 0, 0, 0], ["12-06", 0.0, 0, 0, 0, 0], ["12-07", 0.0, 0, 0, 0, 0], ["12-08", 0.0, 0, 0, 0, 0], ["12-09", 0.0, 0, 0, 0, 0], ["12-10", 0.0, 0, 0, 0, 0], ["12-11", 0.0, 0, 0, 0, 0], ["12-12", 0.0, 0, 0, 0, 0], ["12-13", 0.0, 0, 0, 0, 0], ["12-14", 0.0, 0, 0, 0, 0], ["12-15", 0.02, 1, 1, 0, 0], ["12-16", 0.0, 0, 0, 0, 0], ["12-17", 2.18, 5, 30, 1, 2], ["12-18", 0.67, 3, 18, 0, 0], ["12-19", 1.5, 4, 58, 2, 1]], "wk": [["09-14", 46], ["09-21", 51], ["09-28", 51], ["10-12", 52], ["10-19", 49], ["11-16", 53], ["11-23", 26], ["12-14", 18]], "hr": [[8, 19, 0], [9, 35, 3], [10, 47, 7.3], [11, 55, 9.3], [12, 48, 6], [13, 39, 10.5], [14, 50, 16], [15, 42, 6], [16, 36, 2.5], [17, 35, 5], [18, 44, 3.3], [19, 24, 0], [20, 26, 1], [21, 24, 0]], "dow": [["Пн", 78, 5], ["Вт", 68, 6], ["Ср", 69, 11.3], ["Чт", 75, 18.7], ["Пт", 92, 7], ["Сб", 85, 16], ["Вс", 57, 6]], "tr": [["тонировка авто минск", 64.36, 193, 30], ["тонировка минск", 26.86, 79, 7], ["тонировка авто минск цены", 5.69, 19, 3.3], ["тонировка авто в минске", 4.21, 10, 1], ["тонировка минск цены", 3.85, 14, 2.3], ["сколько стоит тонировка авто минск", 2.19, 6, 0], ["затонировать машину в минске", 2.17, 6, 1], ["тонировка задней полусферы минск", 2.14, 7, 0], ["тонировка стёкол в минске", 2.04, 4, 1], ["тонировка стекол минск", 1.16, 4, 0]]};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const txt=(p,x,y,s,anchor)=>{const t=el('text',{x,y,'text-anchor':anchor||'middle'},p);t.textContent=s;return t};
+function bars(svg,items,opt){
+  const draw=()=>{svg.innerHTML='';const W=svg.clientWidth,H=+svg.getAttribute('height'),L=34,B=24,T=8,n=items.length,bw=(W-L)/n;
+    const max=opt.max||Math.max(...items.map(opt.v))*1.1||1;
+    for(let k=0;k<=4;k++){const y=T+(H-T-B)*(1-k/4);el('line',{x1:L,x2:W,y1:y,y2:y,stroke:'#e3e7ea'},svg);txt(svg,L-6,y+4,opt.fmt?opt.fmt(max*k/4):Math.round(max*k/4),'end')}
+    items.forEach((d,i)=>{const x=L+i*bw;
+      if(opt.off&&opt.off(d))el('rect',{x,y:T,width:bw,height:H-T-B,fill:'#f6c9c6'},svg);
+      const v=opt.v(d),h=(H-T-B)*v/max;el('rect',{x:x+bw*.15,y:H-B-h,width:Math.max(1,bw*.7),height:h,fill:opt.c||'#111417',rx:1},svg);
+      if(opt.v2){const v2=opt.v2(d);if(v2>0){const h2=(H-T-B)*v2/max;el('rect',{x:x+bw*.15,y:H-B-h-h2,width:Math.max(1,bw*.7),height:h2,fill:opt.c2},svg)}}
+      if(opt.dot&&opt.dot(d)>0)el('circle',{cx:x+bw/2,cy:H-B-h-6,r:Math.min(4,bw/2),fill:'#14864b'},svg);
+      if(opt.lab&&opt.lab(d,i))txt(svg,x+bw/2,H-6,opt.lab(d,i));
+      if(opt.top)txt(svg,x+bw/2,H-B-h-(opt.v2?(H-T-B)*opt.v2(d)/max:0)-5,opt.top(d));
+    })};
+  new ResizeObserver(draw).observe(svg)}
+const days=D.days;
+bars(document.getElementById('chDays'),days,{v:d=>d[1],off:d=>d[3]===0,dot:d=>d[4],lab:(d,i)=>(i%14===0?d[0].split('-').reverse().join('.'):''),fmt:v=>'$'+v.toFixed(0)});
+bars(document.getElementById('chShare'),D.wk,{v:d=>d[1],max:60,lab:d=>d[0].split('-').reverse().join('.'),top:d=>d[1]+'%',c:'#2a6fdb'});
+const mon=[['Сен',7.3,14],['Окт',7.7,19],['Ноя',3,13],['Дек',3,3]];
+bars(document.getElementById('chConv'),mon,{v:d=>d[1],v2:d=>d[2],c:'#14864b',c2:'#b8c0c8',max:30,lab:d=>d[0],top:d=>Math.round(d[1])+' / '+d[2]});
+const hr=D.hr;
+bars(document.getElementById('chHour'),hr,{v:d=>d[1],dot:d=>0,lab:d=>d[0],top:d=>d[2]?d[2]:'0'});
+bars(document.getElementById('chDow'),D.dow,{v:d=>d[1],lab:d=>d[0],top:d=>d[2]+' конв.'});
+const tm=Math.max(...D.tr.map(t=>t[1]));
+document.getElementById('terms').innerHTML=D.tr.map(t=>`<div${t[3]>0?' class="o"':''}><span>${t[0].replace(/[&<>]/g,'')}</span><i style="width:${(t[1]/tm*100).toFixed(1)}%"></i><span>$${t[1]} · ${t[2]} · ${t[3]}</span></div>`).join('');
+const ids=['b','cpc','cr','cl','cv','ch','fx'],g=i=>+document.getElementById(i).value,f0=n=>Math.round(n).toLocaleString('ru-RU');
+function calc(){
+  document.getElementById('bv').textContent='$'+g('b');document.getElementById('cpcv').textContent='$'+g('cpc').toFixed(2);
+  document.getElementById('crv').textContent=g('cr')+'%';document.getElementById('clv').textContent=g('cl');
+  document.getElementById('cvv').textContent=g('cv')+'%';document.getElementById('chv').textContent=g('ch')+' BYN';document.getElementById('fxv').textContent=g('fx').toFixed(2);
+  let spend=g('b')*30.4,clicks=spend/g('cpc'),warn='';
+  if(clicks>470){clicks=470;spend=clicks*g('cpc');warn='Упёрлись в потолок рынка: больше ~470 кликов в месяц по этим запросам не купить, остаток бюджета не потратится.'}
+  const forms=clicks*g('cr')/100,calls=forms*g('cl'),cli=(forms+calls)*g('cv')/100,rev=cli*g('ch');
+  document.getElementById('o1').textContent='$'+f0(spend)+' · '+f0(spend*g('fx'))+' BYN';
+  document.getElementById('o2').textContent=f0(clicks);document.getElementById('o3').textContent=f0(forms);
+  document.getElementById('o4').textContent=f0(calls);document.getElementById('o5').textContent=f0(cli);
+  document.getElementById('o6').textContent=f0(rev)+' BYN';
+  document.getElementById('o7').textContent=cli?f0(spend*g('fx')/cli)+' BYN':'—';
+  document.getElementById('o8').textContent=warn}
+ids.forEach(i=>document.getElementById(i).addEventListener('input',calc));calc();
+const secs=[...document.querySelectorAll('section[data-b]')];
+secs.forEach((s,i)=>{const t=document.createElement('textarea');t.id='c'+i;t.placeholder='Комментарий к блоку «'+s.dataset.b+'»';s.appendChild(t)});
+document.getElementById('copy').addEventListener('click',async()=>{
+  const out=secs.map((s,i)=>{const v=document.getElementById('c'+i).value.trim();return v?'['+s.dataset.b+'] '+v:''}).filter(Boolean).join('\n\n');
+  const ok=document.getElementById('ok');
+  try{await navigator.clipboard.writeText(out||'(пусто)');ok.textContent='Скопировано'}catch(e){ok.textContent='Не вышло, выдели текст вручную'}});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
