@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<title>Гомель · АвтоБатя — разбор кабинета</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Onest:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8EAED;--card:#F7F8F9;--ink:#0D1014;--muted:#59606A;--line:#CDD2D8;
+  --accent:#5BC46A;--accent-deep:#2F9A48;--accent-soft:#E1F4DF;
+  --dark:#0D1014;--dark-muted:#98A0AA;
+  --bad:#D8442F;--bad-soft:#FBE4E0;--warn:#C97A16;--warn-soft:#FBF0DC;
+  --blue:#1A73E8;--blue-soft:#E8F0FE;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--f-body);font-size:13px;line-height:1.5}
+.page{width:210mm;height:297mm;overflow:hidden;padding:13mm 12mm;margin:0 auto;background:#fff;page-break-after:always;position:relative}
+.page:last-child{page-break-after:auto}
+h1,h2{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.06;margin:0}
+h1{font-size:26px;font-weight:800}
+h2{font-size:17px;font-weight:800;margin:0 0 8px}
+p{margin:0 0 8px}
+.label{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);font-weight:300;font-size:13px}
+.mono{font-family:var(--f-mono)}
+.hero{background:var(--dark);color:#fff;margin:-13mm -12mm 7mm;padding:11mm 12mm 9mm}
+.hero .lead{color:var(--dark-muted);margin-top:7px;max-width:155mm}
+.hero .label{color:var(--dark-muted)}
+.sec{margin-bottom:6mm}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:5px}
+th{text-align:left;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 6px 5px 0;border-bottom:1px solid var(--line);font-weight:400}
+td{padding:6px 6px 6px 0;border-bottom:1px solid #E4E7EA;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{font-family:var(--f-mono);font-size:10px;color:var(--muted);white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--accent-soft);color:var(--accent-deep)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.note{border-left:3px solid var(--accent-deep);padding:8px 0 8px 12px;background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:0 9px 9px 0;margin:7px 0}
+.note.bad{border-left-color:var(--bad);background:linear-gradient(90deg,var(--bad-soft),transparent 70%)}
+.note.warn{border-left-color:var(--warn);background:linear-gradient(90deg,var(--warn-soft),transparent 70%)}
+.note b{font-size:13px}
+.ftr{position:absolute;bottom:6mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:8px;color:var(--muted);border-top:1px solid var(--line);padding-top:4px}
+.shot{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%}
+.mark{position:absolute;border:2.5px solid var(--bad);border-radius:7px;box-shadow:0 0 0 3px rgba(216,68,47,.14)}
+.mark.g{border-color:var(--accent-deep);box-shadow:0 0 0 3px rgba(47,154,72,.16)}
+.tagm{position:absolute;font-family:var(--f-mono);font-size:8.5px;font-weight:600;background:var(--bad);color:#fff;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.tagm.g{background:var(--accent-deep)}
+.cap{font-size:10.5px;color:var(--muted);margin-top:5px;font-family:var(--f-mono)}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page{margin:0}}
+.bars{display:grid;gap:4px;margin-top:6px}
+.bar{display:grid;grid-template-columns:46px 1fr 56px;gap:7px;align-items:center;font-size:10.5px}
+.bar .d{font-family:var(--f-mono);color:var(--muted)}
+.bar .t{height:15px;border-radius:4px;background:var(--accent)}
+.bar .t.lo{background:var(--bad)}
+.bar .t.md{background:var(--warn)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right;font-family:var(--f-mono)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:6px}
+.kpi .c{border:1.5px solid var(--line);border-radius:11px;padding:10px}
+.kpi .c .v{font-family:var(--f-display);font-weight:800;font-size:19px;line-height:1;letter-spacing:-.03em}
+.kpi .c .k{font-family:var(--f-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px;line-height:1.35}
+.kpi .c.bad{border-color:var(--bad);background:var(--bad-soft)}
+.kpi .c.bad .v{color:var(--bad)}
+.kpi .c.ok{border-color:var(--accent-deep);background:var(--accent-soft)}
+.kpi .c.ok .v{color:var(--accent-deep)}
+</style></head><body>
+
+<div class="page">
+  <div class="hero">
+    <div class="label">АвтоБатя · Гомель · кабинет 358-996-0105 · 19 декабря 2026</div>
+    <h1>Разбор кабинета</h1>
+    <p class="lead">За месяц цифры хорошие. За последнюю неделю — развалились вдвое. Разбираемся почему.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Месяц против недели</h2>
+    <div class="kpi">
+      <div class="c ok"><div class="v">2,37 $</div><div class="k">цена заявки<br>за 30 дней</div></div>
+      <div class="c bad"><div class="v">4,43 $</div><div class="k">цена заявки<br>за 7 дней</div></div>
+      <div class="c"><div class="v">214</div><div class="k">заявок<br>за месяц</div></div>
+      <div class="c"><div class="v">507 $</div><div class="k">потрачено<br>за месяц</div></div>
+    </div>
+    <p class="lead" style="margin-top:8px">Цена заявки выросла почти вдвое. CTR упал с 11,4% до 9,5%. При этом расход в день вырос с 10–14 $ до 20–32 $.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Что происходило по дням</h2>
+    <div class="bars">
+      <div class="bar"><span class="d">07.12</span><span class="t" style="width:12%"></span><span class="v">2,72 $</span></div>
+      <div class="bar"><span class="d">08.12</span><span class="t" style="width:9%"></span><span class="v">2,22 $</span></div>
+      <div class="bar"><span class="d">09.12</span><span class="t" style="width:8%"></span><span class="v">1,76 $</span></div>
+      <div class="bar"><span class="d">10.12</span><span class="t" style="width:5%"></span><span class="v">1,19 $</span></div>
+      <div class="bar"><span class="d">11.12</span><span class="t" style="width:5%"></span><span class="v">1,09 $</span></div>
+      <div class="bar"><span class="d">12.12</span><span class="t" style="width:10%"></span><span class="v">2,44 $</span></div>
+      <div class="bar"><span class="d">14.12</span><span class="t md" style="width:13%"></span><span class="v">3,12 $</span></div>
+      <div class="bar"><span class="d">15.12</span><span class="t md" style="width:23%"></span><span class="v">5,39 $</span></div>
+      <div class="bar"><span class="d">16.12</span><span class="t md" style="width:26%"></span><span class="v">6,01 $</span></div>
+      <div class="bar"><span class="d">17.12</span><span class="t" style="width:11%"></span><span class="v">2,51 $</span></div>
+      <div class="bar"><span class="d">18.12</span><span class="t lo" style="width:100%"></span><span class="v">23,38 $</span></div>
+    </div>
+    <div class="cap">Цена одной заявки по дням. До 12 декабря держалась около 1–2 $, потом поехала</div>
+  </div>
+
+  <div class="sec">
+    <h2>Почему: кабинет крутят с телефона</h2>
+    <svg viewBox="0 0 722 120" style="width:100%;height:auto;margin-top:3px">
+      <defs><marker id="g1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L7,3 L0,6 z" fill="#D8442F"/></marker></defs>
+      <rect x="4" y="8" width="150" height="46" rx="10" fill="#FBF0DC" stroke="#C97A16" stroke-width="1.6"/>
+      <text x="79" y="27" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#59606A">14 декабря, 19:37</text>
+      <text x="79" y="44" text-anchor="middle" font-family="Onest,sans-serif" font-size="12" font-weight="600">снял целевые цены</text>
+
+      <rect x="4" y="64" width="150" height="46" rx="10" fill="#FBF0DC" stroke="#C97A16" stroke-width="1.6"/>
+      <text x="79" y="83" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#59606A">18 декабря, 16:43</text>
+      <text x="79" y="100" text-anchor="middle" font-family="Onest,sans-serif" font-size="12" font-weight="600">вернул обратно</text>
+
+      <path d="M156,31 C186,31 186,60 216,60" stroke="#D8442F" stroke-width="2" fill="none" marker-end="url(#g1)"/>
+      <path d="M156,87 C186,87 186,60 216,60" stroke="#D8442F" stroke-width="2" fill="none" marker-end="url(#g1)"/>
+
+      <rect x="222" y="34" width="196" height="52" rx="11" fill="#FBE4E0" stroke="#D8442F" stroke-width="2"/>
+      <text x="320" y="56" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="13" font-weight="800" fill="#D8442F">ОБУЧЕНИЕ</text>
+      <text x="320" y="74" text-anchor="middle" font-family="Onest,sans-serif" font-size="11.5">запускается заново</text>
+
+      <line x1="420" y1="60" x2="444" y2="60" stroke="#D8442F" stroke-width="2" marker-end="url(#g1)"/>
+
+      <rect x="450" y="34" width="268" height="52" rx="11" fill="#fff" stroke="#D8442F" stroke-width="1.8"/>
+      <text x="584" y="54" text-anchor="middle" font-family="Onest,sans-serif" font-size="12" font-weight="600">Цена заявки: 1,09 $ → 6,01 $ → 23,38 $</text>
+      <text x="584" y="73" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#59606A">18 декабря — одна заявка за весь день</text>
+    </svg>
+    <div class="note bad">
+      <b>Кабинет Гомеля правит <span class="mono">artorder11@gmail.com</span> с мобильного приложения.</b><br>
+      Шесть изменений за месяц, все с телефона. Твоей почты среди них нет ни разу. В Минске наоборот — только ты. Кто это и зачем крутит целевые цены, стоит выяснить: каждая такая правка сбивает обучение.
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:5mm">
+    <h2>Две работающие кампании</h2>
+    <table>
+      <tr><th>Кампания</th><th>Клики</th><th>Расход</th><th>Заявки</th><th>Цена</th><th>Бюджет</th></tr>
+      <tr><td><b>СТО + Электрика</b></td><td class="n">706</td><td class="n">305,83 $</td><td class="n">159,8</td><td class="n">1,91 $</td><td class="n">11 $/день</td></tr>
+      <tr><td><b>Подвеска + Тормозная</b></td><td class="n">314</td><td class="n">201,57 $</td><td class="n">54,5</td><td class="n">3,70 $</td><td class="n">10 $/день</td></tr>
+    </table>
+    <p class="lead" style="margin-top:6px">«Подвеска» вдвое дороже по заявке при вдвое меньшем объёме. Целевая цена там тоже вдвое выше — 3,50 $ против 1,80 $.</p>
+  </div>
+
+  <div class="ftr"><span>АвтоБатя · Гомель · разбор кабинета</span><span>стр. 1 из 2</span></div>
+</div>
+
+<div class="page">
+  <div class="sec">
+    <h2>Что здесь вообще считается заявкой</h2>
+    <table>
+      <tr><th>Цель</th><th>Срабатывает</th><th>За 30 дней</th></tr>
+      <tr><td><b>Запись</b></td><td class="k">нажали на номер телефона</td><td class="n">164,3</td></tr>
+      <tr><td><b>Проложить маршрут</b></td><td class="k">открыли карту</td><td class="n">50,0</td></tr>
+      <tr><td colspan="2"><b>Отправка формы</b> — цели нет вообще</td><td class="n" style="color:var(--bad)">0</td></tr>
+    </table>
+    <div class="note warn">
+      <b>Каждая четвёртая «заявка» — это просто открытие карты.</b><br>
+      Человек посмотрел, как доехать. Может приедет, может нет — обращением это не является. Если считать только нажатия на телефон, заявок за месяц не 214, а 164, и цена не 2,37 $, а 3,09 $.
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Куда уходят деньги</h2>
+    <table>
+      <tr><th>Ключ</th><th>Тип</th><th>Качество</th><th>Расход</th><th>Заявки</th><th>Цена</th></tr>
+      <tr><td>сто гомель</td><td class="k">фразовое</td><td class="n">7</td><td class="n">121,59 $</td><td class="n">52,6</td><td class="n">2,31 $</td></tr>
+      <tr><td>сто авто гомель</td><td class="k">фразовое</td><td class="n">5</td><td class="n">67,21 $</td><td class="n">48,2</td><td class="n">1,40 $</td></tr>
+      <tr><td>автосервис гомель</td><td class="k">точное</td><td class="n">5</td><td class="n">24,15 $</td><td class="n">6,0</td><td class="n">4,02 $</td></tr>
+      <tr><td><b>ремонт подвески</b></td><td class="k">фразовое</td><td class="n">5</td><td class="n">19,25 $</td><td class="n">1,0</td><td class="n" style="color:var(--bad)">19,25 $</td></tr>
+      <tr><td>диагностика подвески гомель</td><td class="k">точное</td><td class="n">10</td><td class="n">19,09 $</td><td class="n">10,7</td><td class="n">1,79 $</td></tr>
+    </table>
+    <p class="lead" style="margin-top:7px">Средний показатель качества 6,6 — это прилично, в Минске хуже. Но 35% расхода уходит на ключи с оценкой 3–5, и 68 $ из 191 $ — на запросы, которые не дали ни одной заявки.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Что стоит поправить</h2>
+    <table>
+      <tr><th>Что</th><th>Почему</th></tr>
+      <tr><td><b>Добавить цель на отправку формы</b></td><td>Сейчас все заявки с форм сайта невидимы — ни в отчётах, ни в оптимизации</td></tr>
+      <tr><td><b>Выяснить, кто правит кабинет с телефона</b></td><td>Шесть правок за месяц, каждая сбивает обучение. Разнобой в цене заявки идёт ровно от них</td></tr>
+      <tr><td><b>Сменить гео на «только присутствие»</b></td><td>Сейчас стоит «присутствие или интерес» — реклама идёт и тем, кто не в Гомеле. Пока утекло немного, 1,53 $, но настройка рискованная</td></tr>
+      <tr><td><b>Разобраться с «ремонт подвески»</b></td><td>19,25 $ за одну заявку — это худший ключ в кабинете</td></tr>
+      <tr><td><b>Вынести маршрут из основных целей</b></td><td>Открытие карты — не обращение, а стратегия оптимизируется под него наравне со звонком</td></tr>
+    </table>
+    <div class="note">
+      <b>Ничего не менял — кабинет только смотрел.</b> Это список к обсуждению с Мариной.
+    </div>
+  </div>
+
+  <div class="ftr"><span>АвтоБатя · Гомель · разбор кабинета</span><span>стр. 2 из 2</span></div>
+</div>
+
+</body></html>
