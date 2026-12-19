@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carface — аудит Google Ads</title>
+<meta name="claude:search" content="Аудит рекламного аккаунта Google Ads студии тонировки: цифры за 30 дней, что мешает рекламе, ошибки в объявлениях, конверсиях и гео, проблемы сайта и план правок. Светлый отчёт с блоками находок и полями для комментариев.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#eef1f3;--steel:#d5dbe0;--ink:#111417;--mut:#58616a;--red:#e8251a;--ok:#14864b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:var(--steel);padding:36px 0 30px}
+h1{font:700 clamp(30px,5vw,46px)/1.05 'Inter Tight',sans-serif;margin:0 0 12px}
+h2{font:700 26px/1.15 'Inter Tight',sans-serif;margin:0 0 12px}
+h3{font:600 18px/1.3 'Inter Tight',sans-serif;margin:18px 0 6px}
+.lead{font-size:18px;max-width:760px;margin:0}
+.sub{color:var(--mut);font-size:14px;margin-top:10px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 0}
+.kpi div{background:#fff;padding:14px 16px;border-radius:10px}
+.kpi b{display:block;font:700 30px/1.1 'Inter Tight',sans-serif}
+.kpi span{color:var(--mut);font-size:13px}
+.kpi .bad b{color:var(--red)}
+section{padding:34px 0;border-bottom:1px solid var(--steel)}
+.scroll{display:flex;gap:16px;overflow-x:auto;padding:12px 0;font-size:14px;white-space:nowrap}
+.scroll a{color:var(--ink)}
+.f{background:var(--panel);border-radius:10px;padding:14px 16px;margin:10px 0}
+.f.crit{border-left:5px solid var(--red)}
+.f.good{border-left:5px solid var(--ok)}
+.f p{margin:4px 0}
+.tag{font-size:13px;font-weight:600;color:var(--red)}
+.good .tag{color:var(--ok)}
+.bars div{display:grid;grid-template-columns:90px minmax(0,1fr) 120px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bars i{display:block;height:16px;background:var(--ink);border-radius:3px}
+.bars .r i{background:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--steel);vertical-align:top}
+th{font-weight:600}
+ol li{margin:8px 0}
+textarea{width:100%;min-height:64px;font:16px Inter,sans-serif;padding:10px;border:1px solid var(--steel);border-radius:8px;margin-top:10px}
+textarea:focus,button:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+button{font:600 16px Inter,sans-serif;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer}
+#ok{margin-left:10px;color:var(--ok)}
+@media(max-width:600px){.bars div{grid-template-columns:70px minmax(0,1fr) 92px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Реклама работает, но сама себя душит</h1>
+<p class="lead">Аккаунт «Тонировка Минск» (608-120-9300) ведёт на carface.by. Деньги на счёте кончились, и реклама стояла 16 дней. Остальное время её ограничивает слишком низкая цель стратегии. Реальных заявок с формы мало, а 4 из 5 «конверсий» — непонятные «исходящие клики».</p>
+<p class="sub">Данные из Google Ads через API и интерфейс, 19.11–19.12.2026. В кабинете я ничего не менял.</p>
+<div class="kpi">
+<div><b>$42,90</b><span>расход за 30 дней</span></div>
+<div><b>129</b><span>кликов, CTR 13,5%, клик $0,33</span></div>
+<div class="bad"><b>3</b><span>заявки с формы за 30 дней ($14,3 за штуку)</span></div>
+<div class="bad"><b>27%</b><span>доля показов, 71% теряется из-за рейтинга</span></div>
+<div class="bad"><b>16 дней</b><span>без показов, 29.11–14.12</span></div>
+</div>
+</div></header>
+
+<div class="w"><nav class="scroll"><a href="#money">Деньги</a><a href="#strategy">Стратегия</a><a href="#conv">Конверсии</a><a href="#ads">Объявление</a><a href="#kw">Ключи</a><a href="#geo">Гео и время</a><a href="#site">Сайт</a><a href="#ok-list">Что в порядке</a><a href="#plan">План</a></nav></div>
+
+<main class="w">
+
+<section id="money" data-b="Деньги">
+<h2>16 дней без рекламы: на счёте кончились деньги</h2>
+<p>Счёт пополняется вручную, предоплатой. В ноябре внесли $60 и откатали $59,96. С 29.11 показов ноль, в истории изменений за этот период пусто. 17.12 пополнили на $68, и реклама пошла. Сейчас на счёте $62,81, это примерно месяц при текущем темпе.</p>
+<div class="bars">
+<div><span>Сентябрь</span><i style="width:89%"></i><span>$65,92</span></div>
+<div><span>Октябрь</span><i style="width:100%"></i><span>$74,09</span></div>
+<div><span>Ноябрь</span><i style="width:81%"></i><span>$59,96</span></div>
+<div class="r"><span>Декабрь</span><i style="width:7%"></i><span>$5,22 (до 19.12)</span></div>
+</div>
+<div class="f crit"><span class="tag">Исправить</span><p>Включить автопополнение или договориться с клиентом пополнять при остатке $15. Каждый простой сбрасывает обучение стратегии.</p></div>
+</section>
+
+<section id="strategy" data-b="Стратегия">
+<h2>Стратегия режет показы сама</h2>
+<p>Кампания одна, поиск, «Максимум конверсий» с целевой ценой конверсии $2,39. Бюджет $7 в день, а тратится $1,5–3: дело не в бюджете. Из-за бюджета теряется 2% показов, из-за рейтинга 71%. За последние 10 дней доля показов упала до 16%.</p>
+<p>Причина в цели $2,39: она посчитана по «конверсиям», где большинство — исходящие клики (следующий блок). Под реальные заявки такая цена слишком низкая, и Google просто не входит в аукцион.</p>
+<div class="f crit"><span class="tag">Исправить</span><p>Сначала навести порядок в конверсиях. Потом поднять цель до $5–6 или временно снять её совсем, бюджет оставить $7. Ждать рост доли показов и звонков за 7–10 дней.</p></div>
+</section>
+
+<section id="conv" data-b="Конверсии">
+<h2>4 из 5 «конверсий» — неизвестно что</h2>
+<table>
+<tr><th>Действие</th><th>Учёт</th><th>30 дней</th><th>С 06.09</th></tr>
+<tr><td>Исходящий клик</td><td>основное, каждое</td><td>12</td><td>49</td></tr>
+<tr><td>Отправка формы</td><td>основное, одна на клик</td><td>3</td><td>21</td></tr>
+</table>
+<p>На сайте нет внешних ссылок, кроме шрифтов. Что именно GTM считает «исходящим кликом», через API не видно, в GTM я не заходил. Стратегия оптимизируется на это действие как на заявку.</p>
+<p>Звонков с сайта (клик по номеру) отдельной конверсией нет. Звонков из объявления (кнопка «Позвонить») тоже нет. При этом 96% кликов с телефонов, а скидка обещана «при звонке с сайта», то есть основной канал не меряется.</p>
+<div class="f crit"><span class="tag">Исправить</span><p>«Исходящий клик» перевести во второстепенные. Добавить основными «клик по номеру на сайте» и «звонок из объявления» от 30 секунд. Форму оставить. Сверить с клиентом, сколько реально звонков и заявок пришло в декабре.</p></div>
+</section>
+
+<section id="ads" data-b="Объявление">
+<h2>Одно объявление, всё закреплено, есть опечатки</h2>
+<p>Одно адаптивное объявление, эффективность «Средняя». 13 из 14 заголовков закреплены по позициям, Google почти не может их комбинировать.</p>
+<h3>Опечатки, видны клиентам</h3>
+<p>«Даём гарантию 10 <b>глет</b>», «пузырей. <b>.</b>Работаем», «Тонировка машины в <b>Минск</b>».</p>
+<h3>Утверждения, которых нет на сайте (сверить с клиентом)</h3>
+<p>«Работаем с 2015 года», «Более 2000 довольных клиентов», «Рассчитать цену за 2 минуты» (калькулятора нет), ссылка «Тонировка фар» (такой услуги на сайте нет).</p>
+<h3>Расширения</h3>
+<p>Промоакция: «Полировка фар, скидка 100%», то есть бесплатно. На сайте полировка за 49 BYN при тонировке, на новых креативах тоже 49. Обещание в рекламе и на сайте расходится.</p>
+<p>Все ссылки ведут на одну главную. В кабинете два дубля: «Тонировка полусферы» и «Тонировка фар». Уточнения отсутствуют. В блоке «Удобства» стоит «Цена вас приятно удивит» вместо цены. Логотипа и картинок нет.</p>
+<div class="f crit"><span class="tag">Исправить</span><p>Исправить опечатки. Снять закрепления, кроме одного H1 с «Тонировка авто в Минске». Добавить второе объявление с ценой «от 290 BYN», как в креативах (на сайте пока «от 250», выровнять). Промоакцию привести к 49 BYN. Добавить уточнения: «Без снятия обшивок», «Стерильный бокс», «Гарантия 10 лет письменно», «Работаем без выходных». Добавить логотип и 3–4 фото работ.</p></div>
+</section>
+
+<section id="kw" data-b="Ключи">
+<h2>Ключи чистые, запросы целевые</h2>
+<p>42 ключа (5 на паузе), каждый в широком и фразовом соответствии. Показатель качества 6–8, у «тонировка авто уручье» 5. Два ключа, «тонировка авто минск» и «тонировка минск», забирают 58% расхода. Минус-слов 59, мусора в запросах почти нет: окна, плёнка, «своими руками» отсечены.</p>
+<p>Люди ищут то, что на паузе или не добавлено: «тонировка стёкол в минске» ($1,47 за 30 дней), «тонировка задней полусферы минск» (3 клика через широкое).</p>
+<div class="f"><span class="tag">Улучшить</span><p>Включить «тонировка стекол минск». Добавить фразой «тонировка задней полусферы» и «тонировка задних стекол». Запросы с названиями конкурентов (Bosston, Carlab и др.) пока без показов, минусовать не нужно.</p></div>
+</section>
+
+<section id="geo" data-b="Гео и время">
+<h2>Гео кругами, вечер впустую</h2>
+<p>Гео: 5 кругов радиусом 1–5 км, режим «присутствие или интерес». 110 из 129 кликов пришли от людей вне кругов, 3 клика из Германии, Казахстана и Турции ($1,22). Мастерская одна (Карвата, 88г), и тонировать едут со всего Минска.</p>
+<p>Время: реклама 8:00–22:00, мастерская 9:00–20:00.</p>
+<div class="bars">
+<div><span>9–11 ч</span><i style="width:55%"></i><span>20 кл., 0 конв.</span></div>
+<div><span>11–18 ч</span><i style="width:100%"></i><span>68 кл., 15 конв.</span></div>
+<div class="r"><span>18–22 ч</span><i style="width:56%"></i><span>41 кл., 0 конв.</span></div>
+</div>
+<div class="f"><span class="tag">Улучшить</span><p>Заменить круги на «Минск» с режимом «только присутствие». Расписание 9:00–20:00, либо вечер оставить с понижением ставки −30%, раз форма работает круглосуточно. Устройства не трогать: 96% кликов и все конверсии с телефонов.</p></div>
+</section>
+
+<section id="site" data-b="Сайт">
+<h2>Сайт: открытый ключ бота и опечатка в номере</h2>
+<div class="f crit"><span class="tag">Срочно</span><p>Токен телеграм-бота лежит открытым текстом в файле tg.js, его видит любой посетитель. С ним можно слать спам в чат заявок или перехватить бота. Нужно сделать новый токен у @BotFather и отправлять заявки через обработчик на хостинге (PHP), а не из браузера. Это первое, что делаем с доступом к хостингу.</p></div>
+<div class="f crit"><span class="tag">Исправить</span><p>В шапке номер написан «+375 29 32-260-60», в остальных местах «322-60-60». Ссылка для звонка правильная, но глазами читается другой номер.</p></div>
+<div class="f"><span class="tag">Улучшить</span><p>Попап «Осталось 4 места по акции» не меняется: это видно при повторном заходе. Цены есть только на заднюю полусферу, нет «вкруг» и лобового. Нет якорей для ссылок объявления (#тарифы, #работы). Акцию с полировкой надо привести к одному виду в рекламе, на сайте и в креативах.</p></div>
+<p class="sub">Страница «спасибо» после формы есть, метки Google Ads и Метрики (111021405) стоят. Настройки GTM и Метрики я не открывал.</p>
+</section>
+
+<section id="ok-list" data-b="Что в порядке">
+<h2>Что трогать не надо</h2>
+<div class="f good"><span class="tag">Работает</span><p>CTR 13,5% и клик $0,33: объявление цепляет. Запросы целевые, минус-слова собраны хорошо. Партнёры и КМС выключены, Google советует их включить, но не надо. Только поиск, только мобильные, ставка на форму через страницу «спасибо».</p></div>
+<p class="sub">Последние правки в кабинете были 21.11, ключи добавляли с телефона из приложения Google Ads под почтой владельца.</p>
+</section>
+
+<section id="plan" data-b="План">
+<h2>План правок (делаю только после твоего ок)</h2>
+<ol>
+<li>Автопополнение или договорённость о пополнении на остатке $15.</li>
+<li>Конверсии: «исходящий клик» во второстепенные, добавить клик по номеру и звонок из объявления.</li>
+<li>Стратегия: цель с $2,39 на $5–6 или без цели на 2 недели.</li>
+<li>Объявление: опечатки, закрепления, второе объявление с ценой, промоакция на 49 BYN, уточнения, логотип, фото.</li>
+<li>Гео «Минск, только присутствие», расписание 9–20.</li>
+<li>Ключи: включить «тонировка стекол минск», добавить «задняя полусфера».</li>
+<li>Хостинг: новый токен бота, обработчик формы на сервере, номер в шапке, якоря.</li>
+</ol>
+<p class="sub">Чего рекламой не исправить: рынок маленький, при 100% доли показов это около 3 500 показов в месяц по Минску. Рост заявок кратный только вместе с сайтом и звонками, которые сейчас не считаются.</p>
+</section>
+
+<section data-b="Общий">
+<h2>Комментарии</h2>
+<p>Пиши под любым блоком, потом нажми кнопку и вставь в чат.</p>
+<button id="copy">Скопировать все комменты</button><span id="ok"></span>
+</section>
+</main>
+
+<script>
+{
+  const secs=[...document.querySelectorAll('section[data-b]')];
+  secs.forEach((s,i)=>{const t=document.createElement('textarea');t.id='c'+i;t.placeholder='Комментарий к блоку «'+s.dataset.b+'»';s.appendChild(t)});
+  document.getElementById('copy').addEventListener('click',async()=>{
+    const txt=secs.map((s,i)=>{const v=document.getElementById('c'+i).value.trim();return v?'['+s.dataset.b+'] '+v:''}).filter(Boolean).join('\n\n');
+    const ok=document.getElementById('ok');
+    try{await navigator.clipboard.writeText(txt||'(пусто)');ok.textContent='Скопировано'}catch(e){ok.textContent='Не вышло скопировать, выдели текст вручную'}
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
