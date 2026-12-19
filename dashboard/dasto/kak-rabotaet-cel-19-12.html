@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как срабатывает цель — ДАСТО и Гомель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Onest:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8EAED;--card:#F7F8F9;--ink:#0D1014;--muted:#59606A;--line:#CDD2D8;
+  --accent:#5BC46A;--accent-deep:#2F9A48;--accent-soft:#E1F4DF;
+  --dark:#0D1014;--dark-muted:#98A0AA;
+  --bad:#D8442F;--bad-soft:#FBE4E0;--warn:#C97A16;--warn-soft:#FBF0DC;
+  --blue:#2563EB;--blue-soft:#E8EFFE;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--f-body);font-size:13px;line-height:1.5}
+.page{width:210mm;height:297mm;overflow:hidden;padding:14mm 13mm;margin:0 auto;background:#fff;page-break-after:always;position:relative}
+.page:last-child{page-break-after:auto}
+h1,h2,h3{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.06;margin:0}
+h1{font-size:27px;font-weight:800}
+h2{font-size:18px;font-weight:800;margin:0 0 10px}
+h3{font-size:14px;font-weight:700}
+p{margin:0 0 9px}
+.label{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);font-weight:300;font-size:14px}
+.mono{font-family:var(--f-mono)}
+.hero{background:var(--dark);color:#fff;margin:-14mm -13mm 9mm;padding:13mm 13mm 11mm}
+.hero h1{max-width:150mm}
+.hero .lead{color:var(--dark-muted);margin-top:8px;max-width:150mm}
+.hero .label{color:var(--dark-muted)}
+.sec{margin-bottom:6.5mm}
+.card{background:var(--card);border-radius:12px;padding:11px 13px;border:1px solid var(--line)}
+.flow{display:grid;grid-template-columns:1fr;gap:0;margin:7px 0}
+.fl{display:grid;grid-template-columns:28px 1fr;gap:11px;align-items:start}
+.fl .dot{display:flex;flex-direction:column;align-items:center;height:100%}
+.fl .cir{width:26px;height:26px;border-radius:50%;background:var(--dark);color:#fff;font-family:var(--f-mono);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.fl .ln{width:2px;flex:1;background:var(--line);min-height:12px}
+.fl:last-child .ln{display:none}
+.fl .bd{padding-bottom:11px}
+.fl .bd b{font-size:13.5px}
+.fl .bd .sub{color:var(--muted);font-size:12px}
+.fl.acc .cir{background:var(--accent-deep)}
+.fl.bad .cir{background:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+th{text-align:left;font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 7px 6px 0;border-bottom:1px solid var(--line);font-weight:400}
+td{padding:6px 7px 6px 0;border-bottom:1px solid #E4E7EA;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--accent-soft);color:var(--accent-deep)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.blue{background:var(--blue-soft);color:var(--blue)}
+.note{border-left:3px solid var(--accent-deep);padding:8px 0 8px 13px;background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:0 10px 10px 0;margin:9px 0}
+.note.bad{border-left-color:var(--bad);background:linear-gradient(90deg,var(--bad-soft),transparent 70%)}
+.note.warn{border-left-color:var(--warn);background:linear-gradient(90deg,var(--warn-soft),transparent 70%)}
+.note b{font-size:13.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ftr{position:absolute;bottom:7mm;left:13mm;right:13mm;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:8.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:5px}
+.chain{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0}
+.chain .b{background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:7px 10px;font-size:11.5px;line-height:1.3;min-width:0}
+.chain .b b{display:block;font-size:12px}
+.chain .b .s{color:var(--muted);font-size:10px;font-family:var(--f-mono)}
+.chain .ar{color:var(--muted);font-size:15px;flex:0 0 auto}
+.chain .b.on{border-color:var(--accent-deep);background:var(--accent-soft)}
+.chain .b.off{border-color:var(--bad);background:var(--bad-soft)}
+.big{font-family:var(--f-display);font-weight:800;font-size:22px;letter-spacing:-.03em;line-height:1}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none}}
+</style></head><body>
+
+<div class="page">
+  <div class="hero">
+    <div class="label">Google Ads · Tag Manager · 19 декабря 2026</div>
+    <h1>Что Google считает заявкой</h1>
+    <p class="lead">Разбор по двум кабинетам: СТО Дасто (Минск) и АвтоБатя (Гомель). Что именно должен нажать человек, чтобы в отчёте появилась цифра «заявка».</p>
+  </div>
+
+  <div class="sec">
+    <h2>Главное в одном абзаце</h2>
+    <div class="note bad">
+      <b>Google не знает, позвонил ли вам человек.</b><br>
+      Он видит только одно: нажал ли посетитель на ссылку с номером телефона прямо на странице сайта. Нажал — в отчёте появилась «заявка». Не нажал, а переписал номер на бумажку и позвонил через час — для Google этого не было. Поэтому «заявка» в кабинете значит «нажатие на сайте», а не «разговор с клиентом».
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Как цифра попадает в отчёт</h2>
+    <p class="lead" style="font-size:12.5px">Пять шагов. Если хоть один не произошёл — заявки в отчёте не будет.</p>
+    <div class="flow">
+      <div class="fl"><div class="dot"><div class="cir">1</div><div class="ln"></div></div>
+        <div class="bd"><b>Человек ищет в Google</b><div class="sub">Набирает «сто минск», «развал схождение», «регулировка фар»</div></div></div>
+      <div class="fl"><div class="dot"><div class="cir">2</div><div class="ln"></div></div>
+        <div class="bd"><b>Видит объявление и нажимает на него</b><div class="sub">Здесь списываются деньги — в среднем 0,69 $ за нажатие. Это «клик», и он есть всегда, даже если дальше ничего не случится</div></div></div>
+      <div class="fl"><div class="dot"><div class="cir">3</div><div class="ln"></div></div>
+        <div class="bd"><b>Попадает на страницу сайта</b><div class="sub">dasto.by — и вместе со страницей в его браузере молча запускается счётчик Tag Manager</div></div></div>
+      <div class="fl acc"><div class="dot"><div class="cir">4</div><div class="ln"></div></div>
+        <div class="bd"><b>Нажимает на телефон, Telegram, Viber или отправляет форму</b><div class="sub">Вот это единственное, что Google засчитывает. Счётчик сидит на странице и следит ровно за такими нажатиями</div></div></div>
+      <div class="fl acc"><div class="dot"><div class="cir">5</div></div>
+        <div class="bd"><b>Tag Manager сообщает в Google Ads — в отчёте появляется заявка</b><div class="sub">Обычно в тот же час, но цифра может доехать и к утру следующего дня</div></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Что считается заявкой в Минске</h2>
+    <p class="lead" style="font-size:12.5px">Кабинет <span class="mono">AW-18411945888</span>, счётчик <span class="mono">GTM-M6LP9P2Z</span>. Пять целей, все пять считаются в оптимизацию.</p>
+    <table>
+      <tr><th>Цель в кабинете</th><th>Что человек нажал</th><th>Что это на самом деле</th></tr>
+      <tr><td><b>Исходящий клик</b><br><span class="pill ok">главная, 10 из 12</span></td><td class="k">ссылку tel:+375&nbsp;29&nbsp;660-65-60</td><td>Нажал на номер. Позвонил или передумал — неизвестно</td></tr>
+      <tr><td><b>Отправка формы</b></td><td class="k">попал на страницу /spasibo</td><td>Форму отправил и увидел «спасибо». Самая честная цель из всех</td></tr>
+      <tr><td><b>Клик телеграмм</b></td><td class="k">t.me/dacto_cto</td><td>Перешёл в Telegram. Написал ли — неизвестно</td></tr>
+      <tr><td><b>Клик вайбер</b></td><td class="k">msngr.link/vi/375296606560</td><td>Перешёл в Viber. Написал ли — неизвестно</td></tr>
+      <tr><td><b>Клик инст</b></td><td class="k">instagram.com/dasto.by</td><td>Ушёл в Instagram. К заявке отношения почти не имеет</td></tr>
+    </table>
+  </div>
+
+  <div class="ftr"><span>СТО Дасто · Google Ads · что считается заявкой</span><span>стр. 1 из 3</span></div>
+</div>
+
+<div class="page">
+  <div class="sec">
+    <div class="label">Гомель</div>
+    <h2 style="margin-top:5px">Что считается заявкой у Марины</h2>
+    <p class="lead" style="font-size:12.5px">Кабинет <span class="mono">AW-17812161466</span>, счётчик <span class="mono">GTM-WZ4SQTDP</span>, сайт avtobatya.by на Tilda. Целей всего две.</p>
+    <table>
+      <tr><th>Цель в кабинете</th><th>Что человек нажал</th><th>Что это на самом деле</th></tr>
+      <tr><td><b>Запись</b><br><span class="pill ok">основная</span></td><td class="k">ссылку с номером телефона<br>8&nbsp;044&nbsp;502-23-22 или 8&nbsp;033&nbsp;612-33-55</td><td>Нажал на номер. <b>Это не запись и не форма</b> — название цели вводит в заблуждение</td></tr>
+      <tr><td><b>Проложить маршрут</b></td><td class="k">maps.app.goo.gl<br>yandex.by/maps/</td><td>Открыл карту с дорогой до сервиса. Намерение сильное, но это не обращение</td></tr>
+    </table>
+    <div class="note warn">
+      <b>Главное отличие Гомеля от Минска: там нет цели на отправку формы.</b><br>
+      В Минске есть страница «спасибо», и её посещение засчитывается. В Гомеле такой цели нет вообще — значит все заявки с форм на сайте в отчёт не попадают. Кабинет видит только нажатия на телефон и открытие карты.
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Два кабинета рядом</h2>
+    <table>
+      <tr><th></th><th>Минск · Дасто</th><th>Гомель · АвтоБатя</th></tr>
+      <tr><td class="k">сайт</td><td>dasto.by, свой движок</td><td>avtobatya.by, Tilda</td></tr>
+      <tr><td class="k">счётчик Tag Manager</td><td class="mono">GTM-M6LP9P2Z</td><td class="mono">GTM-WZ4SQTDP</td></tr>
+      <tr><td class="k">кабинет Google Ads</td><td class="mono">AW-18411945888</td><td class="mono">AW-17812161466</td></tr>
+      <tr><td class="k">Яндекс.Метрика</td><td><span class="pill ok">есть</span> <span class="mono">113439831</span></td><td><span class="pill bad">нет</span></td></tr>
+      <tr><td class="k">Google Analytics</td><td><span class="pill bad">нет</span></td><td><span class="pill ok">есть</span> <span class="mono">G-N5CEHPE5M5</span></td></tr>
+      <tr><td class="k">нажатие на телефон</td><td><span class="pill ok">считается</span></td><td><span class="pill ok">считается</span></td></tr>
+      <tr><td class="k">отправка формы</td><td><span class="pill ok">считается</span></td><td><span class="pill bad">НЕ считается</span></td></tr>
+      <tr><td class="k">мессенджеры</td><td><span class="pill ok">Telegram, Viber, Instagram</span></td><td><span class="pill bad">нет</span></td></tr>
+      <tr><td class="k">маршрут на карте</td><td><span class="pill bad">нет</span></td><td><span class="pill ok">считается</span></td></tr>
+      <tr><td class="k">звонок из объявления</td><td><span class="pill bad">НЕ считается</span></td><td><span class="pill bad">НЕ считается</span></td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <h2>Где теряются обращения</h2>
+    <p class="lead" style="font-size:12.5px">Четыре дырки. В обоих кабинетах человек обратился, но в отчёте этого нет.</p>
+    <div class="flow">
+      <div class="fl bad"><div class="dot"><div class="cir">1</div><div class="ln"></div></div>
+        <div class="bd"><b>Позвонил прямо из объявления</b><div class="sub">На сайт не заходил, счётчик не сработал. В Минске так было 13 нажатий за вчера, в Гомеле номер в объявлении тоже стоит</div></div></div>
+      <div class="fl bad"><div class="dot"><div class="cir">2</div><div class="ln"></div></div>
+        <div class="bd"><b>Переписал номер и позвонил с другого телефона</b><div class="sub">С компьютера так делают почти все — на ссылку не нажимают, набирают руками</div></div></div>
+      <div class="fl bad"><div class="dot"><div class="cir">3</div><div class="ln"></div></div>
+        <div class="bd"><b>Отправил форму на сайте в Гомеле</b><div class="sub">Цели на форму там нет — ни одна такая заявка в кабинет не попадает</div></div></div>
+      <div class="fl bad"><div class="dot"><div class="cir">4</div></div>
+        <div class="bd"><b>Приехал молча</b><div class="sub">Посмотрел адрес и доехал. Ни одна система этого не увидит</div></div></div>
+    </div>
+  </div>
+
+  <div class="ftr"><span>СТО Дасто · Google Ads · что считается заявкой</span><span>стр. 2 из 3</span></div>
+</div>
+
+<div class="page">
+  <div class="sec">
+    <h2>Обратная сторона: цифра может быть и завышена</h2>
+    <p class="lead" style="font-size:12.5px">В Минске четыре цели из пяти считаются «много раз за один клик». Один человек за один визит может принести несколько заявок разом.</p>
+    <div class="chain">
+      <div class="b"><b>Один посетитель</b><span class="s">1 клик, 0,69 $</span></div>
+      <div class="ar">→</div>
+      <div class="b on"><b>нажал телефон</b><span class="s">+1 заявка</span></div>
+      <div class="ar">→</div>
+      <div class="b on"><b>нажал Telegram</b><span class="s">+1 заявка</span></div>
+      <div class="ar">→</div>
+      <div class="b on"><b>нажал Viber</b><span class="s">+1 заявка</span></div>
+      <div class="ar">→</div>
+      <div class="b"><b>итого</b><span class="s">3 заявки с одного человека</span></div>
+    </div>
+    <div class="note">
+      <b>Что с этим делать.</b><br>
+      Только «Отправка формы» в Минске считается один раз за клик — она честная. Нажатия на телефон и мессенджеры задваиваются. Поэтому 12 заявок в отчёте — это не 12 человек, а меньше. Сколько именно — по кабинету не видно: нужна сверка с журналом звонков.
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Что стоит поправить</h2>
+    <table>
+      <tr><th>Где</th><th>Что сделать</th><th>Зачем</th></tr>
+      <tr><td class="k">Гомель</td><td>Добавить цель на страницу благодарности после формы</td><td>Сейчас все заявки с форм невидимы. Это самая большая дырка из всех</td></tr>
+      <tr><td class="k">Оба</td><td>Добавить цель на нажатие номера в объявлении</td><td>Люди звонят, не заходя на сайт, и стратегия ставок их не видит</td></tr>
+      <tr><td class="k">Минск</td><td>Убрать Instagram из основных целей</td><td>Переход в Instagram — не обращение, а он влияет на оптимизацию наравне с телефоном</td></tr>
+      <tr><td class="k">Гомель</td><td>Переименовать «Запись» в «Нажатие на телефон»</td><td>Чтобы в отчёте не казалось, что это записи. Это просто нажатия</td></tr>
+      <tr><td class="k">Оба</td><td>Сверять цифры кабинета с журналом звонков</td><td>Единственный способ узнать, сколько нажатий стало разговором</td></tr>
+    </table>
+    <div class="note warn" style="margin-top:11px">
+      <b>Ничего из этого пока не сделано.</b> Это список к обсуждению: в кабинетах без вашего слова ничего не меняется.
+    </div>
+  </div>
+
+  <div class="ftr"><span>СТО Дасто · Google Ads · что считается заявкой</span><span>стр. 3 из 3</span></div>
+</div>
+
+</body></html>
