@@ -1,5 +1,4 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Заявки: как было и как стало — ДАСТО</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Onest:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -9,7 +8,7 @@
   --accent:#5BC46A;--accent-deep:#2F9A48;--accent-soft:#E1F4DF;
   --dark:#0D1014;--dark-muted:#98A0AA;
   --bad:#D8442F;--bad-soft:#FBE4E0;--warn:#C97A16;--warn-soft:#FBF0DC;
-  --blue:#2563EB;--blue-soft:#E8EFFE;
+  --blue:#1A73E8;--blue-soft:#E8F0FE;
   --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
   --f-body:"Onest",system-ui,-apple-system,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
@@ -17,131 +16,167 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:var(--f-body);font-size:13px;line-height:1.5}
-.page{width:210mm;height:297mm;overflow:hidden;padding:14mm 13mm;margin:0 auto;background:#fff;page-break-after:always;position:relative}
+.page{width:210mm;height:297mm;overflow:hidden;padding:13mm 12mm;margin:0 auto;background:#fff;page-break-after:always;position:relative}
 .page:last-child{page-break-after:auto}
-h1,h2,h3{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.06;margin:0}
-h1{font-size:27px;font-weight:800}
-h2{font-size:18px;font-weight:800;margin:0 0 10px}
-p{margin:0 0 9px}
+h1,h2{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.06;margin:0}
+h1{font-size:26px;font-weight:800}
+h2{font-size:17px;font-weight:800;margin:0 0 8px}
+p{margin:0 0 8px}
 .label{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.lead{color:var(--muted);font-weight:300;font-size:14px}
+.lead{color:var(--muted);font-weight:300;font-size:13px}
 .mono{font-family:var(--f-mono)}
-.hero{background:var(--dark);color:#fff;margin:-14mm -13mm 9mm;padding:13mm 13mm 11mm}
-.hero .lead{color:var(--dark-muted);margin-top:8px;max-width:152mm}
+.hero{background:var(--dark);color:#fff;margin:-13mm -12mm 7mm;padding:11mm 12mm 9mm}
+.hero .lead{color:var(--dark-muted);margin-top:7px;max-width:155mm}
 .hero .label{color:var(--dark-muted)}
-.sec{margin-bottom:8mm}
-.box{border:1.5px solid var(--line);border-radius:13px;padding:13px;background:#fff}
-.box.was{border-color:var(--line)}
-.box.now{border-color:var(--warn)}
-.box .ttl{font-family:var(--f-display);font-weight:800;font-size:15px;margin-bottom:3px}
-.box .sb{font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.ch{display:grid;gap:0;margin:0}
-.ch .st{display:grid;grid-template-columns:24px 1fr;gap:9px;align-items:start}
-.ch .dot{display:flex;flex-direction:column;align-items:center;height:100%}
-.ch .cir{width:22px;height:22px;border-radius:50%;background:var(--dark);color:#fff;font-family:var(--f-mono);font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.ch .ln{width:2px;flex:1;background:var(--line);min-height:9px}
-.ch .st:last-child .ln{display:none}
-.ch .bd{padding-bottom:9px;font-size:12.5px;line-height:1.4}
-.ch .bd b{font-size:12.5px}
-.ch .bd .s{color:var(--muted);font-size:11px}
-.ch .st.ok .cir{background:var(--accent-deep)}
-.ch .st.bad .cir{background:var(--bad)}
-.ch .st.warn .cir{background:var(--warn)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
-th{text-align:left;font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 7px 6px 0;border-bottom:1px solid var(--line);font-weight:400}
-td{padding:7px 7px 7px 0;border-bottom:1px solid #E4E7EA;vertical-align:top}
+.sec{margin-bottom:6mm}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:5px}
+th{text-align:left;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 6px 5px 0;border-bottom:1px solid var(--line);font-weight:400}
+td{padding:6px 6px 6px 0;border-bottom:1px solid #E4E7EA;vertical-align:top}
 tr:last-child td{border-bottom:0}
-td.k{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+td.k{font-family:var(--f-mono);font-size:10px;color:var(--muted);white-space:nowrap}
 td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
-.pill{display:inline-block;font-family:var(--f-mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
 .pill.ok{background:var(--accent-soft);color:var(--accent-deep)}
 .pill.bad{background:var(--bad-soft);color:var(--bad)}
 .pill.warn{background:var(--warn-soft);color:var(--warn)}
-.note{border-left:3px solid var(--accent-deep);padding:9px 0 9px 13px;background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:0 10px 10px 0;margin:9px 0}
+.note{border-left:3px solid var(--accent-deep);padding:8px 0 8px 12px;background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:0 9px 9px 0;margin:7px 0}
 .note.bad{border-left-color:var(--bad);background:linear-gradient(90deg,var(--bad-soft),transparent 70%)}
 .note.warn{border-left-color:var(--warn);background:linear-gradient(90deg,var(--warn-soft),transparent 70%)}
-.note b{font-size:13.5px}
-.ftr{position:absolute;bottom:7mm;left:13mm;right:13mm;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:8.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:5px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:7px}
-.split .hf{border:1.5px solid var(--line);border-radius:11px;padding:11px}
-.split .hf.a{border-color:var(--accent-deep);background:var(--accent-soft)}
-.split .hf.b{border-color:var(--bad);background:var(--bad-soft)}
-.split .hf .q{font-family:var(--f-display);font-weight:800;font-size:19px;line-height:1}
-.split .hf .w{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.35}
-.bars{display:grid;gap:6px;margin-top:8px}
-.bar{display:grid;grid-template-columns:52px 1fr 64px;gap:8px;align-items:center;font-size:11px}
-.bar .d{font-family:var(--f-mono);color:var(--muted)}
-.bar .t{height:17px;border-radius:5px;background:var(--accent);position:relative}
-.bar .t.lo{background:var(--bad)}
-.bar .v{font-variant-numeric:tabular-nums;text-align:right;font-family:var(--f-mono)}
-.calc{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:12px;margin-top:7px}
-.calc .row{display:grid;grid-template-columns:1fr 54px;gap:9px;padding:5px 0;border-bottom:1px solid #E4E7EA}
-.calc .row:last-child{border-bottom:0;font-weight:600;padding-top:8px}
-.calc .row .v{font-variant-numeric:tabular-nums;text-align:right;font-family:var(--f-mono)}
+.note b{font-size:13px}
+.ftr{position:absolute;bottom:6mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:8px;color:var(--muted);border-top:1px solid var(--line);padding-top:4px}
+.shot{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%}
+.mark{position:absolute;border:2.5px solid var(--bad);border-radius:7px;box-shadow:0 0 0 3px rgba(216,68,47,.14)}
+.mark.g{border-color:var(--accent-deep);box-shadow:0 0 0 3px rgba(47,154,72,.16)}
+.tagm{position:absolute;font-family:var(--f-mono);font-size:8.5px;font-weight:600;background:var(--bad);color:#fff;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.tagm.g{background:var(--accent-deep)}
+.cap{font-size:10.5px;color:var(--muted);margin-top:5px;font-family:var(--f-mono)}
 @page{size:A4;margin:0}
 @media print{body{background:#fff}.page{margin:0}}
+.serp{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fff}
+.serp .ad{font-family:Arial,sans-serif}
+.serp .top{display:flex;align-items:center;gap:6px;font-size:11px;color:#202124;margin-bottom:2px}
+.serp .top b{font-weight:700}
+.serp .url{font-size:11px;color:#202124}
+.serp .ttl{color:#1a0dab;font-size:16px;line-height:1.25;margin:2px 0 3px;font-weight:400}
+.serp .dsc{font-size:11.5px;color:#4d5156;line-height:1.4}
+.serp .lnks{display:flex;gap:13px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:#1a0dab}
+.serp .callrow{display:flex;align-items:center;gap:7px;margin-top:8px;padding-top:8px;border-top:1px solid #E4E7EA;font-size:12.5px;color:#1a0dab;font-weight:600}
+.serp .callrow .ico{width:17px;height:17px;border-radius:50%;background:#1a73e8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px}
+.hdr2{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}
+.hdr2 .t{font-family:var(--f-display);font-weight:800;font-size:14px}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:11.5px;margin-top:6px}
+.calc .row{display:grid;grid-template-columns:1fr 50px;gap:9px;padding:5px 0;border-bottom:1px solid #E4E7EA}
+.calc .row:last-child{border-bottom:0;font-weight:600;padding-top:7px}
+.calc .row .v{font-variant-numeric:tabular-nums;text-align:right;font-family:var(--f-mono)}
+.bars{display:grid;gap:5px;margin-top:7px}
+.bar{display:grid;grid-template-columns:44px 1fr 58px;gap:7px;align-items:center;font-size:10.5px}
+.bar .d{font-family:var(--f-mono);color:var(--muted)}
+.bar .t{height:16px;border-radius:4px;background:var(--accent)}
+.bar .t.lo{background:var(--bad)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right;font-family:var(--f-mono)}
 </style></head><body>
 
 <div class="page">
   <div class="hero">
     <div class="label">СТО Дасто · Минск · 19 декабря 2026</div>
     <h1>Откуда приходили заявки<br>и что изменилось</h1>
-    <p class="lead">18 декабря в объявления добавили номер телефона. Путь клиента раздвоился. Разбираем, что это дало и чего стоило.</p>
+    <p class="lead">18 декабря в объявления добавили номер телефона. Путь клиента раздвоился.</p>
   </div>
 
-  <div class="two">
-    <div class="box was">
-      <div class="ttl">Как было</div>
-      <div class="sb">до 18 декабря</div>
-      <div class="ch">
-        <div class="st"><div class="dot"><div class="cir">1</div><div class="ln"></div></div>
-          <div class="bd"><b>Ищет в Google</b><div class="s">«сто минск», «развал схождение»</div></div></div>
-        <div class="st"><div class="dot"><div class="cir">2</div><div class="ln"></div></div>
-          <div class="bd"><b>Видит объявление</b><div class="s">заголовок, описание, ссылки на услуги</div></div></div>
-        <div class="st"><div class="dot"><div class="cir">3</div><div class="ln"></div></div>
-          <div class="bd"><b>Нажимает, идёт на сайт</b><div class="s">0,63 $ за нажатие</div></div></div>
-        <div class="st"><div class="dot"><div class="cir">4</div><div class="ln"></div></div>
-          <div class="bd"><b>Смотрит цены, фото, отзывы</b><div class="s">держится на странице</div></div></div>
-        <div class="st ok"><div class="dot"><div class="cir">5</div><div class="ln"></div></div>
-          <div class="bd"><b>Нажимает телефон на сайте</b><div class="s">или Telegram, Viber, форму</div></div></div>
-        <div class="st ok"><div class="dot"><div class="cir">6</div></div>
-          <div class="bd"><b>Заявка видна в кабинете</b><div class="s">счётчик поймал нажатие</div></div></div>
+  <div class="sec">
+    <h2>Как выглядело объявление</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:5px">
+      <div>
+        <div class="hdr2"><span class="t">До 18 декабря</span><span class="pill">один путь</span></div>
+        <div class="serp"><div class="ad">
+          <div class="top"><b>Реклама</b> · <span class="url">dasto.by</span></div>
+          <div class="ttl">СТО в Минске — ремонт и обслуживание</div>
+          <div class="dsc">Развал-схождение 3D, регулировка фар, ремонт подвески. Гарантия на работы.</div>
+          <div class="lnks"><span>Цены</span><span>Развал-схождение</span><span>Отзывы</span><span>Контакты</span></div>
+        </div></div>
+        <div class="cap">Нажать можно только на заголовок или ссылку — человек попадает на сайт</div>
       </div>
-      <div style="margin-top:9px;border-top:1px solid var(--line);padding-top:9px">
-        <span class="pill ok">один путь</span> <span class="pill">всё видно</span>
-      </div>
-    </div>
-
-    <div class="box now">
-      <div class="ttl">Как стало</div>
-      <div class="sb">с 18 декабря</div>
-      <div class="ch">
-        <div class="st"><div class="dot"><div class="cir">1</div><div class="ln"></div></div>
-          <div class="bd"><b>Ищет в Google</b><div class="s">запросы те же</div></div></div>
-        <div class="st"><div class="dot"><div class="cir">2</div><div class="ln"></div></div>
-          <div class="bd"><b>Видит объявление <u>с номером</u></b><div class="s">рядом с заголовком появилась кнопка звонка</div></div></div>
-        <div class="st warn"><div class="dot"><div class="cir">3</div><div class="ln"></div></div>
-          <div class="bd"><b>Развилка: сайт или сразу звонок</b><div class="s">вчера 36 пошли на сайт, 13 нажали номер</div></div></div>
-        <div class="st ok"><div class="dot"><div class="cir">4</div><div class="ln"></div></div>
-          <div class="bd"><b>Кто пошёл на сайт — как раньше</b><div class="s">нажал телефон, заявка видна</div></div></div>
-        <div class="st bad"><div class="dot"><div class="cir">5</div><div class="ln"></div></div>
-          <div class="bd"><b>Кто нажал номер — звонит сразу</b><div class="s">на сайт не заходит, счётчик молчит</div></div></div>
-        <div class="st bad"><div class="dot"><div class="cir">6</div></div>
-          <div class="bd"><b>Этого звонка в кабинете нет</b><div class="s">деньги списаны, заявки не видно</div></div></div>
-      </div>
-      <div style="margin-top:9px;border-top:1px solid var(--line);padding-top:9px">
-        <span class="pill warn">два пути</span> <span class="pill bad">один невидим</span>
+      <div>
+        <div class="hdr2"><span class="t">С 18 декабря</span><span class="pill warn">два пути</span></div>
+        <div class="serp" style="border-color:var(--warn)"><div class="ad">
+          <div class="top"><b>Реклама</b> · <span class="url">dasto.by</span></div>
+          <div class="ttl">Автосервис и СТО в Минске — ремонт авто</div>
+          <div class="dsc">Развал-схождение 3D, регулировка фар, ремонт подвески. Гарантия на работы.</div>
+          <div class="lnks"><span>Цены</span><span>Развал-схождение</span><span>Отзывы</span><span>Контакты</span></div>
+          <div class="callrow"><span class="ico">&#9742;</span><span>Позвонить: +375 29 660-65-60</span></div>
+        </div></div>
+        <div class="cap" style="color:var(--bad)">Появилась вторая кнопка — звонок в обход сайта</div>
       </div>
     </div>
   </div>
 
-  <div class="sec" style="margin-top:8mm">
-    <h2>Куда разошлись вчерашние нажатия</h2>
-    <div class="split">
-      <div class="hf a"><div class="q">36 из 49</div><div class="w">пошли на сайт. Тут всё как раньше: смотрят страницу, жмут телефон, заявка попадает в отчёт</div></div>
-      <div class="hf b"><div class="q">13 из 49</div><div class="w">нажали номер прямо в объявлении. Звонок идёт в обход сайта, в кабинете его не существует</div></div>
-    </div>
+  <div class="sec">
+    <h2>Куда разошлись вчерашние 49 нажатий</h2>
+    <svg viewBox="0 0 722 186" style="width:100%;height:auto;margin-top:3px">
+      <defs><marker id="b1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L7,3 L0,6 z" fill="#2F9A48"/></marker>
+        <marker id="b2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L7,3 L0,6 z" fill="#D8442F"/></marker></defs>
+
+      <rect x="4" y="62" width="132" height="62" rx="11" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+      <text x="70" y="85" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="17" font-weight="800" fill="#1A73E8">49</text>
+      <text x="70" y="103" text-anchor="middle" font-family="Onest,sans-serif" font-size="12">нажатий</text>
+      <text x="70" y="117" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#59606A">33,66 $ потрачено</text>
+
+      <path d="M138,82 C166,82 166,36 194,36" stroke="#2F9A48" stroke-width="2" fill="none" marker-end="url(#b1)"/>
+      <path d="M138,104 C166,104 166,150 194,150" stroke="#D8442F" stroke-width="2" fill="none" marker-end="url(#b2)"/>
+
+      <rect x="200" y="8" width="178" height="56" rx="11" fill="#fff" stroke="#2F9A48" stroke-width="1.8"/>
+      <text x="289" y="30" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="15" font-weight="800" fill="#2F9A48">36</text>
+      <text x="289" y="46" text-anchor="middle" font-family="Onest,sans-serif" font-size="12">пошли на сайт</text>
+      <text x="289" y="59" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#59606A">всё как раньше</text>
+
+      <rect x="200" y="122" width="178" height="56" rx="11" fill="#FBE4E0" stroke="#D8442F" stroke-width="1.8"/>
+      <text x="289" y="144" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="15" font-weight="800" fill="#D8442F">13</text>
+      <text x="289" y="160" text-anchor="middle" font-family="Onest,sans-serif" font-size="12">нажали номер</text>
+      <text x="289" y="173" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#D8442F">мимо сайта</text>
+
+      <line x1="380" y1="36" x2="404" y2="36" stroke="#2F9A48" stroke-width="2" marker-end="url(#b1)"/>
+      <line x1="380" y1="150" x2="404" y2="150" stroke="#D8442F" stroke-width="2" marker-end="url(#b2)"/>
+
+      <rect x="410" y="8" width="170" height="56" rx="11" fill="#E1F4DF" stroke="#2F9A48" stroke-width="1.8"/>
+      <text x="495" y="31" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" font-weight="600">Жмут телефон</text>
+      <text x="495" y="46" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" font-weight="600">на странице</text>
+      <text x="495" y="59" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#2F9A48">счётчик ловит</text>
+
+      <rect x="410" y="122" width="170" height="56" rx="11" fill="#fff" stroke="#D8442F" stroke-width="1.8"/>
+      <text x="495" y="145" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" font-weight="600">Звонят сразу</text>
+      <text x="495" y="160" text-anchor="middle" font-family="Onest,sans-serif" font-size="11.5">счётчика там нет</text>
+      <text x="495" y="173" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#D8442F">никто не считает</text>
+
+      <line x1="582" y1="36" x2="606" y2="36" stroke="#2F9A48" stroke-width="2" marker-end="url(#b1)"/>
+      <line x1="582" y1="150" x2="606" y2="150" stroke="#D8442F" stroke-width="2" marker-end="url(#b2)"/>
+
+      <rect x="612" y="8" width="106" height="56" rx="11" fill="#E1F4DF" stroke="#2F9A48" stroke-width="2"/>
+      <text x="665" y="33" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="15" font-weight="800" fill="#2F9A48">4</text>
+      <text x="665" y="50" text-anchor="middle" font-family="Onest,sans-serif" font-size="11.5">заявки в отчёте</text>
+
+      <rect x="612" y="122" width="106" height="56" rx="11" fill="#FBE4E0" stroke="#D8442F" stroke-width="2"/>
+      <text x="665" y="146" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="13" font-weight="800" fill="#D8442F">0</text>
+      <text x="665" y="163" text-anchor="middle" font-family="Onest,sans-serif" font-size="11">видно в отчёте</text>
+    </svg>
+  </div>
+
+  <div class="note bad" style="margin-top:4mm">
+    <b>Тринадцать звонков в кабинете не существует.</b><br>
+    Деньги за них списаны — а заявок нет. Хуже того: стратегия торгов тоже их не видит и считает, что день прошёл впустую.
+  </div>
+
+  <div class="sec" style="margin-top:5mm">
+    <h2>Почему это вообще случилось</h2>
+    <table>
+      <tr><th>Что сделали 18 декабря утром</th><th>Что это дало</th></tr>
+      <tr><td>Добавили номер телефона в объявления</td><td><span class="pill warn">развилка в пути клиента</span></td></tr>
+      <tr><td>Добавили строку услуг под объявлением</td><td><span class="pill">объявление стало крупнее</span></td></tr>
+      <tr><td>Добавили пять точных ключей</td><td><span class="pill">на заявки не влияет</span></td></tr>
+      <tr><td>Поменяли заголовки двух страниц сайта</td><td><span class="pill">Google ещё не переобошёл</span></td></tr>
+    </table>
   </div>
 
   <div class="ftr"><span>СТО Дасто · заявки до и после</span><span>стр. 1 из 3</span></div>
@@ -151,37 +186,36 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="sec">
     <h2>Цифры двух дней</h2>
     <table>
-      <tr><th></th><th>17 декабря<br><span style="font-weight:400;text-transform:none;letter-spacing:0">как было</span></th><th>18 декабря<br><span style="font-weight:400;text-transform:none;letter-spacing:0">как стало</span></th></tr>
+      <tr><th></th><th>17 декабря · как было</th><th>18 декабря · как стало</th></tr>
       <tr><td class="k">показы</td><td class="n">486</td><td class="n">444</td></tr>
       <tr><td class="k">нажатия на объявление</td><td class="n">60</td><td class="n">49</td></tr>
-      <tr><td class="k">из них на номер в объявлении</td><td class="n">0</td><td class="n">13</td></tr>
+      <tr><td class="k">из них на номер в объявлении</td><td class="n">0</td><td class="n" style="color:var(--bad)">13</td></tr>
       <tr><td class="k">дошло до сайта</td><td class="n">60</td><td class="n">36</td></tr>
       <tr><td class="k">потрачено</td><td class="n">37,77 $</td><td class="n">33,66 $</td></tr>
       <tr><td class="k">заявок в кабинете</td><td class="n"><b>12</b></td><td class="n"><b style="color:var(--bad)">4</b></td></tr>
       <tr><td class="k">цена заявки</td><td class="n">3,15 $</td><td class="n" style="color:var(--bad)">8,43 $</td></tr>
     </table>
     <div class="bars">
-      <div class="bar"><span class="d">11.12</span><span class="t" style="width:100%"></span><span class="v">15 заявок</span></div>
-      <div class="bar"><span class="d">14.12</span><span class="t" style="width:73%"></span><span class="v">11 заявок</span></div>
-      <div class="bar"><span class="d">15.12</span><span class="t" style="width:40%"></span><span class="v">6 заявок</span></div>
-      <div class="bar"><span class="d">16.12</span><span class="t" style="width:87%"></span><span class="v">13 заявок</span></div>
-      <div class="bar"><span class="d">17.12</span><span class="t" style="width:80%"></span><span class="v">12 заявок</span></div>
-      <div class="bar"><span class="d">18.12</span><span class="t lo" style="width:27%"></span><span class="v">4 заявки</span></div>
+      <div class="bar"><span class="d">11.12</span><span class="t" style="width:100%"></span><span class="v">15</span></div>
+      <div class="bar"><span class="d">14.12</span><span class="t" style="width:73%"></span><span class="v">11</span></div>
+      <div class="bar"><span class="d">15.12</span><span class="t" style="width:40%"></span><span class="v">6</span></div>
+      <div class="bar"><span class="d">16.12</span><span class="t" style="width:87%"></span><span class="v">13</span></div>
+      <div class="bar"><span class="d">17.12</span><span class="t" style="width:80%"></span><span class="v">12</span></div>
+      <div class="bar"><span class="d">18.12</span><span class="t lo" style="width:27%"></span><span class="v">4</span></div>
     </div>
   </div>
 
   <div class="sec">
     <h2>Куда делись восемь заявок</h2>
-    <p class="lead" style="font-size:12.5px">Разница 12 → 4 раскладывается на три части. Считаем от вчерашней отдачи сайта: 12 заявок с 60 нажатий, то есть каждое пятое нажатие давало заявку.</p>
+    <p class="lead">Считаем от вчерашней отдачи: 12 заявок с 60 нажатий, то есть каждое пятое давало заявку.</p>
     <div class="calc">
-      <div class="row"><span>Нажатий стало меньше: 60 → 49. Одиннадцать нажатий по прежней отдаче — это</span><span class="v">−2,2</span></div>
-      <div class="row"><span>Тринадцать человек позвонили из объявления, минуя сайт. По прежней отдаче они дали бы</span><span class="v">−2,6</span></div>
-      <div class="row"><span>Оставшиеся 36 посетителей сайта должны были дать 7,2 заявки, а дали 4. Это провал сверх всего остального</span><span class="v">−3,2</span></div>
+      <div class="row"><span>Нажатий стало меньше: 60 → 49. Одиннадцать нажатий по прежней отдаче</span><span class="v">−2,2</span></div>
+      <div class="row"><span>Тринадцать позвонили из объявления мимо сайта. Они дали бы</span><span class="v">−2,6</span></div>
+      <div class="row"><span>Оставшиеся 36 должны были дать 7,2 заявки, а дали 4</span><span class="v">−3,2</span></div>
       <div class="row"><span>Итого разница</span><span class="v">−8,0</span></div>
     </div>
     <div class="note warn">
-      <b>Вывод, который важнее всего: номер в объявлении виноват только в трети потери.</b><br>
-      Примерно 2–3 заявки из восьми действительно ушли в невидимые звонки. Остальные 5 — это меньше трафика и упавшая отдача сайта. Валить всё на расширение было бы удобно, но неправда.
+      <b>Номер в объявлении виноват только в трети потери.</b> Примерно 2–3 заявки из восьми ушли в невидимые звонки. Остальные 5 — меньше трафика и упавшая отдача сайта.
     </div>
   </div>
 
@@ -190,10 +224,35 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 
 <div class="page">
   <div class="sec">
-    <h2>Почему просела отдача</h2>
+    <h2>Почему просела отдача сайта</h2>
+    <svg viewBox="0 0 722 128" style="width:100%;height:auto;margin-top:4px">
+      <defs><marker id="c1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L7,3 L0,6 z" fill="#D8442F"/></marker></defs>
+      <rect x="4" y="6" width="210" height="46" rx="10" fill="#FBF0DC" stroke="#C97A16" stroke-width="1.6"/>
+      <text x="109" y="26" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" font-weight="600">Целевую цену заявки</text>
+      <text x="109" y="42" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" font-weight="600">меняли 16 и 17 декабря</text>
+
+      <rect x="4" y="66" width="210" height="46" rx="10" fill="#FBF0DC" stroke="#C97A16" stroke-width="1.6"/>
+      <text x="109" y="86" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" font-weight="600">Кампании выключались</text>
+      <text x="109" y="102" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" font-weight="600">и включались 84 раза</text>
+
+      <path d="M216,29 C248,29 248,59 278,59" stroke="#D8442F" stroke-width="2" fill="none" marker-end="url(#c1)"/>
+      <path d="M216,89 C248,89 248,59 278,59" stroke="#D8442F" stroke-width="2" fill="none" marker-end="url(#c1)"/>
+
+      <rect x="284" y="32" width="196" height="56" rx="11" fill="#FBE4E0" stroke="#D8442F" stroke-width="2"/>
+      <text x="382" y="54" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="13" font-weight="800" fill="#D8442F">ПЕРЕОБУЧЕНИЕ</text>
+      <text x="382" y="71" text-anchor="middle" font-family="Onest,sans-serif" font-size="11.5">все четыре кампании</text>
+      <text x="382" y="84" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#59606A">статус LEARNING_NEW</text>
+
+      <line x1="482" y1="59" x2="506" y2="59" stroke="#D8442F" stroke-width="2" marker-end="url(#c1)"/>
+
+      <rect x="512" y="32" width="206" height="56" rx="11" fill="#fff" stroke="#D8442F" stroke-width="1.8"/>
+      <text x="615" y="52" text-anchor="middle" font-family="Onest,sans-serif" font-size="12" font-weight="600">Ставки прыгают, попаданий меньше</text>
+      <text x="615" y="70" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#59606A">клик был 0,63 $</text>
+      <text x="615" y="83" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#D8442F">стал 0,69 $</text>
+    </svg>
     <div class="note bad">
-      <b>Все четыре кампании со вчерашнего дня в режиме переобучения.</b><br>
-      Запустили его не расширения, а смена целевой цены заявки 16 и 17 декабря и то, что кампании каждый день выключаются по лимиту и включаются утром — 84 раза за две недели. Стратегия торгов от такого не успевает настроиться и мажет ставками. Это и видно по цене нажатия: было 0,63 $, стало 0,69 $, а попаданий меньше.
+      <b>Расширения тут ни при чём.</b> Их добавили 18 декабря утром, а переобучение шло уже с 17-го. На стратегию ставок расширения не влияют вообще — они меняют вид объявления, а не торги.
     </div>
   </div>
 
@@ -201,13 +260,12 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
     <h2>Что выбрать</h2>
     <table>
       <tr><th>Вариант</th><th>Что даёт</th><th>Чем платим</th></tr>
-      <tr><td><b>Оставить как есть</b></td><td>Люди звонят в один клик, это самый короткий путь к мастеру</td><td>Часть звонков не видна ни в отчётах, ни стратегии ставок</td></tr>
-      <tr><td><b>Добавить цель на нажатие номера</b><br><span class="pill ok">рекомендую</span></td><td>Звонки станут видны, стратегия перестанет работать вслепую</td><td>Нажатие дешевле настоящей заявки — стратегия может начать гнаться за ним</td></tr>
-      <tr><td><b>Снять номер из объявлений</b></td><td>Отчёты снова сходятся, сравнение с прошлыми днями честное</td><td>Теряем прямые звонки — а это самые горячие обращения</td></tr>
+      <tr><td><b>Оставить как есть</b></td><td>Люди звонят в один клик — самый короткий путь к мастеру</td><td>Часть звонков не видна ни в отчётах, ни стратегии</td></tr>
+      <tr><td><b>Добавить цель на нажатие номера</b><br><span class="pill ok">рекомендую</span></td><td>Звонки станут видны, стратегия перестанет работать вслепую</td><td>Нажатие дешевле заявки — стратегия может гнаться за ним</td></tr>
+      <tr><td><b>Снять номер из объявлений</b></td><td>Отчёты снова сходятся с прошлыми днями</td><td>Теряем прямые звонки — самые горячие обращения</td></tr>
     </table>
     <div class="note">
-      <b>Что бы ни выбрали — целевую цену заявки не трогать две недели.</b><br>
-      Каждая её правка перезапускает обучение заново, и тогда причину просадки снова будет не найти.
+      <b>Что бы ни выбрали — целевую цену заявки не трогать две недели.</b> Каждая правка перезапускает обучение заново, и причину просадки снова будет не найти.
     </div>
   </div>
 

@@ -1,5 +1,4 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Как срабатывает цель — ДАСТО и Гомель</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Onest:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -9,7 +8,7 @@
   --accent:#5BC46A;--accent-deep:#2F9A48;--accent-soft:#E1F4DF;
   --dark:#0D1014;--dark-muted:#98A0AA;
   --bad:#D8442F;--bad-soft:#FBE4E0;--warn:#C97A16;--warn-soft:#FBF0DC;
-  --blue:#2563EB;--blue-soft:#E8EFFE;
+  --blue:#1A73E8;--blue-soft:#E8F0FE;
   --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
   --f-body:"Onest",system-ui,-apple-system,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
@@ -17,123 +16,232 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:var(--f-body);font-size:13px;line-height:1.5}
-.page{width:210mm;height:297mm;overflow:hidden;padding:14mm 13mm;margin:0 auto;background:#fff;page-break-after:always;position:relative}
+.page{width:210mm;height:297mm;overflow:hidden;padding:13mm 12mm;margin:0 auto;background:#fff;page-break-after:always;position:relative}
 .page:last-child{page-break-after:auto}
-h1,h2,h3{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.06;margin:0}
-h1{font-size:27px;font-weight:800}
-h2{font-size:18px;font-weight:800;margin:0 0 10px}
-h3{font-size:14px;font-weight:700}
-p{margin:0 0 9px}
+h1,h2{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.06;margin:0}
+h1{font-size:26px;font-weight:800}
+h2{font-size:17px;font-weight:800;margin:0 0 8px}
+p{margin:0 0 8px}
 .label{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.lead{color:var(--muted);font-weight:300;font-size:14px}
+.lead{color:var(--muted);font-weight:300;font-size:13px}
 .mono{font-family:var(--f-mono)}
-.hero{background:var(--dark);color:#fff;margin:-14mm -13mm 9mm;padding:13mm 13mm 11mm}
-.hero h1{max-width:150mm}
-.hero .lead{color:var(--dark-muted);margin-top:8px;max-width:150mm}
+.hero{background:var(--dark);color:#fff;margin:-13mm -12mm 7mm;padding:11mm 12mm 9mm}
+.hero .lead{color:var(--dark-muted);margin-top:7px;max-width:155mm}
 .hero .label{color:var(--dark-muted)}
-.sec{margin-bottom:6.5mm}
-.card{background:var(--card);border-radius:12px;padding:11px 13px;border:1px solid var(--line)}
-.flow{display:grid;grid-template-columns:1fr;gap:0;margin:7px 0}
-.fl{display:grid;grid-template-columns:28px 1fr;gap:11px;align-items:start}
-.fl .dot{display:flex;flex-direction:column;align-items:center;height:100%}
-.fl .cir{width:26px;height:26px;border-radius:50%;background:var(--dark);color:#fff;font-family:var(--f-mono);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.fl .ln{width:2px;flex:1;background:var(--line);min-height:12px}
-.fl:last-child .ln{display:none}
-.fl .bd{padding-bottom:11px}
-.fl .bd b{font-size:13.5px}
-.fl .bd .sub{color:var(--muted);font-size:12px}
-.fl.acc .cir{background:var(--accent-deep)}
-.fl.bad .cir{background:var(--bad)}
-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
-th{text-align:left;font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 7px 6px 0;border-bottom:1px solid var(--line);font-weight:400}
-td{padding:6px 7px 6px 0;border-bottom:1px solid #E4E7EA;vertical-align:top}
+.sec{margin-bottom:6mm}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:5px}
+th{text-align:left;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 6px 5px 0;border-bottom:1px solid var(--line);font-weight:400}
+td{padding:6px 6px 6px 0;border-bottom:1px solid #E4E7EA;vertical-align:top}
 tr:last-child td{border-bottom:0}
-td.k{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
-.pill{display:inline-block;font-family:var(--f-mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+td.k{font-family:var(--f-mono);font-size:10px;color:var(--muted);white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
 .pill.ok{background:var(--accent-soft);color:var(--accent-deep)}
 .pill.bad{background:var(--bad-soft);color:var(--bad)}
 .pill.warn{background:var(--warn-soft);color:var(--warn)}
-.pill.blue{background:var(--blue-soft);color:var(--blue)}
-.note{border-left:3px solid var(--accent-deep);padding:8px 0 8px 13px;background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:0 10px 10px 0;margin:9px 0}
+.note{border-left:3px solid var(--accent-deep);padding:8px 0 8px 12px;background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:0 9px 9px 0;margin:7px 0}
 .note.bad{border-left-color:var(--bad);background:linear-gradient(90deg,var(--bad-soft),transparent 70%)}
 .note.warn{border-left-color:var(--warn);background:linear-gradient(90deg,var(--warn-soft),transparent 70%)}
-.note b{font-size:13.5px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.ftr{position:absolute;bottom:7mm;left:13mm;right:13mm;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:8.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:5px}
-.chain{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0}
-.chain .b{background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:7px 10px;font-size:11.5px;line-height:1.3;min-width:0}
-.chain .b b{display:block;font-size:12px}
-.chain .b .s{color:var(--muted);font-size:10px;font-family:var(--f-mono)}
-.chain .ar{color:var(--muted);font-size:15px;flex:0 0 auto}
-.chain .b.on{border-color:var(--accent-deep);background:var(--accent-soft)}
-.chain .b.off{border-color:var(--bad);background:var(--bad-soft)}
-.big{font-family:var(--f-display);font-weight:800;font-size:22px;letter-spacing:-.03em;line-height:1}
+.note b{font-size:13px}
+.ftr{position:absolute;bottom:6mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:8px;color:var(--muted);border-top:1px solid var(--line);padding-top:4px}
+.shot{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%}
+.mark{position:absolute;border:2.5px solid var(--bad);border-radius:7px;box-shadow:0 0 0 3px rgba(216,68,47,.14)}
+.mark.g{border-color:var(--accent-deep);box-shadow:0 0 0 3px rgba(47,154,72,.16)}
+.tagm{position:absolute;font-family:var(--f-mono);font-size:8.5px;font-weight:600;background:var(--bad);color:#fff;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.tagm.g{background:var(--accent-deep)}
+.cap{font-size:10.5px;color:var(--muted);margin-top:5px;font-family:var(--f-mono)}
 @page{size:A4;margin:0}
-@media print{body{background:#fff}.page{margin:0;box-shadow:none}}
+@media print{body{background:#fff}.page{margin:0}}
 </style></head><body>
 
 <div class="page">
   <div class="hero">
     <div class="label">Google Ads · Tag Manager · 19 декабря 2026</div>
     <h1>Что Google считает заявкой</h1>
-    <p class="lead">Разбор по двум кабинетам: СТО Дасто (Минск) и АвтоБатя (Гомель). Что именно должен нажать человек, чтобы в отчёте появилась цифра «заявка».</p>
+    <p class="lead">Путь человека от запроса до цифры в отчёте. Где заявка появляется, а где теряется.</p>
   </div>
 
   <div class="sec">
-    <h2>Главное в одном абзаце</h2>
-    <div class="note bad">
-      <b>Google не знает, позвонил ли вам человек.</b><br>
-      Он видит только одно: нажал ли посетитель на ссылку с номером телефона прямо на странице сайта. Нажал — в отчёте появилась «заявка». Не нажал, а переписал номер на бумажку и позвонил через час — для Google этого не было. Поэтому «заявка» в кабинете значит «нажатие на сайте», а не «разговор с клиентом».
-    </div>
+    <h2>Весь путь на одной схеме</h2>
+    <svg viewBox="0 0 722 252" style="width:100%;height:auto;margin-top:4px">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 z" fill="#59606A"/></marker>
+        <marker id="arg" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 z" fill="#2F9A48"/></marker>
+        <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 z" fill="#D8442F"/></marker>
+      </defs>
+
+      <rect x="4" y="88" width="118" height="62" rx="11" fill="#F7F8F9" stroke="#CDD2D8" stroke-width="1.5"/>
+      <text x="63" y="112" text-anchor="middle" font-family="Onest,sans-serif" font-size="13" font-weight="600" fill="#0D1014">Человек ищет</text>
+      <text x="63" y="128" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#59606A">«сто минск»</text>
+      <text x="63" y="141" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#59606A">в Google</text>
+
+      <line x1="124" y1="119" x2="146" y2="119" stroke="#59606A" stroke-width="1.6" marker-end="url(#ar)"/>
+
+      <rect x="150" y="88" width="126" height="62" rx="11" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.5"/>
+      <text x="213" y="110" text-anchor="middle" font-family="Onest,sans-serif" font-size="13" font-weight="600" fill="#0D1014">Видит объявление</text>
+      <text x="213" y="127" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#1A73E8">списывается 0,69 $</text>
+      <text x="213" y="141" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#59606A">за любое нажатие</text>
+
+      <path d="M278,112 C296,112 296,52 312,52" stroke="#2F9A48" stroke-width="1.8" fill="none" marker-end="url(#arg)"/>
+      <path d="M278,128 C296,128 296,196 312,196" stroke="#D8442F" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+
+      <rect x="316" y="22" width="130" height="60" rx="11" fill="#fff" stroke="#2F9A48" stroke-width="1.8"/>
+      <text x="381" y="44" text-anchor="middle" font-family="Onest,sans-serif" font-size="13" font-weight="600" fill="#0D1014">Заходит на сайт</text>
+      <text x="381" y="61" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#59606A">вчера так пошли</text>
+      <text x="381" y="74" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="600" fill="#2F9A48">36 человек</text>
+
+      <rect x="316" y="166" width="130" height="60" rx="11" fill="#FBE4E0" stroke="#D8442F" stroke-width="1.8"/>
+      <text x="381" y="188" text-anchor="middle" font-family="Onest,sans-serif" font-size="13" font-weight="600" fill="#0D1014">Жмёт номер</text>
+      <text x="381" y="203" text-anchor="middle" font-family="Onest,sans-serif" font-size="12" fill="#0D1014">прямо в объявлении</text>
+      <text x="381" y="218" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="600" fill="#D8442F">13 человек</text>
+
+      <line x1="448" y1="52" x2="470" y2="52" stroke="#2F9A48" stroke-width="1.8" marker-end="url(#arg)"/>
+      <line x1="448" y1="196" x2="470" y2="196" stroke="#D8442F" stroke-width="1.8" marker-end="url(#arr)"/>
+
+      <rect x="474" y="22" width="132" height="60" rx="11" fill="#fff" stroke="#2F9A48" stroke-width="1.8"/>
+      <text x="540" y="42" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" font-weight="600" fill="#0D1014">Жмёт телефон</text>
+      <text x="540" y="57" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" font-weight="600" fill="#0D1014">на странице</text>
+      <text x="540" y="73" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#59606A">счётчик это видит</text>
+
+      <rect x="474" y="166" width="132" height="60" rx="11" fill="#fff" stroke="#D8442F" stroke-width="1.8"/>
+      <text x="540" y="187" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" font-weight="600" fill="#0D1014">Звонит сразу</text>
+      <text x="540" y="202" text-anchor="middle" font-family="Onest,sans-serif" font-size="12" fill="#0D1014">на сайт не заходит</text>
+      <text x="540" y="217" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#D8442F">счётчик молчит</text>
+
+      <line x1="608" y1="52" x2="630" y2="52" stroke="#2F9A48" stroke-width="1.8" marker-end="url(#arg)"/>
+      <line x1="608" y1="196" x2="630" y2="196" stroke="#D8442F" stroke-width="1.8" marker-end="url(#arr)"/>
+
+      <rect x="634" y="22" width="84" height="60" rx="11" fill="#E1F4DF" stroke="#2F9A48" stroke-width="2"/>
+      <text x="676" y="46" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="15" font-weight="800" fill="#2F9A48">ЗАЯВКА</text>
+      <text x="676" y="64" text-anchor="middle" font-family="Onest,sans-serif" font-size="11.5" fill="#0D1014">видна в отчёте</text>
+
+      <rect x="634" y="166" width="84" height="60" rx="11" fill="#FBE4E0" stroke="#D8442F" stroke-width="2"/>
+      <text x="676" y="190" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="15" font-weight="800" fill="#D8442F">НИЧЕГО</text>
+      <text x="676" y="205" text-anchor="middle" font-family="Onest,sans-serif" font-size="11.5" fill="#0D1014">деньги списаны,</text>
+      <text x="676" y="219" text-anchor="middle" font-family="Onest,sans-serif" font-size="11.5" fill="#0D1014">заявки нет</text>
+
+      <text x="381" y="134" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="1.5" fill="#C97A16">Р А З В И Л К А</text>
+      <text x="381" y="148" text-anchor="middle" font-family="Onest,sans-serif" font-size="11" fill="#59606A">появилась 18 декабря</text>
+    </svg>
   </div>
 
-  <div class="sec">
-    <h2>Как цифра попадает в отчёт</h2>
-    <p class="lead" style="font-size:12.5px">Пять шагов. Если хоть один не произошёл — заявки в отчёте не будет.</p>
-    <div class="flow">
-      <div class="fl"><div class="dot"><div class="cir">1</div><div class="ln"></div></div>
-        <div class="bd"><b>Человек ищет в Google</b><div class="sub">Набирает «сто минск», «развал схождение», «регулировка фар»</div></div></div>
-      <div class="fl"><div class="dot"><div class="cir">2</div><div class="ln"></div></div>
-        <div class="bd"><b>Видит объявление и нажимает на него</b><div class="sub">Здесь списываются деньги — в среднем 0,69 $ за нажатие. Это «клик», и он есть всегда, даже если дальше ничего не случится</div></div></div>
-      <div class="fl"><div class="dot"><div class="cir">3</div><div class="ln"></div></div>
-        <div class="bd"><b>Попадает на страницу сайта</b><div class="sub">dasto.by — и вместе со страницей в его браузере молча запускается счётчик Tag Manager</div></div></div>
-      <div class="fl acc"><div class="dot"><div class="cir">4</div><div class="ln"></div></div>
-        <div class="bd"><b>Нажимает на телефон, Telegram, Viber или отправляет форму</b><div class="sub">Вот это единственное, что Google засчитывает. Счётчик сидит на странице и следит ровно за такими нажатиями</div></div></div>
-      <div class="fl acc"><div class="dot"><div class="cir">5</div></div>
-        <div class="bd"><b>Tag Manager сообщает в Google Ads — в отчёте появляется заявка</b><div class="sub">Обычно в тот же час, но цифра может доехать и к утру следующего дня</div></div></div>
-    </div>
+  <div class="note bad" style="margin-top:2mm">
+    <b>Google не знает, позвонил ли вам человек.</b><br>
+    Он видит только нажатие на ссылку на странице сайта. Нажал — в отчёте «заявка». Переписал номер на бумажку и позвонил — для Google этого не было.
   </div>
 
-  <div class="sec">
-    <h2>Что считается заявкой в Минске</h2>
-    <p class="lead" style="font-size:12.5px">Кабинет <span class="mono">AW-18411945888</span>, счётчик <span class="mono">GTM-M6LP9P2Z</span>. Пять целей, все пять считаются в оптимизацию.</p>
+  <div class="sec" style="margin-top:5mm">
+    <h2>Пять целей Минска: по какому нажатию</h2>
     <table>
-      <tr><th>Цель в кабинете</th><th>Что человек нажал</th><th>Что это на самом деле</th></tr>
-      <tr><td><b>Исходящий клик</b><br><span class="pill ok">главная, 10 из 12</span></td><td class="k">ссылку tel:+375&nbsp;29&nbsp;660-65-60</td><td>Нажал на номер. Позвонил или передумал — неизвестно</td></tr>
-      <tr><td><b>Отправка формы</b></td><td class="k">попал на страницу /spasibo</td><td>Форму отправил и увидел «спасибо». Самая честная цель из всех</td></tr>
-      <tr><td><b>Клик телеграмм</b></td><td class="k">t.me/dacto_cto</td><td>Перешёл в Telegram. Написал ли — неизвестно</td></tr>
-      <tr><td><b>Клик вайбер</b></td><td class="k">msngr.link/vi/375296606560</td><td>Перешёл в Viber. Написал ли — неизвестно</td></tr>
-      <tr><td><b>Клик инст</b></td><td class="k">instagram.com/dasto.by</td><td>Ушёл в Instagram. К заявке отношения почти не имеет</td></tr>
+      <tr><th>Цель в кабинете</th><th>Срабатывает, когда человек нажал</th><th>Доля</th></tr>
+      <tr><td><b>Исходящий клик</b></td><td class="k">ссылку tel:+375&nbsp;29&nbsp;660-65-60</td><td><span class="pill ok">10 из 12</span></td></tr>
+      <tr><td><b>Отправка формы</b></td><td class="k">кнопку формы и попал на /spasibo</td><td><span class="pill">1 из 12</span></td></tr>
+      <tr><td><b>Клик телеграмм</b></td><td class="k">t.me/dacto_cto</td><td><span class="pill">1 из 12</span></td></tr>
+      <tr><td><b>Клик вайбер</b></td><td class="k">msngr.link/vi/375296606560</td><td><span class="pill">редко</span></td></tr>
+      <tr><td><b>Клик инст</b></td><td class="k">instagram.com/dasto.by</td><td><span class="pill">редко</span></td></tr>
     </table>
   </div>
 
-  <div class="ftr"><span>СТО Дасто · Google Ads · что считается заявкой</span><span>стр. 1 из 3</span></div>
+  <div class="ftr"><span>СТО Дасто · что считается заявкой</span><span>стр. 1 из 3</span></div>
 </div>
 
 <div class="page">
   <div class="sec">
-    <div class="label">Гомель</div>
-    <h2 style="margin-top:5px">Что считается заявкой у Марины</h2>
-    <p class="lead" style="font-size:12.5px">Кабинет <span class="mono">AW-17812161466</span>, счётчик <span class="mono">GTM-WZ4SQTDP</span>, сайт avtobatya.by на Tilda. Целей всего две.</p>
-    <table>
-      <tr><th>Цель в кабинете</th><th>Что человек нажал</th><th>Что это на самом деле</th></tr>
-      <tr><td><b>Запись</b><br><span class="pill ok">основная</span></td><td class="k">ссылку с номером телефона<br>8&nbsp;044&nbsp;502-23-22 или 8&nbsp;033&nbsp;612-33-55</td><td>Нажал на номер. <b>Это не запись и не форма</b> — название цели вводит в заблуждение</td></tr>
-      <tr><td><b>Проложить маршрут</b></td><td class="k">maps.app.goo.gl<br>yandex.by/maps/</td><td>Открыл карту с дорогой до сервиса. Намерение сильное, но это не обращение</td></tr>
-    </table>
-    <div class="note warn">
-      <b>Главное отличие Гомеля от Минска: там нет цели на отправку формы.</b><br>
-      В Минске есть страница «спасибо», и её посещение засчитывается. В Гомеле такой цели нет вообще — значит все заявки с форм на сайте в отчёт не попадают. Кабинет видит только нажатия на телефон и открытие карты.
+    <div class="label">Минск · dasto.by</div>
+    <h2 style="margin-top:4px">Куда именно должен нажать человек</h2>
+    <p class="lead" style="margin-bottom:4px">Красным обведено всё, что Google засчитывает как заявку.</p>
+    <div class="shot" style="margin-top:7px">
+      <img src="img/sait-verh.png" alt="верх сайта">
+      <div class="mark" style="left:68.4%;top:7.6%;width:16.5%;height:3.7%"></div>
+      <div class="tagm" style="left:62.5%;top:12.2%">1 · телефон в шапке</div>
+      <div class="mark" style="left:17.1%;top:44.4%;width:14.1%;height:7.5%"></div>
+      <div class="tagm" style="left:32.5%;top:46.2%">2 · кнопка «Позвонить»</div>
+      <div class="mark" style="left:10.6%;top:55.0%;width:9%;height:6.1%"></div>
+      <div class="mark" style="left:20.6%;top:55.0%;width:11.5%;height:6.1%"></div>
+      <div class="tagm" style="left:33%;top:56.5%">3 · Viber и Telegram</div>
     </div>
+    <div class="cap">Нажатия 1 и 2 ведут на одну цель «Исходящий клик» — она и даёт 10 заявок из 12</div>
+  </div>
+
+  <div class="sec" style="margin-bottom:4mm">
+    <h2>Четвёртый путь: форма</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:start">
+      <div>
+        <div class="shot"><img src="img/forma.png" alt="форма"></div>
+        <div class="cap">Заполнил, поставил галочку, нажал «Отправить»</div>
+      </div>
+      <div>
+        <div class="shot"><img src="img/spasibo.png" alt="страница спасибо"></div>
+        <div class="cap">Попал сюда — вот теперь цель сработала</div>
+      </div>
+    </div>
+    <div class="note" style="margin:5px 0 0">
+      <b>Форма — единственная честная цель.</b> Остальные — просто нажатие на ссылку: что было дальше, никто не знает.
+    </div>
+  </div>
+
+  <div class="sec" style="margin-bottom:0">
+    <h2>Чего счётчик не видит никогда</h2>
+    <table>
+      <tr><th>Что сделал человек</th><th>Попадёт в отчёт?</th></tr>
+      <tr><td>Нажал номер в объявлении и позвонил, на сайт не заходил</td><td><span class="pill bad">нет</span></td></tr>
+      <tr><td>Переписал номер с экрана и набрал с другого телефона</td><td><span class="pill bad">нет</span></td></tr>
+    </table>
+  </div>
+
+  <div class="ftr"><span>СТО Дасто · что считается заявкой</span><span>стр. 2 из 3</span></div>
+</div>
+
+<div class="page">
+  <div class="sec">
+    <div class="label">Гомель · avtobatya.by · кабинет AW-17812161466</div>
+    <h2 style="margin-top:4px">Как это устроено у Марины</h2>
+    <svg viewBox="0 0 722 150" style="width:100%;height:auto;margin-top:5px">
+      <defs><marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L7,3 L0,6 z" fill="#59606A"/></marker>
+        <marker id="a2r" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L7,3 L0,6 z" fill="#D8442F"/></marker></defs>
+
+      <rect x="4" y="44" width="150" height="58" rx="11" fill="#F7F8F9" stroke="#CDD2D8" stroke-width="1.5"/>
+      <text x="79" y="70" text-anchor="middle" font-family="Onest,sans-serif" font-size="13" font-weight="600">Человек на сайте</text>
+      <text x="79" y="87" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#59606A">avtobatya.by</text>
+
+      <line x1="156" y1="73" x2="180" y2="73" stroke="#59606A" stroke-width="1.6" marker-end="url(#a2)"/>
+
+      <rect x="186" y="6" width="190" height="42" rx="10" fill="#E1F4DF" stroke="#2F9A48" stroke-width="1.6"/>
+      <text x="281" y="24" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" font-weight="600">Нажал на телефон</text>
+      <text x="281" y="39" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#2F9A48">цель «Запись» ✓</text>
+
+      <rect x="186" y="54" width="190" height="42" rx="10" fill="#E1F4DF" stroke="#2F9A48" stroke-width="1.6"/>
+      <text x="281" y="72" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" font-weight="600">Открыл карту</text>
+      <text x="281" y="87" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#2F9A48">цель «Маршрут» ✓</text>
+
+      <rect x="186" y="102" width="190" height="42" rx="10" fill="#FBE4E0" stroke="#D8442F" stroke-width="2"/>
+      <text x="281" y="120" text-anchor="middle" font-family="Onest,sans-serif" font-size="12.5" font-weight="600">Отправил форму</text>
+      <text x="281" y="135" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#D8442F">цели НЕТ ✗</text>
+
+      <line x1="378" y1="27" x2="402" y2="27" stroke="#59606A" stroke-width="1.6" marker-end="url(#a2)"/>
+      <line x1="378" y1="75" x2="402" y2="75" stroke="#59606A" stroke-width="1.6" marker-end="url(#a2)"/>
+      <line x1="378" y1="123" x2="402" y2="123" stroke="#D8442F" stroke-width="1.8" marker-end="url(#a2r)"/>
+
+      <rect x="408" y="6" width="150" height="90" rx="11" fill="#E1F4DF" stroke="#2F9A48" stroke-width="2"/>
+      <text x="483" y="42" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="14" font-weight="800" fill="#2F9A48">ВИДНО</text>
+      <text x="483" y="62" text-anchor="middle" font-family="Onest,sans-serif" font-size="11.5">в кабинете</text>
+
+      <rect x="408" y="102" width="150" height="42" rx="11" fill="#FBE4E0" stroke="#D8442F" stroke-width="2"/>
+      <text x="483" y="121" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="13" font-weight="800" fill="#D8442F">ПРОПАДАЕТ</text>
+      <text x="483" y="136" text-anchor="middle" font-family="Onest,sans-serif" font-size="11">заявка есть, в отчёте нет</text>
+
+      <rect x="572" y="34" width="146" height="78" rx="11" fill="#FBF0DC" stroke="#C97A16" stroke-width="1.6"/>
+      <text x="645" y="58" text-anchor="middle" font-family="Onest,sans-serif" font-size="12" font-weight="600">Цель «Запись» —</text>
+      <text x="645" y="74" text-anchor="middle" font-family="Onest,sans-serif" font-size="12" font-weight="600">это не запись.</text>
+      <text x="645" y="92" text-anchor="middle" font-family="Onest,sans-serif" font-size="11" fill="#59606A">Просто нажатие</text>
+      <text x="645" y="105" text-anchor="middle" font-family="Onest,sans-serif" font-size="11" fill="#59606A">на номер телефона</text>
+    </svg>
   </div>
 
   <div class="sec">
@@ -141,73 +249,24 @@ td.k{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);white-space:n
     <table>
       <tr><th></th><th>Минск · Дасто</th><th>Гомель · АвтоБатя</th></tr>
       <tr><td class="k">сайт</td><td>dasto.by, свой движок</td><td>avtobatya.by, Tilda</td></tr>
-      <tr><td class="k">счётчик Tag Manager</td><td class="mono">GTM-M6LP9P2Z</td><td class="mono">GTM-WZ4SQTDP</td></tr>
-      <tr><td class="k">кабинет Google Ads</td><td class="mono">AW-18411945888</td><td class="mono">AW-17812161466</td></tr>
-      <tr><td class="k">Яндекс.Метрика</td><td><span class="pill ok">есть</span> <span class="mono">113439831</span></td><td><span class="pill bad">нет</span></td></tr>
-      <tr><td class="k">Google Analytics</td><td><span class="pill bad">нет</span></td><td><span class="pill ok">есть</span> <span class="mono">G-N5CEHPE5M5</span></td></tr>
+      <tr><td class="k">счётчик</td><td class="mono">GTM-M6LP9P2Z</td><td class="mono">GTM-WZ4SQTDP</td></tr>
+      <tr><td class="k">кабинет</td><td class="mono">AW-18411945888</td><td class="mono">AW-17812161466</td></tr>
+      <tr><td class="k">Яндекс.Метрика</td><td><span class="pill ok">есть</span></td><td><span class="pill bad">нет</span></td></tr>
+      <tr><td class="k">Google Analytics</td><td><span class="pill bad">нет</span></td><td><span class="pill ok">есть</span></td></tr>
       <tr><td class="k">нажатие на телефон</td><td><span class="pill ok">считается</span></td><td><span class="pill ok">считается</span></td></tr>
       <tr><td class="k">отправка формы</td><td><span class="pill ok">считается</span></td><td><span class="pill bad">НЕ считается</span></td></tr>
       <tr><td class="k">мессенджеры</td><td><span class="pill ok">Telegram, Viber, Instagram</span></td><td><span class="pill bad">нет</span></td></tr>
       <tr><td class="k">маршрут на карте</td><td><span class="pill bad">нет</span></td><td><span class="pill ok">считается</span></td></tr>
+      <tr><td class="k">номер в объявлении</td><td><span class="pill warn">есть с 18.12</span></td><td><span class="pill warn">есть давно</span></td></tr>
       <tr><td class="k">звонок из объявления</td><td><span class="pill bad">НЕ считается</span></td><td><span class="pill bad">НЕ считается</span></td></tr>
     </table>
   </div>
 
-  <div class="sec">
-    <h2>Где теряются обращения</h2>
-    <p class="lead" style="font-size:12.5px">Четыре дырки. В обоих кабинетах человек обратился, но в отчёте этого нет.</p>
-    <div class="flow">
-      <div class="fl bad"><div class="dot"><div class="cir">1</div><div class="ln"></div></div>
-        <div class="bd"><b>Позвонил прямо из объявления</b><div class="sub">На сайт не заходил, счётчик не сработал. В Минске так было 13 нажатий за вчера, в Гомеле номер в объявлении тоже стоит</div></div></div>
-      <div class="fl bad"><div class="dot"><div class="cir">2</div><div class="ln"></div></div>
-        <div class="bd"><b>Переписал номер и позвонил с другого телефона</b><div class="sub">С компьютера так делают почти все — на ссылку не нажимают, набирают руками</div></div></div>
-      <div class="fl bad"><div class="dot"><div class="cir">3</div><div class="ln"></div></div>
-        <div class="bd"><b>Отправил форму на сайте в Гомеле</b><div class="sub">Цели на форму там нет — ни одна такая заявка в кабинет не попадает</div></div></div>
-      <div class="fl bad"><div class="dot"><div class="cir">4</div></div>
-        <div class="bd"><b>Приехал молча</b><div class="sub">Посмотрел адрес и доехал. Ни одна система этого не увидит</div></div></div>
-    </div>
+  <div class="note warn">
+    <b>Самая большая дырка — форма в Гомеле.</b> Там нет страницы благодарности в целях, поэтому ни одна заявка с формы в кабинет не попадает. Чинится добавлением одной цели.
   </div>
 
-  <div class="ftr"><span>СТО Дасто · Google Ads · что считается заявкой</span><span>стр. 2 из 3</span></div>
-</div>
-
-<div class="page">
-  <div class="sec">
-    <h2>Обратная сторона: цифра может быть и завышена</h2>
-    <p class="lead" style="font-size:12.5px">В Минске четыре цели из пяти считаются «много раз за один клик». Один человек за один визит может принести несколько заявок разом.</p>
-    <div class="chain">
-      <div class="b"><b>Один посетитель</b><span class="s">1 клик, 0,69 $</span></div>
-      <div class="ar">→</div>
-      <div class="b on"><b>нажал телефон</b><span class="s">+1 заявка</span></div>
-      <div class="ar">→</div>
-      <div class="b on"><b>нажал Telegram</b><span class="s">+1 заявка</span></div>
-      <div class="ar">→</div>
-      <div class="b on"><b>нажал Viber</b><span class="s">+1 заявка</span></div>
-      <div class="ar">→</div>
-      <div class="b"><b>итого</b><span class="s">3 заявки с одного человека</span></div>
-    </div>
-    <div class="note">
-      <b>Что с этим делать.</b><br>
-      Только «Отправка формы» в Минске считается один раз за клик — она честная. Нажатия на телефон и мессенджеры задваиваются. Поэтому 12 заявок в отчёте — это не 12 человек, а меньше. Сколько именно — по кабинету не видно: нужна сверка с журналом звонков.
-    </div>
-  </div>
-
-  <div class="sec">
-    <h2>Что стоит поправить</h2>
-    <table>
-      <tr><th>Где</th><th>Что сделать</th><th>Зачем</th></tr>
-      <tr><td class="k">Гомель</td><td>Добавить цель на страницу благодарности после формы</td><td>Сейчас все заявки с форм невидимы. Это самая большая дырка из всех</td></tr>
-      <tr><td class="k">Оба</td><td>Добавить цель на нажатие номера в объявлении</td><td>Люди звонят, не заходя на сайт, и стратегия ставок их не видит</td></tr>
-      <tr><td class="k">Минск</td><td>Убрать Instagram из основных целей</td><td>Переход в Instagram — не обращение, а он влияет на оптимизацию наравне с телефоном</td></tr>
-      <tr><td class="k">Гомель</td><td>Переименовать «Запись» в «Нажатие на телефон»</td><td>Чтобы в отчёте не казалось, что это записи. Это просто нажатия</td></tr>
-      <tr><td class="k">Оба</td><td>Сверять цифры кабинета с журналом звонков</td><td>Единственный способ узнать, сколько нажатий стало разговором</td></tr>
-    </table>
-    <div class="note warn" style="margin-top:11px">
-      <b>Ничего из этого пока не сделано.</b> Это список к обсуждению: в кабинетах без вашего слова ничего не меняется.
-    </div>
-  </div>
-
-  <div class="ftr"><span>СТО Дасто · Google Ads · что считается заявкой</span><span>стр. 3 из 3</span></div>
+  <div class="ftr"><span>СТО Дасто · что считается заявкой</span><span>стр. 3 из 3</span></div>
 </div>
 
 </body></html>
