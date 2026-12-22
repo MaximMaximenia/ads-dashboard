@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<title>ДАСТО — варианты отсечения и день 22 декабря</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Onest:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8EAED;--card:#F7F8F9;--ink:#0D1014;--muted:#59606A;--line:#CDD2D8;
+  --accent:#5BC46A;--accent-deep:#2F9A48;--accent-soft:#E1F4DF;
+  --dark:#0D1014;--dark-muted:#98A0AA;
+  --bad:#D8442F;--bad-soft:#FBE4E0;--warn:#C97A16;--warn-soft:#FBF0DC;
+  --blue:#1A73E8;--blue-soft:#E8F0FE;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--f-body);font-size:13px;line-height:1.5}
+.page{width:210mm;height:297mm;overflow:hidden;padding:13mm 12mm;margin:0 auto;background:#fff;page-break-after:always;position:relative}
+.page:last-child{page-break-after:auto}
+h1,h2{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.06;margin:0}
+h1{font-size:26px;font-weight:800}
+h2{font-size:17px;font-weight:800;margin:0 0 8px}
+p{margin:0 0 8px}
+.label{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);font-weight:300;font-size:13px}
+.mono{font-family:var(--f-mono)}
+.hero{background:var(--dark);color:#fff;margin:-13mm -12mm 7mm;padding:11mm 12mm 9mm}
+.hero .lead{color:var(--dark-muted);margin-top:7px;max-width:155mm}
+.hero .label{color:var(--dark-muted)}
+.sec{margin-bottom:6mm}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:5px}
+th{text-align:left;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 6px 5px 0;border-bottom:1px solid var(--line);font-weight:400}
+td{padding:6px 6px 6px 0;border-bottom:1px solid #E4E7EA;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{font-family:var(--f-mono);font-size:10px;color:var(--muted);white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-mono);font-size:10.5px}
+th.r,td.r{text-align:right}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--accent-soft);color:var(--accent-deep)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.blue{background:var(--blue-soft);color:var(--blue)}
+.note{border-left:3px solid var(--accent-deep);padding:8px 0 8px 12px;background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:0 9px 9px 0;margin:7px 0}
+.note.bad{border-left-color:var(--bad);background:linear-gradient(90deg,var(--bad-soft),transparent 70%)}
+.note.warn{border-left-color:var(--warn);background:linear-gradient(90deg,var(--warn-soft),transparent 70%)}
+.note.blue{border-left-color:var(--blue);background:linear-gradient(90deg,var(--blue-soft),transparent 70%)}
+.note b{font-size:13px}
+.ftr{position:absolute;bottom:6mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:8px;color:var(--muted);border-top:1px solid var(--line);padding-top:4px}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page{margin:0}}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:7px 0}
+.kpi .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.kpi .v{font-family:var(--f-display);font-size:22px;font-weight:800;line-height:1;margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:9.5px;color:var(--muted);margin-top:4px;font-family:var(--f-mono)}
+.bars{display:grid;gap:4px;margin-top:6px}
+.bar{display:grid;grid-template-columns:52px 1fr 92px;gap:8px;align-items:center;font-size:10.5px}
+.bar .d{font-family:var(--f-mono);color:var(--muted)}
+.bar .w{background:var(--paper);border-radius:4px;overflow:hidden;height:16px}
+.bar .t{height:16px;border-radius:4px;background:var(--accent)}
+.bar .t.hi{background:var(--accent-deep)}
+.bar .t.lo{background:#B9C0C8}
+.bar .v{font-family:var(--f-mono);font-size:10px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.var{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:7px;background:var(--card)}
+.var.pick{border-color:var(--accent-deep);border-width:2px;background:#fff}
+.var .h{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.var .num{font-family:var(--f-display);font-size:19px;font-weight:800;color:var(--accent-deep);line-height:1}
+.var .t{font-family:var(--f-display);font-size:14px;font-weight:800}
+.var p{font-size:11.5px;margin:0 0 5px}
+.var .meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+small{font-size:10.5px;color:var(--muted)}
+</style></head><body>
+
+<section class="page">
+ <div class="hero">
+  <div class="label">ДАСТО · СТО · Минск · 22 декабря 2026</div>
+  <h1>Кого отсекать<br>и что показывает день</h1>
+  <p class="lead">Проверил разбивку по возрасту, полу, устройствам и часам за 30 дней.
+  Короткий вывод: по возрасту и полу резать нечего — отдача везде одинаковая.
+  Разница есть только во времени суток, и она крупная.</p>
+ </div>
+
+ <div class="sec">
+  <h2>День 22 декабря, к 14:05</h2>
+  <div class="kpi">
+   <div class="c"><div class="label">Клики</div><div class="v">41</div><div class="s">371 показ</div></div>
+   <div class="c"><div class="label">Расход</div><div class="v">30,18&nbsp;$</div><div class="s">клик 0,74 $</div></div>
+   <div class="c"><div class="label">Заявки</div><div class="v">3</div><div class="s">все «Исходящий клик»</div></div>
+   <div class="c"><div class="label">Цена заявки</div><div class="v">10,06&nbsp;$</div><div class="s">конверсия 7,3 %</div></div>
+  </div>
+  <table>
+   <tr><th>Час</th><th class="r">Клики</th><th class="r">Расход</th><th class="r">Заявки</th></tr>
+   <tr><td class="k">09:00</td><td class="n r">5</td><td class="n r">4,03 $</td><td class="n r">1</td></tr>
+   <tr><td class="k">10:00</td><td class="n r">11</td><td class="n r">8,67 $</td><td class="n r">0</td></tr>
+   <tr><td class="k">11:00</td><td class="n r">9</td><td class="n r">8,28 $</td><td class="n r">2</td></tr>
+   <tr><td class="k">12:00</td><td class="n r">11</td><td class="n r">6,84 $</td><td class="n r">0</td></tr>
+   <tr><td class="k">13:00</td><td class="n r">5</td><td class="n r">2,37 $</td><td class="n r">0</td></tr>
+  </table>
+  <div class="note warn"><b>Работают две кампании</b> — «СТО&nbsp;-&nbsp;По маркам» и «СТО&nbsp;-&nbsp;Общая».
+  Остановка по лимиту наступит около 33,50&nbsp;$, то есть примерно в ближайший час.
+  Вчера к этому времени день уже закончился: 38,41&nbsp;$ и 8 заявок.</div>
+ </div>
+
+ <div class="sec">
+  <h2>Последние дни для сравнения</h2>
+  <table>
+   <tr><th>Дата</th><th>День</th><th class="r">Клики</th><th class="r">Расход</th><th class="r">Заявки</th><th class="r">Цена</th><th class="r">Конв.</th></tr>
+   <tr><td class="k">16.12</td><td><small>среда</small></td><td class="n r">68</td><td class="n r">34,59 $</td><td class="n r">13</td><td class="n r">2,66 $</td><td class="n r">19,1 %</td></tr>
+   <tr><td class="k">17.12</td><td><small>четверг</small></td><td class="n r">60</td><td class="n r">37,77 $</td><td class="n r">12</td><td class="n r">3,15 $</td><td class="n r">20,0 %</td></tr>
+   <tr><td class="k">18.12</td><td><small>пятница</small></td><td class="n r">49</td><td class="n r">33,66 $</td><td class="n r">4</td><td class="n r">8,43 $</td><td class="n r">8,1 %</td></tr>
+   <tr><td class="k">21.12</td><td><small>понедельник</small></td><td class="n r">52</td><td class="n r">38,41 $</td><td class="n r">8</td><td class="n r">4,80 $</td><td class="n r">15,4 %</td></tr>
+   <tr><td class="k">22.12</td><td><small>вторник, к 14:05</small></td><td class="n r">41</td><td class="n r">30,18 $</td><td class="n r">3</td><td class="n r">10,06 $</td><td class="n r">7,3 %</td></tr>
+  </table>
+ </div>
+
+ <div class="ftr"><span>ДАСТО · 4001664019</span><span>стр. 1 из 3</span></div>
+</section>
+
+<section class="page">
+ <div class="label">Раскладка</div>
+ <h1 style="margin-bottom:7mm">По возрасту и полу</h1>
+
+ <div class="sec">
+  <h2>Возраст — 30 дней</h2>
+  <table>
+   <tr><th>Группа</th><th class="r">Показы</th><th class="r">Клики</th><th class="r">Доля</th><th class="r">Расход</th><th class="r">Заявки</th><th class="r">Цена</th><th class="r">Конверсия</th></tr>
+   <tr><td class="k">неизвестно</td><td class="n r">3395</td><td class="n r">362</td><td class="n r">27,7 %</td><td class="n r">174,66 $</td><td class="n r">82</td><td class="n r">2,13 $</td><td class="n r">22,6 %</td></tr>
+   <tr><td class="k">35–44</td><td class="n r">2360</td><td class="n r">284</td><td class="n r">21,7 %</td><td class="n r">149,17 $</td><td class="n r">53</td><td class="n r">2,81 $</td><td class="n r">18,7 %</td></tr>
+   <tr><td class="k">45–54</td><td class="n r">1824</td><td class="n r">217</td><td class="n r">16,6 %</td><td class="n r">114,07 $</td><td class="n r">44</td><td class="n r">2,59 $</td><td class="n r">20,3 %</td></tr>
+   <tr><td class="k">25–34</td><td class="n r">1780</td><td class="n r">212</td><td class="n r">16,2 %</td><td class="n r">124,33 $</td><td class="n r">49</td><td class="n r">2,54 $</td><td class="n r">23,1 %</td></tr>
+   <tr><td class="k">55–64</td><td class="n r">857</td><td class="n r">121</td><td class="n r">9,2 %</td><td class="n r">54,40 $</td><td class="n r">22</td><td class="n r">2,47 $</td><td class="n r">18,2 %</td></tr>
+   <tr><td class="k">65+</td><td class="n r">459</td><td class="n r">68</td><td class="n r">5,2 %</td><td class="n r">33,45 $</td><td class="n r">10</td><td class="n r">3,35 $</td><td class="n r">14,7 %</td></tr>
+   <tr><td class="k">18–24</td><td class="n r">438</td><td class="n r">45</td><td class="n r">3,4 %</td><td class="n r">31,59 $</td><td class="n r">16</td><td class="n r">1,97 $</td><td class="n r">35,6 %</td></tr>
+  </table>
+  <div class="bars">
+   <div class="bar"><span class="d">неизв.</span><span class="w"><span class="t" style="width:63%"></span></span><span class="v">22,6 % · 82 заяв.</span></div>
+   <div class="bar"><span class="d">35–44</span><span class="w"><span class="t lo" style="width:52%"></span></span><span class="v">18,7 % · 53</span></div>
+   <div class="bar"><span class="d">45–54</span><span class="w"><span class="t" style="width:57%"></span></span><span class="v">20,3 % · 44</span></div>
+   <div class="bar"><span class="d">25–34</span><span class="w"><span class="t" style="width:65%"></span></span><span class="v">23,1 % · 49</span></div>
+   <div class="bar"><span class="d">55–64</span><span class="w"><span class="t lo" style="width:51%"></span></span><span class="v">18,2 % · 22</span></div>
+   <div class="bar"><span class="d">65+</span><span class="w"><span class="t lo" style="width:41%"></span></span><span class="v">14,7 % · 10</span></div>
+   <div class="bar"><span class="d">18–24</span><span class="w"><span class="t hi" style="width:100%"></span></span><span class="v">35,6 % · 16</span></div>
+  </div>
+  <p style="margin-top:7px"><small>Длина полосы — доля кликов, превратившихся в заявку.</small></p>
+ </div>
+
+ <div class="sec">
+  <h2>Пол — 30 дней</h2>
+  <table>
+   <tr><th>Группа</th><th class="r">Клики</th><th class="r">Доля</th><th class="r">Расход</th><th class="r">Заявки</th><th class="r">Цена</th><th class="r">Конверсия</th></tr>
+   <tr><td class="k">мужчины</td><td class="n r">799</td><td class="n r">61,0 %</td><td class="n r">430,41 $</td><td class="n r">163</td><td class="n r">2,64 $</td><td class="n r">20,4 %</td></tr>
+   <tr><td class="k">неизвестно</td><td class="n r">360</td><td class="n r">27,5 %</td><td class="n r">173,49 $</td><td class="n r">82</td><td class="n r">2,12 $</td><td class="n r">22,8 %</td></tr>
+   <tr><td class="k">женщины</td><td class="n r">150</td><td class="n r">11,5 %</td><td class="n r">77,77 $</td><td class="n r">31</td><td class="n r">2,51 $</td><td class="n r">20,7 %</td></tr>
+  </table>
+ </div>
+
+ <div class="note bad"><b>Почему резать нечего.</b>
+ У основных групп конверсия 18,2–23,1&nbsp;% — это одна и та же цифра в пределах погрешности.
+ Нет группы, которая «просто заходит на сайт».</div>
+
+ <div class="note warn"><b>Два подводных камня.</b>
+ Первый: 27,7&nbsp;% трафика идёт как «возраст неизвестен», и конверсия там 22,6&nbsp;% — выше средней.
+ Исключим — отрежем четверть лучшего трафика.
+ Второй: мужчины 20,4&nbsp;%, женщины 20,7&nbsp;%. Разницы нет, а женщины дали 31 заявку.</div>
+
+ <div class="note blue"><b>Десктоп из разбора исключён.</b>
+ Там 2,8&nbsp;% конверсии, но это не плохой трафик: на компьютере цель на нажатие номера
+ не срабатывает — человек переписывает телефон руками. Слепая зона, а не слив.</div>
+
+ <div class="ftr"><span>ДАСТО · 4001664019</span><span>стр. 2 из 3</span></div>
+</section>
+
+<section class="page">
+ <div class="label">Решение</div>
+ <h1 style="margin-bottom:5mm">Варианты</h1>
+
+ <div class="sec">
+  <h2>Где разница настоящая — часы</h2>
+  <table>
+   <tr><th>Час</th><th class="r">Клики</th><th class="r">Доля денег</th><th class="r">Расход</th><th class="r">Заявки</th><th class="r">Конверсия</th><th class="r">Цена заявки</th><th class="r">Клик</th></tr>
+   <tr><td class="k">09:00</td><td class="n r">150</td><td class="n r">12,3 %</td><td class="n r">81,45 $</td><td class="n r">35,0</td><td class="n r">23,3 %</td><td class="n r">2,33 $</td><td class="n r">0,54 $</td></tr>
+   <tr><td class="k">10:00</td><td class="n r">199</td><td class="n r">16,1 %</td><td class="n r">106,55 $</td><td class="n r">37,5</td><td class="n r">18,9 %</td><td class="n r">2,84 $</td><td class="n r">0,54 $</td></tr>
+   <tr><td class="k">11:00</td><td class="n r">196</td><td class="n r">16,2 %</td><td class="n r">107,43 $</td><td class="n r">38,4</td><td class="n r">19,6 %</td><td class="n r">2,80 $</td><td class="n r">0,55 $</td></tr>
+   <tr><td class="k">12:00</td><td class="n r">174</td><td class="n r">14,2 %</td><td class="n r">94,22 $</td><td class="n r">36,7</td><td class="n r">21,1 %</td><td class="n r">2,57 $</td><td class="n r">0,54 $</td></tr>
+   <tr><td class="k">13:00</td><td class="n r">148</td><td class="n r">12,3 %</td><td class="n r">81,20 $</td><td class="n r">40,3</td><td class="n r">27,2 %</td><td class="n r">2,01 $</td><td class="n r">0,55 $</td></tr>
+   <tr><td class="k">14:00</td><td class="n r">117</td><td class="n r">10,1 %</td><td class="n r">66,56 $</td><td class="n r">25,0</td><td class="n r">21,4 %</td><td class="n r">2,66 $</td><td class="n r">0,57 $</td></tr>
+   <tr><td class="k">15:00</td><td class="n r">108</td><td class="n r">8,2 %</td><td class="n r">53,97 $</td><td class="n r">25,0</td><td class="n r">23,2 %</td><td class="n r">2,16 $</td><td class="n r">0,50 $</td></tr>
+   <tr><td class="k">16:00</td><td class="n r">56</td><td class="n r">4,6 %</td><td class="n r">30,68 $</td><td class="n r">13,0</td><td class="n r">23,2 %</td><td class="n r">2,36 $</td><td class="n r">0,55 $</td></tr>
+   <tr><td class="k">17:00</td><td class="n r">40</td><td class="n r">2,9 %</td><td class="n r">19,11 $</td><td class="n r">11,0</td><td class="n r">27,5 %</td><td class="n r">1,74 $</td><td class="n r">0,48 $</td></tr>
+   <tr><td class="k">18:00</td><td class="n r">46</td><td class="n r">3,1 %</td><td class="n r">20,62 $</td><td class="n r">12,0</td><td class="n r">26,1 %</td><td class="n r">1,72 $</td><td class="n r">0,45 $</td></tr>
+  </table>
+  <div class="note"><b>09–12 съедают 66 % денег и дают 60 % заявок</b> при конверсии 19,5&nbsp;%.
+  13–18 дают 24,2&nbsp;% и заявку по 2,08&nbsp;$ вместо 2,70&nbsp;$.
+  Лучшие часы 17:00 и 18:00 получают вместе 6&nbsp;% бюджета — к пяти вечера деньги давно кончились.</div>
+ </div>
+
+ <div class="var pick">
+  <div class="h"><span class="num">1</span><span class="t">Сдвинуть ставки на вторую половину дня</span></div>
+  <p>Понизить ставки в 10:00–11:00, повысить после 13:00. Деньги доживают до вечерних часов,
+  где заявка дешевле на треть. Расписание и бюджеты не трогаем.</p>
+  <p><small>Прикидка: те же 33,50 $ дают около 16 заявок вместо 12. Реально меньше — если полезем
+  в вечер активнее, клик там подорожает. Откатывается одним движением.</small></p>
+  <div class="meta"><span class="pill ok">низкий риск</span><span class="pill">откат мгновенный</span><span class="pill blue">моя рекомендация</span></div>
+ </div>
+
+ <div class="var">
+  <div class="h"><span class="num">2</span><span class="t">Убрать 10:00–11:00 из расписания</span></div>
+  <p>Самые дорогие часы по цене заявки — 2,80–2,84&nbsp;$ — и самые прожорливые: 32&nbsp;% всех денег.
+  Освобождает треть дневного бюджета сразу.</p>
+  <p><small>Жёстче первого. Риск: эти часы дают 76 заявок за месяц, четверть всех. Если спрос
+  не переедет на другое время, потеряем в объёме.</small></p>
+  <div class="meta"><span class="pill warn">средний риск</span><span class="pill">−32 % расхода утром</span></div>
+ </div>
+
+ <div class="var">
+  <div class="h"><span class="num">3</span><span class="t">Понизить ставки на 65+</span></div>
+  <p>Единственная заметно слабая группа: конверсия 14,7&nbsp;%, заявка 3,35&nbsp;$ против 2,42&nbsp;$ в среднем.</p>
+  <p><small>Выигрыш копеечный — 68 кликов за месяц, около доллара в день. Зато безопасно.
+  Можно включить в довесок к любому другому варианту.</small></p>
+  <div class="meta"><span class="pill ok">низкий риск</span><span class="pill">≈ 1 $ в день</span></div>
+ </div>
+
+ <div class="var">
+  <div class="h"><span class="num">4</span><span class="t">Снизить целевую цену заявки</span></div>
+  <p>Сейчас 5,04&nbsp;$ в «Общей» и 3,12&nbsp;$ в «По маркам». Конверсии просели, стратегия в ответ
+  подняла ставки и полезла вверх выдачи — отсюда клик 0,75–0,83&nbsp;$ вместо 0,53&nbsp;$.</p>
+  <p><small>Разрывает круг «мало конверсий → выше ставки». Но стратегия уйдёт в переобучение
+  на 3–5 дней, в это время цифры будут скакать.</small></p>
+  <div class="meta"><span class="pill warn">средний риск</span><span class="pill">переобучение 3–5 дней</span></div>
+ </div>
+
+ <div class="note warn" style="margin-top:4mm"><b>«Максимум кликов» в список не включён</b> — по твоему решению.</div>
+
+ <div class="ftr"><span>ДАСТО · 4001664019 · 22.12.2026</span><span>стр. 3 из 3</span></div>
+</section>
+</body></html>
