@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<title>ДАСТО — день 22.12, спрос и план роста</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Onest:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8EAED;--card:#F7F8F9;--ink:#0D1014;--muted:#59606A;--line:#CDD2D8;
+  --accent:#5BC46A;--accent-deep:#2F9A48;--accent-soft:#E1F4DF;
+  --dark:#0D1014;--dark-muted:#98A0AA;
+  --bad:#D8442F;--bad-soft:#FBE4E0;--warn:#C97A16;--warn-soft:#FBF0DC;
+  --blue:#1A73E8;--blue-soft:#E8F0FE;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--f-body);font-size:13px;line-height:1.5}
+.page{width:210mm;height:297mm;overflow:hidden;padding:13mm 12mm;margin:0 auto;background:#fff;page-break-after:always;position:relative}
+.page:last-child{page-break-after:auto}
+h1,h2{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.06;margin:0}
+h1{font-size:26px;font-weight:800}
+h2{font-size:17px;font-weight:800;margin:0 0 8px}
+p{margin:0 0 8px}
+.label{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);font-weight:300;font-size:13px}
+.mono{font-family:var(--f-mono)}
+.hero{background:var(--dark);color:#fff;margin:-13mm -12mm 7mm;padding:11mm 12mm 9mm}
+.hero .lead{color:var(--dark-muted);margin-top:7px;max-width:155mm}
+.hero .label{color:var(--dark-muted)}
+.sec{margin-bottom:6mm}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:5px}
+th{text-align:left;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 6px 5px 0;border-bottom:1px solid var(--line);font-weight:400}
+td{padding:6px 6px 6px 0;border-bottom:1px solid #E4E7EA;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{font-family:var(--f-mono);font-size:10px;color:var(--muted);white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-mono);font-size:10.5px}
+th.r,td.r{text-align:right}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--accent-soft);color:var(--accent-deep)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.blue{background:var(--blue-soft);color:var(--blue)}
+.note{border-left:3px solid var(--accent-deep);padding:8px 0 8px 12px;background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:0 9px 9px 0;margin:7px 0}
+.note.bad{border-left-color:var(--bad);background:linear-gradient(90deg,var(--bad-soft),transparent 70%)}
+.note.warn{border-left-color:var(--warn);background:linear-gradient(90deg,var(--warn-soft),transparent 70%)}
+.note.blue{border-left-color:var(--blue);background:linear-gradient(90deg,var(--blue-soft),transparent 70%)}
+.note b{font-size:13px}
+.ftr{position:absolute;bottom:6mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:8px;color:var(--muted);border-top:1px solid var(--line);padding-top:4px}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page{margin:0}}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:7px 0}
+.kpi .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.kpi .v{font-family:var(--f-display);font-size:22px;font-weight:800;line-height:1;margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:9.5px;color:var(--muted);margin-top:4px;font-family:var(--f-mono)}
+.bars{display:grid;gap:4px;margin-top:6px}
+.bar{display:grid;grid-template-columns:52px 1fr 92px;gap:8px;align-items:center;font-size:10.5px}
+.bar .d{font-family:var(--f-mono);color:var(--muted)}
+.bar .w{background:var(--paper);border-radius:4px;overflow:hidden;height:16px}
+.bar .t{height:16px;border-radius:4px;background:var(--accent)}
+.bar .t.hi{background:var(--accent-deep)}
+.bar .t.lo{background:#B9C0C8}
+.bar .v{font-family:var(--f-mono);font-size:10px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.var{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:7px;background:var(--card)}
+.var.pick{border-color:var(--accent-deep);border-width:2px;background:#fff}
+.var .h{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.var .num{font-family:var(--f-display);font-size:19px;font-weight:800;color:var(--accent-deep);line-height:1}
+.var .t{font-family:var(--f-display);font-size:14px;font-weight:800}
+.var p{font-size:11.5px;margin:0 0 5px}
+.var .meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+small{font-size:10.5px;color:var(--muted)}
+
+.leg{display:flex;gap:14px;font-family:var(--f-mono);font-size:8.5px;color:var(--muted);margin-top:5px}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.step{display:grid;grid-template-columns:30px 1fr;gap:10px;margin-bottom:8px;align-items:start}
+.step .nn{font-family:var(--f-display);font-size:17px;font-weight:800;color:var(--accent-deep);line-height:1.1}
+.step b{font-size:12.5px}
+.step p{font-size:11px;margin:3px 0 0}
+</style></head><body>
+
+<section class="page">
+ <div class="hero">
+  <div class="label">ДАСТО · СТО · Минск · отчёт от 23 декабря 2026</div>
+  <h1>Вчерашний день,<br>спрос и куда расти</h1>
+  <p class="lead">Полная статистика за 22 декабря, сверка всех услуг с планировщиком Google
+  по Минску и план, который показывает, сколько заявок можно забрать сверх нынешних.</p>
+ </div>
+
+ <div class="sec">
+  <h2>22 декабря, вторник</h2>
+  <div class="kpi">
+   <div class="c"><div class="label">Клики</div><div class="v">47</div><div class="s">473 показа · CTR 9,9 %</div></div>
+   <div class="c"><div class="label">Расход</div><div class="v">33,95&nbsp;$</div><div class="s">клик 0,72 $</div></div>
+   <div class="c"><div class="label">Заявки</div><div class="v">4</div><div class="s">все «Исходящий клик»</div></div>
+   <div class="c"><div class="label">Цена заявки</div><div class="v">8,49&nbsp;$</div><div class="s">конверсия 8,5 %</div></div>
+  </div>
+  <table>
+   <tr><th>Кампания</th><th class="r">Показы</th><th class="r">Клики</th><th class="r">Расход</th><th class="r">Заявки</th><th class="r">Клик</th></tr>
+   <tr><td class="k">СТО - По маркам</td><td class="n r">194</td><td class="n r">31</td><td class="n r">20,22 $</td><td class="n r">2</td><td class="n r">0,65 $</td></tr>
+   <tr><td class="k">СТО - Общая</td><td class="n r">279</td><td class="n r">16</td><td class="n r">13,73 $</td><td class="n r">2</td><td class="n r">0,86 $</td></tr>
+  </table>
+ </div>
+
+ <div class="sec">
+  <h2>Как шёл день по часам</h2>
+  <svg viewBox="0 0 640 200" width="100%" style="display:block"><line x1="34" y1="170" x2="634" y2="170" stroke="#E4E7EA" stroke-width="1"/><text x="28" y="173" font-size="8" fill="#59606A" text-anchor="end" font-family="monospace">0</text><line x1="34" y1="113" x2="634" y2="113" stroke="#E4E7EA" stroke-width="1"/><text x="28" y="116" font-size="8" fill="#59606A" text-anchor="end" font-family="monospace">4</text><line x1="34" y1="55" x2="634" y2="55" stroke="#E4E7EA" stroke-width="1"/><text x="28" y="58" font-size="8" fill="#59606A" text-anchor="end" font-family="monospace">8</text><rect x="47.6" y="98.2" width="57.9" height="71.8" rx="3" fill="#B9C0C8"/><rect x="47.6" y="155.6" width="57.9" height="14.4" rx="3" fill="#2F9A48"/><text x="76.6" y="151.6" font-size="9" fill="#2F9A48" text-anchor="middle" font-weight="700" font-family="monospace">1</text><text x="76.6" y="183" font-size="8.5" fill="#59606A" text-anchor="middle" font-family="monospace">9:00</text><text x="76.6" y="194" font-size="7.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">4.0$</text><rect x="132.8" y="12.0" width="57.9" height="158.0" rx="3" fill="#B9C0C8"/><text x="161.7" y="183" font-size="8.5" fill="#59606A" text-anchor="middle" font-family="monospace">10:00</text><text x="161.7" y="194" font-size="7.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">8.7$</text><rect x="217.9" y="40.7" width="57.9" height="129.3" rx="3" fill="#B9C0C8"/><rect x="217.9" y="141.3" width="57.9" height="28.7" rx="3" fill="#2F9A48"/><text x="246.9" y="137.3" font-size="9" fill="#2F9A48" text-anchor="middle" font-weight="700" font-family="monospace">2</text><text x="246.9" y="183" font-size="8.5" fill="#59606A" text-anchor="middle" font-family="monospace">11:00</text><text x="246.9" y="194" font-size="7.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">8.3$</text><rect x="303.1" y="12.0" width="57.9" height="158.0" rx="3" fill="#B9C0C8"/><rect x="303.1" y="155.6" width="57.9" height="14.4" rx="3" fill="#2F9A48"/><text x="332.0" y="151.6" font-size="9" fill="#2F9A48" text-anchor="middle" font-weight="700" font-family="monospace">1</text><text x="332.0" y="183" font-size="8.5" fill="#59606A" text-anchor="middle" font-family="monospace">12:00</text><text x="332.0" y="194" font-size="7.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">6.8$</text><rect x="388.2" y="83.8" width="57.9" height="86.2" rx="3" fill="#B9C0C8"/><text x="417.1" y="183" font-size="8.5" fill="#59606A" text-anchor="middle" font-family="monospace">13:00</text><text x="417.1" y="194" font-size="7.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">3.3$</text><rect x="473.3" y="141.3" width="57.9" height="28.7" rx="3" fill="#B9C0C8"/><text x="502.3" y="183" font-size="8.5" fill="#59606A" text-anchor="middle" font-family="monospace">14:00</text><text x="502.3" y="194" font-size="7.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">0.7$</text><rect x="558.5" y="126.9" width="57.9" height="43.1" rx="3" fill="#B9C0C8"/><text x="587.4" y="183" font-size="8.5" fill="#59606A" text-anchor="middle" font-family="monospace">15:00</text><text x="587.4" y="194" font-size="7.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">2.1$</text><line x1="34" y1="170" x2="634" y2="170" stroke="#CDD2D8" stroke-width="1"/></svg>
+  <div class="leg"><span><i style="background:#B9C0C8"></i>клики</span><span><i style="background:#2F9A48"></i>заявки</span><span>под осью — расход за час</span></div>
+  <div class="note warn"><b>Деньги кончились к трём часам дня.</b>
+  Лимит 33,95&nbsp;$ выбран к 15:00, дальше показов не было. Самый дорогой час — десятый:
+  8,67&nbsp;$ и ни одной заявки. Со вчерашнего дня часы 10 и 11 из расписания убраны.</div>
+ </div>
+
+ <div class="sec">
+  <h2>Последние пять рабочих дней</h2>
+  <svg viewBox="0 0 640 178" width="100%" style="display:block"><line x1="34" y1="150" x2="630" y2="150" stroke="#E4E7EA"/><text x="28" y="153" font-size="8" fill="#59606A" text-anchor="end" font-family="monospace">0</text><line x1="34" y1="108" x2="630" y2="108" stroke="#E4E7EA"/><text x="28" y="111" font-size="8" fill="#59606A" text-anchor="end" font-family="monospace">4</text><line x1="34" y1="66" x2="630" y2="66" stroke="#E4E7EA"/><text x="28" y="69" font-size="8" fill="#59606A" text-anchor="end" font-family="monospace">8</text><line x1="34" y1="24" x2="630" y2="24" stroke="#E4E7EA"/><text x="28" y="27" font-size="8" fill="#59606A" text-anchor="end" font-family="monospace">12</text><polyline points="34.0,14.0 181.5,24.5 329.0,108.2 476.5,66.3 624.0,108.2" fill="none" stroke="#2F9A48" stroke-width="2.5" stroke-linejoin="round"/><circle cx="34.0" cy="14.0" r="4" fill="#fff" stroke="#2F9A48" stroke-width="2.5"/><text x="34.0" y="5.0" font-size="10" fill="#2F9A48" text-anchor="middle" font-weight="700" font-family="monospace">13</text><text x="34.0" y="163" font-size="8.5" fill="#0D1014" text-anchor="middle" font-family="monospace">16.12</text><text x="34.0" y="174" font-size="7.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">34.59$</text><circle cx="181.5" cy="24.5" r="4" fill="#fff" stroke="#2F9A48" stroke-width="2.5"/><text x="181.5" y="15.5" font-size="10" fill="#2F9A48" text-anchor="middle" font-weight="700" font-family="monospace">12</text><text x="181.5" y="163" font-size="8.5" fill="#0D1014" text-anchor="middle" font-family="monospace">17.12</text><text x="181.5" y="174" font-size="7.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">37.77$</text><circle cx="329.0" cy="108.2" r="4" fill="#fff" stroke="#2F9A48" stroke-width="2.5"/><text x="329.0" y="99.2" font-size="10" fill="#2F9A48" text-anchor="middle" font-weight="700" font-family="monospace">4</text><text x="329.0" y="163" font-size="8.5" fill="#0D1014" text-anchor="middle" font-family="monospace">18.12</text><text x="329.0" y="174" font-size="7.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">33.66$</text><circle cx="476.5" cy="66.3" r="4" fill="#fff" stroke="#2F9A48" stroke-width="2.5"/><text x="476.5" y="57.3" font-size="10" fill="#2F9A48" text-anchor="middle" font-weight="700" font-family="monospace">8</text><text x="476.5" y="163" font-size="8.5" fill="#0D1014" text-anchor="middle" font-family="monospace">21.12</text><text x="476.5" y="174" font-size="7.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">38.41$</text><circle cx="624.0" cy="108.2" r="4" fill="#fff" stroke="#2F9A48" stroke-width="2.5"/><text x="624.0" y="99.2" font-size="10" fill="#2F9A48" text-anchor="middle" font-weight="700" font-family="monospace">4</text><text x="624.0" y="163" font-size="8.5" fill="#0D1014" text-anchor="middle" font-family="monospace">22.12</text><text x="624.0" y="174" font-size="7.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">33.95$</text><line x1="34" y1="150" x2="630" y2="150" stroke="#CDD2D8"/></svg>
+  <div class="leg"><span><i style="background:#2F9A48"></i>заявки за день</span><span>под осью — расход</span></div>
+  <p style="margin-top:6px"><small>Расход почти не меняется — 33–38 $ в день, а заявки прыгают от 4 до 13.
+  Два последних дня подряд по четыре заявки при полном бюджете.</small></p>
+ </div>
+
+ <div class="ftr"><span>ДАСТО · 4001664019</span><span>стр. 1 из 4</span></div>
+</section>
+
+<section class="page">
+ <div class="label">Что есть</div>
+ <h1 style="margin-bottom:6mm">Восемь кампаний, работают две</h1>
+
+ <div class="sec">
+  <h2>Все кампании за 90 дней</h2>
+  <table>
+   <tr><th>Кампания</th><th>Состояние</th><th class="r">Клики</th><th class="r">Расход</th><th class="r">Заявки</th><th class="r">Цена</th><th class="r">Конверсия</th></tr>
+   <tr><td class="k">СТО - По маркам</td><td><span class="pill ok">работает</span></td><td class="n r">1486</td><td class="n r">709.87 $</td><td class="n r">285</td><td class="n r">2.49 $</td><td class="n r">19.2 %</td></tr><tr><td class="k">Регулировка фар</td><td><span class="pill warn">спит</span></td><td class="n r">885</td><td class="n r">336.16 $</td><td class="n r">146</td><td class="n r">2.31 $</td><td class="n r">16.4 %</td></tr><tr><td class="k">СТО - Общая</td><td><span class="pill ok">работает</span></td><td class="n r">710</td><td class="n r">445.26 $</td><td class="n r">125</td><td class="n r">3.56 $</td><td class="n r">17.6 %</td></tr><tr><td class="k">Развал-схождение</td><td><span class="pill warn">спит</span></td><td class="n r">506</td><td class="n r">178.26 $</td><td class="n r">54</td><td class="n r">3.28 $</td><td class="n r">10.7 %</td></tr><tr><td class="k">Ремонт подвески</td><td><span class="pill warn">спит</span></td><td class="n r">121</td><td class="n r">73.60 $</td><td class="n r">11</td><td class="n r">6.69 $</td><td class="n r">9.1 %</td></tr><tr><td class="k">Проточка тормозных дисков</td><td><span class="pill warn">спит</span></td><td class="n r">84</td><td class="n r">42.11 $</td><td class="n r">8</td><td class="n r">5.26 $</td><td class="n r">9.5 %</td></tr><tr><td class="k">Ремонт ДВС</td><td><span class="pill warn">спит</span></td><td class="n r">32</td><td class="n r">29.15 $</td><td class="n r">0</td><td class="n r">—</td><td class="n r">0.0 %</td></tr><tr><td class="k">Ремонт глушителя</td><td><span class="pill warn">спит</span></td><td class="n r">38</td><td class="n r">30.03 $</td><td class="n r">0</td><td class="n r">—</td><td class="n r">0.0 %</td></tr>
+  </table>
+ </div>
+
+ <div class="note bad"><b>Главная находка.</b>
+ «Регулировка фар» за 90 дней дала 145,5 заявки по 2,31&nbsp;$ — это дешевле, чем у обеих
+ работающих кампаний, и почти столько же заявок, сколько у «СТО&nbsp;-&nbsp;Общая»
+ (125 заявок по 3,56&nbsp;$). Кампания спит.</div>
+
+ <div class="note warn"><b>«Развал-схождение» — 54 заявки по 3,28&nbsp;$.</b>
+ Тоже спит. Качество ключей там слабое (4,06 из 10), но заявки идут.</div>
+
+ <div class="note"><b>Две кампании можно не трогать.</b>
+ «Ремонт ДВС» и «Ремонт глушителя» за 90 дней дали ноль заявок при 70 кликах и 59&nbsp;$.
+ Их будить смысла нет, пока не разберёмся почему.</div>
+
+ <div class="sec" style="margin-top:7mm">
+  <h2>Услуги на сайте и реклама</h2>
+  <table>
+   <tr><th>Страница на сайте</th><th>Кампания</th><th class="r">Слов на странице</th></tr>
+   <tr><td class="k">razval-shozhdenie</td><td><span class="pill warn">спит</span></td><td class="n r">1061</td></tr>
+   <tr><td class="k">regulirovka-far</td><td><span class="pill warn">спит</span></td><td class="n r">978</td></tr>
+   <tr><td class="k">remont-podveski</td><td><span class="pill warn">спит</span></td><td class="n r">—</td></tr>
+   <tr><td class="k">protochka-diskov</td><td><span class="pill warn">спит</span></td><td class="n r">—</td></tr>
+   <tr><td class="k">remont-dvigatelya</td><td><span class="pill warn">спит</span></td><td class="n r">—</td></tr>
+   <tr><td class="k">remont-glushiteley</td><td><span class="pill warn">спит</span></td><td class="n r">—</td></tr>
+   <tr><td class="k">zamena-masla</td><td><span class="pill ok">кампании нет</span></td><td class="n r">1206</td></tr>
+   <tr><td class="k">remont-tormozov</td><td><span class="pill ok">кампании нет</span></td><td class="n r">1203</td></tr>
+   <tr><td class="k">zamena-grm</td><td><span class="pill ok">кампании нет</span></td><td class="n r">1081</td></tr>
+   <tr><td class="k">zamena-kolodok</td><td><span class="pill ok">кампании нет</span></td><td class="n r">1070</td></tr>
+   <tr><td class="k">kompyuternaya-diagnostika</td><td><span class="pill ok">кампании нет</span></td><td class="n r">990</td></tr>
+  </table>
+  <div class="note"><b>Пять готовых страниц без рекламы.</b>
+  Каждая — тысяча слов с ценами. Делать ничего не надо, только запустить на них показ.</div>
+ </div>
+
+ <div class="ftr"><span>ДАСТО · 4001664019</span><span>стр. 2 из 4</span></div>
+</section>
+
+<section class="page">
+ <div class="label">Спрос</div>
+ <h1 style="margin-bottom:5mm">Что ищут в Минске</h1>
+ <p class="lead" style="margin-bottom:5mm">Планировщик Google, город Минск, декабрь 2025 — ноябрь 2026.
+ Запросы отобраны конверсионные: с названием услуги и городом, без «своими руками», «цена», «отзывы».</p>
+
+ <div class="sec">
+  <svg viewBox="0 0 640 236" width="100%" style="display:block"><text x="208" y="15" font-size="9" fill="#0D1014" text-anchor="end" font-family="monospace">развал схождение минск</text><rect x="215" y="6" width="367.0" height="12" rx="3" fill="#C97A16"/><text x="588.0" y="15" font-size="9" fill="#59606A" font-family="monospace">4 400</text><text x="208" y="34" font-size="9" fill="#0D1014" text-anchor="end" font-family="monospace">замена масла минск</text><rect x="215" y="25" width="108.4" height="12" rx="3" fill="#2F9A48"/><text x="329.4" y="34" font-size="9" fill="#59606A" font-family="monospace">1 300</text><text x="208" y="53" font-size="9" fill="#0D1014" text-anchor="end" font-family="monospace">ремонт глушителя минск</text><rect x="215" y="44" width="83.4" height="12" rx="3" fill="#C97A16"/><text x="304.4" y="53" font-size="9" fill="#59606A" font-family="monospace">1 000</text><text x="208" y="72" font-size="9" fill="#0D1014" text-anchor="end" font-family="monospace">регулировка фар минск</text><rect x="215" y="63" width="73.4" height="12" rx="3" fill="#C97A16"/><text x="294.4" y="72" font-size="9" fill="#59606A" font-family="monospace">880</text><text x="208" y="91" font-size="9" fill="#0D1014" text-anchor="end" font-family="monospace">проточка тормозных дисков минск</text><rect x="215" y="82" width="32.5" height="12" rx="3" fill="#C97A16"/><text x="253.5" y="91" font-size="9" fill="#59606A" font-family="monospace">390</text><text x="208" y="110" font-size="9" fill="#0D1014" text-anchor="end" font-family="monospace">ремонт двигателя минск</text><rect x="215" y="101" width="17.5" height="12" rx="3" fill="#C97A16"/><text x="238.5" y="110" font-size="9" fill="#59606A" font-family="monospace">210</text><text x="208" y="129" font-size="9" fill="#0D1014" text-anchor="end" font-family="monospace">ремонт подвески минск</text><rect x="215" y="120" width="17.5" height="12" rx="3" fill="#C97A16"/><text x="238.5" y="129" font-size="9" fill="#59606A" font-family="monospace">210</text><text x="208" y="148" font-size="9" fill="#0D1014" text-anchor="end" font-family="monospace">ремонт тормозной системы минск</text><rect x="215" y="139" width="14.2" height="12" rx="3" fill="#2F9A48"/><text x="235.2" y="148" font-size="9" fill="#59606A" font-family="monospace">170</text><text x="208" y="167" font-size="9" fill="#0D1014" text-anchor="end" font-family="monospace">компьютерная диагностика автомобиля минск</text><rect x="215" y="158" width="11.7" height="12" rx="3" fill="#2F9A48"/><text x="232.7" y="167" font-size="9" fill="#59606A" font-family="monospace">140</text><text x="208" y="186" font-size="9" fill="#0D1014" text-anchor="end" font-family="monospace">диагностика двигателя минск</text><rect x="215" y="177" width="9.2" height="12" rx="3" fill="#2F9A48"/><text x="230.2" y="186" font-size="9" fill="#59606A" font-family="monospace">110</text><text x="208" y="205" font-size="9" fill="#0D1014" text-anchor="end" font-family="monospace">замена грм минск</text><rect x="215" y="196" width="5.8" height="12" rx="3" fill="#2F9A48"/><text x="226.8" y="205" font-size="9" fill="#59606A" font-family="monospace">70</text><text x="208" y="224" font-size="9" fill="#0D1014" text-anchor="end" font-family="monospace">замена колодок минск</text><rect x="215" y="215" width="5.8" height="12" rx="3" fill="#2F9A48"/><text x="226.8" y="224" font-size="9" fill="#59606A" font-family="monospace">70</text></svg>
+  <div class="leg"><span><i style="background:#C97A16"></i>кампания есть, но спит</span><span><i style="background:#2F9A48"></i>кампании нет вообще</span><span>запросов в месяц</span></div>
+ </div>
+
+ <div class="sec">
+  <table>
+   <tr><th>Запрос</th><th class="r">В месяц</th><th class="r">Наша доля показов</th><th class="r">Ставка верха</th><th>Состояние</th></tr>
+   <tr><td class="k">развал схождение минск</td><td class="n r">4 400</td><td class="n r">8 %</td><td class="n r">0.16–0.53 $</td><td><span class="pill warn">кампания спит</span></td></tr><tr><td class="k">замена масла минск</td><td class="n r">1 300</td><td class="n r">—</td><td class="n r">0.17–0.54 $</td><td><span class="pill ok">кампании нет</span></td></tr><tr><td class="k">ремонт глушителя минск</td><td class="n r">1 000</td><td class="n r">1 %</td><td class="n r">0.30–0.73 $</td><td><span class="pill warn">кампания спит</span></td></tr><tr><td class="k">регулировка фар минск</td><td class="n r">880</td><td class="n r">36 %</td><td class="n r">0.14–0.40 $</td><td><span class="pill warn">кампания спит</span></td></tr><tr><td class="k">проточка тормозных дисков минск</td><td class="n r">390</td><td class="n r">2 %</td><td class="n r">0.21–0.90 $</td><td><span class="pill warn">кампания спит</span></td></tr><tr><td class="k">ремонт двигателя минск</td><td class="n r">210</td><td class="n r">< 1 %</td><td class="n r">0.25–1.00 $</td><td><span class="pill warn">кампания спит</span></td></tr><tr><td class="k">ремонт подвески минск</td><td class="n r">210</td><td class="n r">—</td><td class="n r">0.41–0.84 $</td><td><span class="pill warn">кампания спит</span></td></tr><tr><td class="k">ремонт тормозной системы минск</td><td class="n r">170</td><td class="n r">—</td><td class="n r">0.31–0.74 $</td><td><span class="pill ok">кампании нет</span></td></tr><tr><td class="k">компьютерная диагностика автомобиля минск</td><td class="n r">140</td><td class="n r">—</td><td class="n r">0.19–0.57 $</td><td><span class="pill ok">кампании нет</span></td></tr><tr><td class="k">диагностика двигателя минск</td><td class="n r">110</td><td class="n r">—</td><td class="n r">0.22–0.70 $</td><td><span class="pill ok">кампании нет</span></td></tr><tr><td class="k">замена грм минск</td><td class="n r">70</td><td class="n r">—</td><td class="n r">0.29–1.30 $</td><td><span class="pill ok">кампании нет</span></td></tr><tr><td class="k">замена колодок минск</td><td class="n r">70</td><td class="n r">—</td><td class="n r">0.18–0.76 $</td><td><span class="pill ok">кампании нет</span></td></tr>
+  </table>
+ </div>
+
+ <p style="margin:4px 0 7px"><small>Шесть запросов помельче — от 30 до 40 в месяц: замена ремня и цепи ГРМ,
+ замена тормозных колодок, ремонт тормозов, замена масла в двигателе, компьютерная диагностика.
+ Поодиночке мелочь, вместе около 210 запросов.</small></p>
+
+ <div class="note bad"><b>«Развал схождение минск» — 4400 запросов в месяц, мы видим 8 %.</b>
+ Самый большой неиспользованный спрос в аккаунте: даже на спящей кампании мы забирали
+ только восьмую часть рынка. Для сравнения, по фарам доля 36 %.</div>
+
+ <div class="note"><b>«Замена масла минск» — 1300 запросов, клик от 0,17&nbsp;$, страница готова.</b>
+ Самый дешёвый вход из всех услуг. Рядом нашлось и то, чего на сайте нет вообще:
+ «ремонт акпп минск», около 1000 запросов в месяц — стоит проверить, делаете ли вы её.</div>
+
+ <div class="ftr"><span>ДАСТО · 4001664019 · планировщик, Минск</span><span>стр. 3 из 4</span></div>
+</section>
+
+<section class="page">
+ <div class="label">План</div>
+ <h1 style="margin-bottom:5mm">Куда можем прийти</h1>
+
+ <div class="sec">
+  <svg viewBox="0 0 640 214" width="100%" style="display:block"><line x1="40" y1="180" x2="630" y2="180" stroke="#E4E7EA"/><text x="34" y="183" font-size="8" fill="#59606A" text-anchor="end" font-family="monospace">0</text><line x1="40" y1="156" x2="630" y2="156" stroke="#E4E7EA"/><text x="34" y="159" font-size="8" fill="#59606A" text-anchor="end" font-family="monospace">50</text><line x1="40" y1="132" x2="630" y2="132" stroke="#E4E7EA"/><text x="34" y="135" font-size="8" fill="#59606A" text-anchor="end" font-family="monospace">100</text><line x1="40" y1="108" x2="630" y2="108" stroke="#E4E7EA"/><text x="34" y="111" font-size="8" fill="#59606A" text-anchor="end" font-family="monospace">150</text><line x1="40" y1="84" x2="630" y2="84" stroke="#E4E7EA"/><text x="34" y="87" font-size="8" fill="#59606A" text-anchor="end" font-family="monospace">200</text><line x1="40" y1="59" x2="630" y2="59" stroke="#E4E7EA"/><text x="34" y="62" font-size="8" fill="#59606A" text-anchor="end" font-family="monospace">250</text><line x1="40" y1="35" x2="630" y2="35" stroke="#E4E7EA"/><text x="34" y="38" font-size="8" fill="#59606A" text-anchor="end" font-family="monospace">300</text><rect x="78.7" y="95.1" width="116.0" height="84.9" rx="4" fill="#B9C0C8"/><text x="136.7" y="89.1" font-size="13" fill="#0D1014" text-anchor="middle" font-weight="800" font-family="monospace">176</text><text x="136.7" y="194" font-size="9.5" fill="#0D1014" text-anchor="middle">сейчас</text><text x="136.7" y="207" font-size="8.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">бюджет 770 $/мес</text><rect x="272.0" y="59.4" width="116.0" height="120.6" rx="4" fill="#5BC46A"/><text x="330.0" y="53.4" font-size="13" fill="#0D1014" text-anchor="middle" font-weight="800" font-family="monospace">250</text><text x="330.0" y="194" font-size="9.5" fill="#0D1014" text-anchor="middle">вернуть спящие</text><text x="330.0" y="207" font-size="8.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">бюджет 1100 $/мес</text><rect x="465.3" y="30.5" width="116.0" height="149.5" rx="4" fill="#2F9A48"/><text x="523.3" y="24.5" font-size="13" fill="#0D1014" text-anchor="middle" font-weight="800" font-family="monospace">310</text><text x="523.3" y="194" font-size="9.5" fill="#0D1014" text-anchor="middle">плюс новые услуги</text><text x="523.3" y="207" font-size="8.5" fill="#98A0AA" text-anchor="middle" font-family="monospace">бюджет 1430 $/мес</text><line x1="40" y1="180" x2="630" y2="180" stroke="#CDD2D8"/></svg>
+  <div class="leg"><span>заявок в месяц</span><span>расчёт по фактической цене заявки каждой кампании</span></div>
+ </div>
+
+ <div class="sec">
+  <h2>Три шага</h2>
+
+  <div class="step"><span class="nn">1</span><div>
+   <b>Вернуть «Регулировку фар» и «Развал-схождение»</b>
+   <p>Обе дают заявки дешевле работающих кампаний: 2,31&nbsp;$ и 3,28&nbsp;$ против 2,49&nbsp;$ и 3,56&nbsp;$.
+   За 90 дней они дали 200 заявок. Делать ничего не нужно — только включить.
+   Бюджет: 18&nbsp;$ в день сверх нынешних, то есть около 400&nbsp;$ в месяц.</p>
+  </div></div>
+
+  <div class="step"><span class="nn">2</span><div>
+   <b>Запустить «Замену масла»</b>
+   <p>1300 запросов в месяц, клик от 0,17&nbsp;$, страница готова. При доле показов 30 %
+   и конверсии как в среднем по аккаунту это 8–10 заявок в месяц по 2,5–3&nbsp;$.
+   Бюджет: 7&nbsp;$ в день. Заодно это вход в постоянных клиентов — масло меняют каждые полгода.</p>
+  </div></div>
+
+  <div class="step"><span class="nn">3</span><div>
+   <b>Собрать одну кампанию «Тормоза и диагностика»</b>
+   <p>Ремонт тормозов, колодки, компьютерная диагностика, ГРМ — поодиночке мало
+   (от 30 до 170 запросов), вместе около 600 в месяц. Четыре готовые страницы.
+   Бюджет: 5&nbsp;$ в день. Ожидание осторожное — 5–7 заявок в месяц.</p>
+  </div></div>
+ </div>
+
+ <div class="sec">
+  <h2>Что это даёт в цифрах</h2>
+  <table>
+   <tr><th>Шаг</th><th class="r">Бюджет в месяц</th><th class="r">Заявок в месяц</th><th class="r">Цена заявки</th></tr>
+   <tr><td class="k">сейчас, две кампании</td><td class="n r">770 $</td><td class="n r">≈ 176</td><td class="n r">4,38 $</td></tr>
+   <tr><td class="k">+ фары и развал</td><td class="n r">1170 $</td><td class="n r">≈ 250</td><td class="n r">4,68 $</td></tr>
+   <tr><td class="k">+ замена масла</td><td class="n r">1320 $</td><td class="n r">≈ 285</td><td class="n r">4,63 $</td></tr>
+   <tr><td class="k">+ тормоза и диагностика</td><td class="n r">1430 $</td><td class="n r">≈ 310</td><td class="n r">4,61 $</td></tr>
+  </table>
+  <div class="note warn"><b>Честная оговорка.</b>
+  Расчёт идёт по фактической цене заявки, которую каждая кампания показывала за 90 дней.
+  Декабрь сейчас хуже обычного: конверсия упала с 20 % до 8–15 %, и это сказывается на всех.
+  Если январь вернётся к норме, цифры будут ближе к расчёту; если нет — заявок будет меньше,
+  а цена выше. Через неделю после запуска станет видно, в какую сторону.</div>
+ </div>
+
+ <div class="note bad"><b>Отдельно: баланс аккаунта.</b>
+ Google показывает предупреждение «Баланс аккаунта скоро будет исчерпан».
+ Без пополнения показ остановится в любой момент, и весь план не имеет значения.</div>
+
+ <div class="ftr"><span>ДАСТО · 4001664019 · 23.12.2026</span><span>стр. 4 из 4</span></div>
+</section>
+</body></html>
