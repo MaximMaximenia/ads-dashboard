@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ДАСТО — отчёт на 23.12.2026</title><style>
+:root{
+  --paper:#E8EAED;--card:#F7F8F9;--ink:#0D1014;--muted:#59606A;--line:#CDD2D8;
+  --accent:#5BC46A;--accent-deep:#2F9A48;--accent-soft:#E1F4DF;
+  --dark:#0D1014;--dark-muted:#98A0AA;
+  --bad:#D8442F;--bad-soft:#FBE4E0;--warn:#C97A16;--warn-soft:#FBF0DC;
+  --blue:#1A73E8;--blue-soft:#E8F0FE;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--f-body);font-size:13px;line-height:1.5}
+.page{width:210mm;height:297mm;overflow:hidden;padding:13mm 12mm;margin:0 auto;background:#fff;page-break-after:always;position:relative}
+.page:last-child{page-break-after:auto}
+h1,h2{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.06;margin:0}
+h1{font-size:26px;font-weight:800}
+h2{font-size:17px;font-weight:800;margin:0 0 8px}
+p{margin:0 0 8px}
+.label{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);font-weight:300;font-size:13px}
+.mono{font-family:var(--f-mono)}
+.hero{background:var(--dark);color:#fff;margin:-13mm -12mm 7mm;padding:11mm 12mm 9mm}
+.hero .lead{color:var(--dark-muted);margin-top:7px;max-width:155mm}
+.hero .label{color:var(--dark-muted)}
+.sec{margin-bottom:6mm}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:5px}
+th{text-align:left;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 6px 5px 0;border-bottom:1px solid var(--line);font-weight:400}
+td{padding:6px 6px 6px 0;border-bottom:1px solid #E4E7EA;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{font-family:var(--f-mono);font-size:10px;color:var(--muted);white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-mono);font-size:10.5px}
+th.r,td.r{text-align:right}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--accent-soft);color:var(--accent-deep)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.blue{background:var(--blue-soft);color:var(--blue)}
+.note{border-left:3px solid var(--accent-deep);padding:8px 0 8px 12px;background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:0 9px 9px 0;margin:7px 0}
+.note.bad{border-left-color:var(--bad);background:linear-gradient(90deg,var(--bad-soft),transparent 70%)}
+.note.warn{border-left-color:var(--warn);background:linear-gradient(90deg,var(--warn-soft),transparent 70%)}
+.note.blue{border-left-color:var(--blue);background:linear-gradient(90deg,var(--blue-soft),transparent 70%)}
+.note b{font-size:13px}
+.ftr{position:absolute;bottom:6mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:8px;color:var(--muted);border-top:1px solid var(--line);padding-top:4px}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page{margin:0}}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:7px 0}
+.kpi .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.kpi .v{font-family:var(--f-display);font-size:22px;font-weight:800;line-height:1;margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:9.5px;color:var(--muted);margin-top:4px;font-family:var(--f-mono)}
+.bars{display:grid;gap:4px;margin-top:6px}
+.bar{display:grid;grid-template-columns:52px 1fr 92px;gap:8px;align-items:center;font-size:10.5px}
+.bar .d{font-family:var(--f-mono);color:var(--muted)}
+.bar .w{background:var(--paper);border-radius:4px;overflow:hidden;height:16px}
+.bar .t{height:16px;border-radius:4px;background:var(--accent)}
+.bar .t.hi{background:var(--accent-deep)}
+.bar .t.lo{background:#B9C0C8}
+.bar .v{font-family:var(--f-mono);font-size:10px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.var{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:7px;background:var(--card)}
+.var.pick{border-color:var(--accent-deep);border-width:2px;background:#fff}
+.var .h{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.var .num{font-family:var(--f-display);font-size:19px;font-weight:800;color:var(--accent-deep);line-height:1}
+.var .t{font-family:var(--f-display);font-size:14px;font-weight:800}
+.var p{font-size:11.5px;margin:0 0 5px}
+.var .meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+small{font-size:10.5px;color:var(--muted)}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+th{background:#f8f9fa;color:#5f6368;font-weight:600;text-align:right;padding:6px 8px;
+   border-bottom:1px solid #e8eaed;white-space:nowrap;font-size:11px;text-transform:uppercase;
+   letter-spacing:.3px}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px 8px;border-bottom:1px solid #f1f3f4;text-align:right;color:#202124}
+tr.good td{background:#f1f8f4}tr.poor td{background:#fdf3f2}
+tr.itog td{font-weight:700;background:#f8f9fa;border-top:1px solid #dadce0}
+.chart{background:#fff;border:1px solid #e8eaed;border-radius:8px;padding:12px 14px;margin:10px 0}
+.chart h4{margin:0 0 8px;font-size:11px;font-weight:600;color:#5f6368;text-transform:uppercase;
+   letter-spacing:.4px}
+.legend{margin-top:6px;font-size:11px;color:#5f6368}
+.lg{margin-right:14px;white-space:nowrap}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;
+   vertical-align:-1px}
+.big{font-size:28px;font-weight:700;color:#202124;line-height:1.1}
+.big small{display:block;font-size:11px;font-weight:400;color:#80868b;margin-top:3px;
+   text-transform:none;letter-spacing:0}
+.shema{background:#fff;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin:10px 0}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f1f3f4}
+.step:last-child{border:none}
+.step .n{flex:none;width:26px;height:26px;border-radius:50%;background:#1a73e8;color:#fff;
+   font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step .n.g{background:#0f9d58}.step .n.o{background:#f9ab00}.step .n.r{background:#d93025}
+.step .t{flex:1;font-size:13px;color:#202124;line-height:1.5}
+.step .t b{display:block;margin-bottom:2px}
+.step .t span{color:#5f6368;font-size:12px}
+.voronka{margin:12px 0}
+.vstep{background:#f8f9fa;border-left:3px solid #1a73e8;padding:8px 12px;margin:4px 0;
+   font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.vstep b{font-size:15px}
+.vstep.drop{border-left-color:#d93025;background:#fdf3f2}
+</style></head><body><div class="page">
+<div class="hero"><h1>ДАСТО · отчёт на 23 декабря</h1>
+<div class="meta">Google Ads 4001664019 · dasto.by · данные на 13:42 МСК</div></div>
+
+<p class="lead">Сегодня работают три кампании. Потрачено 9,70 $ из 33,50 $, две заявки
+по 4,85 $. Для сравнения — вчера день закончился с заявкой по 8,49 $.</p>
+
+<div class="kpi">
+  <div><div class="big">9,70 $<small>расход на 13:42</small></div></div>
+  <div><div class="big">2<small>заявки</small></div></div>
+  <div><div class="big">4,85 $<small>за заявку</small></div></div>
+  <div><div class="big">14,4 %<small>CTR, выше вчерашних 9,9 %</small></div></div>
+</div>
+
+<div class="sec"><h2>Что происходит с ценой заявки</h2></div>
+<div class="chart"><h4>Цена заявки по дням, доллары</h4><svg viewBox="0 0 656 212" width="100%" style="max-width:656px"><line x1="44" y1="156.0" x2="644" y2="156.0" stroke="#e8eaed"/><text x="38" y="159.0" font-size="10" fill="#9aa0a6" text-anchor="end">0</text><line x1="44" y1="121.0" x2="644" y2="121.0" stroke="#e8eaed"/><text x="38" y="124.0" font-size="10" fill="#9aa0a6" text-anchor="end">7</text><line x1="44" y1="86.0" x2="644" y2="86.0" stroke="#e8eaed"/><text x="38" y="89.0" font-size="10" fill="#9aa0a6" text-anchor="end">13</text><line x1="44" y1="51.0" x2="644" y2="51.0" stroke="#e8eaed"/><text x="38" y="54.0" font-size="10" fill="#9aa0a6" text-anchor="end">20</text><line x1="44" y1="16.0" x2="644" y2="16.0" stroke="#e8eaed"/><text x="38" y="19.0" font-size="10" fill="#9aa0a6" text-anchor="end">27</text><text x="44" y="172" font-size="10" fill="#5f6368" text-anchor="middle">12.09</text><text x="106" y="172" font-size="10" fill="#5f6368" text-anchor="middle">12.10</text><text x="168" y="172" font-size="10" fill="#5f6368" text-anchor="middle">12.11</text><text x="230" y="172" font-size="10" fill="#5f6368" text-anchor="middle">12.14</text><text x="292" y="172" font-size="10" fill="#5f6368" text-anchor="middle">12.15</text><text x="354" y="172" font-size="10" fill="#5f6368" text-anchor="middle">12.16</text><text x="416" y="172" font-size="10" fill="#5f6368" text-anchor="middle">12.17</text><text x="478" y="172" font-size="10" fill="#5f6368" text-anchor="middle">12.18</text><text x="540" y="172" font-size="10" fill="#5f6368" text-anchor="middle">12.21</text><text x="602" y="172" font-size="10" fill="#5f6368" text-anchor="middle">12.22</text><polyline fill="none" stroke="#1a73e8" stroke-width="2.5" stroke-linejoin="round" points="44.0,142.9 106.0,148.9 168.0,146.6 230.0,140.6 292.0,128.9 354.0,142.1 416.0,139.6 478.0,112.1 540.0,131.0 602.0,111.8"/><circle cx="44.0" cy="142.9" r="3.5" fill="#fff" stroke="#1a73e8" stroke-width="2.5"/><text x="44.0" y="133.9" font-size="10" font-weight="700" fill="#1a73e8" text-anchor="middle">2,5</text><circle cx="106.0" cy="148.9" r="3.5" fill="#fff" stroke="#1a73e8" stroke-width="2.5"/><text x="106.0" y="139.9" font-size="10" font-weight="700" fill="#1a73e8" text-anchor="middle">1,4</text><circle cx="168.0" cy="146.6" r="3.5" fill="#fff" stroke="#1a73e8" stroke-width="2.5"/><text x="168.0" y="137.6" font-size="10" font-weight="700" fill="#1a73e8" text-anchor="middle">1,8</text><circle cx="230.0" cy="140.6" r="3.5" fill="#fff" stroke="#1a73e8" stroke-width="2.5"/><text x="230.0" y="131.6" font-size="10" font-weight="700" fill="#1a73e8" text-anchor="middle">3,0</text><circle cx="292.0" cy="128.9" r="3.5" fill="#fff" stroke="#1a73e8" stroke-width="2.5"/><text x="292.0" y="119.9" font-size="10" font-weight="700" fill="#1a73e8" text-anchor="middle">5,2</text><circle cx="354.0" cy="142.1" r="3.5" fill="#fff" stroke="#1a73e8" stroke-width="2.5"/><text x="354.0" y="133.1" font-size="10" font-weight="700" fill="#1a73e8" text-anchor="middle">2,7</text><circle cx="416.0" cy="139.6" r="3.5" fill="#fff" stroke="#1a73e8" stroke-width="2.5"/><text x="416.0" y="130.6" font-size="10" font-weight="700" fill="#1a73e8" text-anchor="middle">3,1</text><circle cx="478.0" cy="112.1" r="3.5" fill="#fff" stroke="#1a73e8" stroke-width="2.5"/><text x="478.0" y="103.1" font-size="10" font-weight="700" fill="#1a73e8" text-anchor="middle">8,4</text><circle cx="540.0" cy="131.0" r="3.5" fill="#fff" stroke="#1a73e8" stroke-width="2.5"/><text x="540.0" y="122.0" font-size="10" font-weight="700" fill="#1a73e8" text-anchor="middle">4,8</text><circle cx="602.0" cy="111.8" r="3.5" fill="#fff" stroke="#1a73e8" stroke-width="2.5"/><text x="602.0" y="102.8" font-size="10" font-weight="700" fill="#1a73e8" text-anchor="middle">8,5</text><polyline fill="none" stroke="#f9ab00" stroke-width="2.5" stroke-linejoin="round" points="44.0,146.8 106.0,149.8 168.0,150.3 230.0,139.8 292.0,127.9 354.0,131.0 416.0,144.4 478.0,34.3 540.0,144.5 602.0,110.8"/><circle cx="44.0" cy="146.8" r="3.5" fill="#fff" stroke="#f9ab00" stroke-width="2.5"/><text x="44.0" y="137.8" font-size="10" font-weight="700" fill="#f9ab00" text-anchor="middle">1,8</text><circle cx="106.0" cy="149.8" r="3.5" fill="#fff" stroke="#f9ab00" stroke-width="2.5"/><text x="106.0" y="140.8" font-size="10" font-weight="700" fill="#f9ab00" text-anchor="middle">1,2</text><circle cx="168.0" cy="150.3" r="3.5" fill="#fff" stroke="#f9ab00" stroke-width="2.5"/><text x="168.0" y="141.3" font-size="10" font-weight="700" fill="#f9ab00" text-anchor="middle">1,1</text><circle cx="230.0" cy="139.8" r="3.5" fill="#fff" stroke="#f9ab00" stroke-width="2.5"/><text x="230.0" y="130.8" font-size="10" font-weight="700" fill="#f9ab00" text-anchor="middle">3,1</text><circle cx="292.0" cy="127.9" r="3.5" fill="#fff" stroke="#f9ab00" stroke-width="2.5"/><text x="292.0" y="118.9" font-size="10" font-weight="700" fill="#f9ab00" text-anchor="middle">5,4</text><circle cx="354.0" cy="131.0" r="3.5" fill="#fff" stroke="#f9ab00" stroke-width="2.5"/><text x="354.0" y="122.0" font-size="10" font-weight="700" fill="#f9ab00" text-anchor="middle">4,8</text><circle cx="416.0" cy="144.4" r="3.5" fill="#fff" stroke="#f9ab00" stroke-width="2.5"/><text x="416.0" y="135.4" font-size="10" font-weight="700" fill="#f9ab00" text-anchor="middle">2,2</text><circle cx="478.0" cy="34.3" r="3.5" fill="#fff" stroke="#f9ab00" stroke-width="2.5"/><text x="478.0" y="25.3" font-size="10" font-weight="700" fill="#f9ab00" text-anchor="middle">23</text><circle cx="540.0" cy="144.5" r="3.5" fill="#fff" stroke="#f9ab00" stroke-width="2.5"/><text x="540.0" y="135.5" font-size="10" font-weight="700" fill="#f9ab00" text-anchor="middle">2,2</text><circle cx="602.0" cy="110.8" r="3.5" fill="#fff" stroke="#f9ab00" stroke-width="2.5"/><text x="602.0" y="101.8" font-size="10" font-weight="700" fill="#f9ab00" text-anchor="middle">8,7</text></svg><div class="legend"><span class="lg"><i style="background:#1a73e8"></i>Минск (ДАСТО)</span><span class="lg"><i style="background:#f9ab00"></i>Гомель (АвтоБатя)</span></div></div>
+<p class="note" style="margin-top:-2px;font-size:12px">Пик 18 декабря в Гомеле — 23,38 $ за
+заявку. Там в этот день была всего одна заявка на 23 $ расхода.</p>
+<p class="note"><b>Главное за неделю.</b> Заявка подорожала с 1,37 $ (10 декабря) до 8,49 $
+(22 декабря). Два провальных дня — 18 и 22 декабря — <b>совпали день в день с Гомелем</b>,
+где кампании другие и настройки другие. Это предновогодний спад спроса, а не ошибка в
+настройках.</p>
+
+<div class="chart"><h4>Цена клика по дням, доллары</h4><svg viewBox="0 0 656 182" width="100%" style="max-width:656px"><line x1="44" y1="126.0" x2="644" y2="126.0" stroke="#e8eaed"/><text x="38" y="129.0" font-size="10" fill="#9aa0a6" text-anchor="end">0,0</text><line x1="44" y1="98.5" x2="644" y2="98.5" stroke="#e8eaed"/><text x="38" y="101.5" font-size="10" fill="#9aa0a6" text-anchor="end">0,2</text><line x1="44" y1="71.0" x2="644" y2="71.0" stroke="#e8eaed"/><text x="38" y="74.0" font-size="10" fill="#9aa0a6" text-anchor="end">0,4</text><line x1="44" y1="43.5" x2="644" y2="43.5" stroke="#e8eaed"/><text x="38" y="46.5" font-size="10" fill="#9aa0a6" text-anchor="end">0,6</text><line x1="44" y1="16.0" x2="644" y2="16.0" stroke="#e8eaed"/><text x="38" y="19.0" font-size="10" fill="#9aa0a6" text-anchor="end">0,9</text><text x="44" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.09</text><text x="106" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.10</text><text x="168" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.11</text><text x="230" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.14</text><text x="292" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.15</text><text x="354" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.16</text><text x="416" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.17</text><text x="478" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.18</text><text x="540" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.21</text><text x="602" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.22</text><polyline fill="none" stroke="#d93025" stroke-width="2.5" stroke-linejoin="round" points="44.0,66.5 106.0,62.7 168.0,45.9 230.0,57.5 292.0,56.2 354.0,60.1 416.0,44.6 478.0,36.8 540.0,30.3 602.0,32.9"/><circle cx="44.0" cy="66.5" r="3.5" fill="#fff" stroke="#d93025" stroke-width="2.5"/><text x="44.0" y="57.5" font-size="10" font-weight="700" fill="#d93025" text-anchor="middle">0,5</text><circle cx="106.0" cy="62.7" r="3.5" fill="#fff" stroke="#d93025" stroke-width="2.5"/><text x="106.0" y="53.7" font-size="10" font-weight="700" fill="#d93025" text-anchor="middle">0,5</text><circle cx="168.0" cy="45.9" r="3.5" fill="#fff" stroke="#d93025" stroke-width="2.5"/><text x="168.0" y="36.9" font-size="10" font-weight="700" fill="#d93025" text-anchor="middle">0,6</text><circle cx="230.0" cy="57.5" r="3.5" fill="#fff" stroke="#d93025" stroke-width="2.5"/><text x="230.0" y="48.5" font-size="10" font-weight="700" fill="#d93025" text-anchor="middle">0,5</text><circle cx="292.0" cy="56.2" r="3.5" fill="#fff" stroke="#d93025" stroke-width="2.5"/><text x="292.0" y="47.2" font-size="10" font-weight="700" fill="#d93025" text-anchor="middle">0,5</text><circle cx="354.0" cy="60.1" r="3.5" fill="#fff" stroke="#d93025" stroke-width="2.5"/><text x="354.0" y="51.1" font-size="10" font-weight="700" fill="#d93025" text-anchor="middle">0,5</text><circle cx="416.0" cy="44.6" r="3.5" fill="#fff" stroke="#d93025" stroke-width="2.5"/><text x="416.0" y="35.6" font-size="10" font-weight="700" fill="#d93025" text-anchor="middle">0,6</text><circle cx="478.0" cy="36.8" r="3.5" fill="#fff" stroke="#d93025" stroke-width="2.5"/><text x="478.0" y="27.8" font-size="10" font-weight="700" fill="#d93025" text-anchor="middle">0,7</text><circle cx="540.0" cy="30.3" r="3.5" fill="#fff" stroke="#d93025" stroke-width="2.5"/><text x="540.0" y="21.3" font-size="10" font-weight="700" fill="#d93025" text-anchor="middle">0,7</text><circle cx="602.0" cy="32.9" r="3.5" fill="#fff" stroke="#d93025" stroke-width="2.5"/><text x="602.0" y="23.9" font-size="10" font-weight="700" fill="#d93025" text-anchor="middle">0,7</text></svg><div class="legend"><span class="lg"><i style="background:#d93025"></i>цена клика, $</span></div></div>
+<div class="chart"><h4>Конверсия в заявку по дням, проценты</h4><svg viewBox="0 0 656 182" width="100%" style="max-width:656px"><line x1="44" y1="126.0" x2="644" y2="126.0" stroke="#e8eaed"/><text x="38" y="129.0" font-size="10" fill="#9aa0a6" text-anchor="end">0</text><line x1="44" y1="98.5" x2="644" y2="98.5" stroke="#e8eaed"/><text x="38" y="101.5" font-size="10" fill="#9aa0a6" text-anchor="end">10</text><line x1="44" y1="71.0" x2="644" y2="71.0" stroke="#e8eaed"/><text x="38" y="74.0" font-size="10" fill="#9aa0a6" text-anchor="end">21</text><line x1="44" y1="43.5" x2="644" y2="43.5" stroke="#e8eaed"/><text x="38" y="46.5" font-size="10" fill="#9aa0a6" text-anchor="end">31</text><line x1="44" y1="16.0" x2="644" y2="16.0" stroke="#e8eaed"/><text x="38" y="19.0" font-size="10" fill="#9aa0a6" text-anchor="end">41</text><text x="44" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.09</text><text x="106" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.10</text><text x="168" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.11</text><text x="230" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.14</text><text x="292" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.15</text><text x="354" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.16</text><text x="416" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.17</text><text x="478" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.18</text><text x="540" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.21</text><text x="602" y="142" font-size="10" fill="#5f6368" text-anchor="middle">12.22</text><polyline fill="none" stroke="#0f9d58" stroke-width="2.5" stroke-linejoin="round" points="44.0,76.8 106.0,30.3 168.0,34.9 230.0,77.9 292.0,98.5 354.0,75.0 416.0,72.6 478.0,104.4 540.0,84.9 602.0,103.3"/><circle cx="44.0" cy="76.8" r="3.5" fill="#fff" stroke="#0f9d58" stroke-width="2.5"/><text x="44.0" y="67.8" font-size="10" font-weight="700" fill="#0f9d58" text-anchor="middle">18,4</text><circle cx="106.0" cy="30.3" r="3.5" fill="#fff" stroke="#0f9d58" stroke-width="2.5"/><text x="106.0" y="21.3" font-size="10" font-weight="700" fill="#0f9d58" text-anchor="middle">36</text><circle cx="168.0" cy="34.9" r="3.5" fill="#fff" stroke="#0f9d58" stroke-width="2.5"/><text x="168.0" y="25.9" font-size="10" font-weight="700" fill="#0f9d58" text-anchor="middle">34</text><circle cx="230.0" cy="77.9" r="3.5" fill="#fff" stroke="#0f9d58" stroke-width="2.5"/><text x="230.0" y="68.9" font-size="10" font-weight="700" fill="#0f9d58" text-anchor="middle">18,0</text><circle cx="292.0" cy="98.5" r="3.5" fill="#fff" stroke="#0f9d58" stroke-width="2.5"/><text x="292.0" y="89.5" font-size="10" font-weight="700" fill="#0f9d58" text-anchor="middle">10,3</text><circle cx="354.0" cy="75.0" r="3.5" fill="#fff" stroke="#0f9d58" stroke-width="2.5"/><text x="354.0" y="66.0" font-size="10" font-weight="700" fill="#0f9d58" text-anchor="middle">19,1</text><circle cx="416.0" cy="72.6" r="3.5" fill="#fff" stroke="#0f9d58" stroke-width="2.5"/><text x="416.0" y="63.6" font-size="10" font-weight="700" fill="#0f9d58" text-anchor="middle">20</text><circle cx="478.0" cy="104.4" r="3.5" fill="#fff" stroke="#0f9d58" stroke-width="2.5"/><text x="478.0" y="95.4" font-size="10" font-weight="700" fill="#0f9d58" text-anchor="middle">8,1</text><circle cx="540.0" cy="84.9" r="3.5" fill="#fff" stroke="#0f9d58" stroke-width="2.5"/><text x="540.0" y="75.9" font-size="10" font-weight="700" fill="#0f9d58" text-anchor="middle">15,4</text><circle cx="602.0" cy="103.3" r="3.5" fill="#fff" stroke="#0f9d58" stroke-width="2.5"/><text x="602.0" y="94.3" font-size="10" font-weight="700" fill="#0f9d58" text-anchor="middle">8,5</text></svg><div class="legend"><span class="lg"><i style="background:#0f9d58"></i>конверсия в заявку, %</span></div></div>
+<p class="note">Удар с двух сторон: клик подорожал с 0,46 до 0,74 $, а конверсия упала
+с 35,8 % до 8,5 %. Людей в аукционе стало меньше, а те, кто приходит, уже не записываются —
+перед праздниками сервис ищут, но откладывают на январь.</p>
+</div><div class="page">
+<div class="sec"><h2>Кампании: где деньги работают, а где нет</h2></div>
+<table>
+<tr><th>Кампания</th><th>Расход<br>за 7 дней</th><th>Заявки</th><th>За заявку</th>
+    <th>Доля<br>показов</th><th>Теряем<br>по рейтингу</th><th>Теряем<br>по бюджету</th></tr>
+<tr class="good"><td>СТО — По маркам</td><td>90,83 $</td><td>24,0</td><td>3,79 $</td>
+    <td>71 %</td><td>29 %</td><td>0 %</td></tr>
+<tr class="poor"><td>СТО — Общая</td><td>50,24 $</td><td>7,0</td><td>7,18 $</td>
+    <td>33 %</td><td>62 %</td><td>5 %</td></tr>
+<tr><td>Замена ГРМ</td><td>0,00 $</td><td>0,0</td><td>—</td><td>0 %</td><td>0 %</td><td>0 %</td></tr>
+</table>
+<p class="note"><b>«Общая» даёт заявку почти вдвое дороже «По маркам»</b> — 7,18 $ против 3,79 $.
+Она ловит широкие запросы вроде «сто минск», где с нами конкурируют все сервисы города, и
+проигрывает 62 % аукционов по рейтингу.</p>
+<p class="warn"><b>Но просто перекинуть бюджет нельзя.</b> «По маркам» теряет показы не из-за
+денег (потери по бюджету 0 %), а из-за рейтинга. Дать ей больше денег — она их не потратит.
+Чтобы она забрала больше аукционов, надо поднимать цель за заявку, а это уже решение по цене,
+которое принимаете вы.</p>
+
+<div class="sec"><h2>Почему «Замена ГРМ» молчит</h2></div>
+<div class="shema">
+<div class="step"><div class="n o">1</div><div class="t"><b>Кампания в обучении</b>
+<span>Google выставил статус LEARNING. Стратегия «Максимум конверсий» пока не знает,
+кому показывать, и осторожничает первые дни.</span></div></div>
+<div class="step"><div class="n o">2</div><div class="t"><b>Спроса в радиусе почти нет</b>
+<span>Мы показываемся в 8 км вокруг Подлесной. «Замену ГРМ» в Минске ищут порядка 140 раз
+в месяц на весь город — в нашем куске это единицы запросов в день.</span></div></div>
+<div class="step"><div class="n g">3</div><div class="t"><b>С настройками всё в порядке</b>
+<span>19 ключей из 22 годны к показу, объявление одобрено, ссылки работают.
+Три ключа помечены «редко ищут» — это «замена грм уручье» и похожие.</span></div></div>
+</div>
+<p class="note">Денег она не ест — расход ноль. Пусть стоит и ловит редкие запросы: одна замена
+ГРМ окупает её с запасом. Но потока заявок оттуда ждать не стоит, и это надо понимать сразу.</p>
+</div><div class="page">
+<div class="sec"><h2>Находка: вечер дешевле утра вдвое</h2></div>
+<div class="chart"><h4>Цена заявки по часам, доллары · 30 дней</h4><svg viewBox="0 0 616 182" width="100%" style="max-width:616px"><line x1="46" y1="134.0" x2="608" y2="134.0" stroke="#e8eaed"/><text x="40" y="137.0" font-size="10" fill="#9aa0a6" text-anchor="end">0,00</text><line x1="46" y1="104.0" x2="608" y2="104.0" stroke="#e8eaed"/><text x="40" y="107.0" font-size="10" fill="#9aa0a6" text-anchor="end">0,78</text><line x1="46" y1="74.0" x2="608" y2="74.0" stroke="#e8eaed"/><text x="40" y="77.0" font-size="10" fill="#9aa0a6" text-anchor="end">1,56</text><line x1="46" y1="44.0" x2="608" y2="44.0" stroke="#e8eaed"/><text x="40" y="47.0" font-size="10" fill="#9aa0a6" text-anchor="end">2,35</text><line x1="46" y1="14.0" x2="608" y2="14.0" stroke="#e8eaed"/><text x="40" y="17.0" font-size="10" fill="#9aa0a6" text-anchor="end">3,13</text><rect x="46" y="42.4" width="44" height="91.6" rx="3" fill="#1a73e8"/><text x="68" y="37.4" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">2,39</text><text x="68" y="149" font-size="10" fill="#5f6368" text-anchor="middle">09</text><rect x="102" y="14.0" width="44" height="120.0" rx="3" fill="#d93025"/><text x="124" y="9.0" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">3,13</text><text x="124" y="149" font-size="10" fill="#5f6368" text-anchor="middle">10</text><rect x="158" y="22.1" width="44" height="111.9" rx="3" fill="#d93025"/><text x="180" y="17.1" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">2,92</text><text x="180" y="149" font-size="10" fill="#5f6368" text-anchor="middle">11</text><rect x="214" y="27.8" width="44" height="106.2" rx="3" fill="#1a73e8"/><text x="236" y="22.8" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">2,77</text><text x="236" y="149" font-size="10" fill="#5f6368" text-anchor="middle">12</text><rect x="270" y="52.0" width="44" height="82.0" rx="3" fill="#0f9d58"/><text x="292" y="47.0" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">2,14</text><text x="292" y="149" font-size="10" fill="#5f6368" text-anchor="middle">13</text><rect x="326" y="28.6" width="44" height="105.4" rx="3" fill="#1a73e8"/><text x="348" y="23.6" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">2,75</text><text x="348" y="149" font-size="10" fill="#5f6368" text-anchor="middle">14</text><rect x="382" y="45.8" width="44" height="88.2" rx="3" fill="#1a73e8"/><text x="404" y="40.8" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">2,30</text><text x="404" y="149" font-size="10" fill="#5f6368" text-anchor="middle">15</text><rect x="438" y="39.7" width="44" height="94.3" rx="3" fill="#1a73e8"/><text x="460" y="34.7" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">2,46</text><text x="460" y="149" font-size="10" fill="#5f6368" text-anchor="middle">16</text><rect x="494" y="66.5" width="44" height="67.5" rx="3" fill="#0f9d58"/><text x="516" y="61.5" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">1,76</text><text x="516" y="149" font-size="10" fill="#5f6368" text-anchor="middle">17</text><rect x="550" y="68.1" width="44" height="65.9" rx="3" fill="#0f9d58"/><text x="572" y="63.1" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">1,72</text><text x="572" y="149" font-size="10" fill="#5f6368" text-anchor="middle">18</text></svg></div>
+<div class="chart"><h4>Сколько кликов приходится на каждый час · 30 дней</h4><svg viewBox="0 0 616 172" width="100%" style="max-width:616px"><line x1="46" y1="124.0" x2="608" y2="124.0" stroke="#e8eaed"/><text x="40" y="127.0" font-size="10" fill="#9aa0a6" text-anchor="end">0</text><line x1="46" y1="96.5" x2="608" y2="96.5" stroke="#e8eaed"/><text x="40" y="99.5" font-size="10" fill="#9aa0a6" text-anchor="end">55</text><line x1="46" y1="69.0" x2="608" y2="69.0" stroke="#e8eaed"/><text x="40" y="72.0" font-size="10" fill="#9aa0a6" text-anchor="end">110</text><line x1="46" y1="41.5" x2="608" y2="41.5" stroke="#e8eaed"/><text x="40" y="44.5" font-size="10" fill="#9aa0a6" text-anchor="end">166</text><line x1="46" y1="14.0" x2="608" y2="14.0" stroke="#e8eaed"/><text x="40" y="17.0" font-size="10" fill="#9aa0a6" text-anchor="end">221</text><rect x="46" y="41.4" width="44" height="82.6" rx="3" fill="#9aa0a6"/><text x="68" y="36.4" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">166</text><text x="68" y="139" font-size="10" fill="#5f6368" text-anchor="middle">09</text><rect x="102" y="15.5" width="44" height="108.5" rx="3" fill="#9aa0a6"/><text x="124" y="10.5" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">218</text><text x="124" y="139" font-size="10" fill="#5f6368" text-anchor="middle">10</text><rect x="158" y="14.0" width="44" height="110.0" rx="3" fill="#9aa0a6"/><text x="180" y="9.0" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">221</text><text x="180" y="139" font-size="10" fill="#5f6368" text-anchor="middle">11</text><rect x="214" y="25.0" width="44" height="99.0" rx="3" fill="#9aa0a6"/><text x="236" y="20.0" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">199</text><text x="236" y="139" font-size="10" fill="#5f6368" text-anchor="middle">12</text><rect x="270" y="43.4" width="44" height="80.6" rx="3" fill="#9aa0a6"/><text x="292" y="38.4" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">162</text><text x="292" y="139" font-size="10" fill="#5f6368" text-anchor="middle">13</text><rect x="326" y="61.8" width="44" height="62.2" rx="3" fill="#9aa0a6"/><text x="348" y="56.8" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">125</text><text x="348" y="139" font-size="10" fill="#5f6368" text-anchor="middle">14</text><rect x="382" y="66.3" width="44" height="57.7" rx="3" fill="#9aa0a6"/><text x="404" y="61.3" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">116</text><text x="404" y="139" font-size="10" fill="#5f6368" text-anchor="middle">15</text><rect x="438" y="93.1" width="44" height="30.9" rx="3" fill="#9aa0a6"/><text x="460" y="88.1" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">62</text><text x="460" y="139" font-size="10" fill="#5f6368" text-anchor="middle">16</text><rect x="494" y="103.6" width="44" height="20.4" rx="3" fill="#9aa0a6"/><text x="516" y="98.6" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">41</text><text x="516" y="139" font-size="10" fill="#5f6368" text-anchor="middle">17</text><rect x="550" y="101.1" width="44" height="22.9" rx="3" fill="#9aa0a6"/><text x="572" y="96.1" font-size="11" font-weight="700" fill="#202124" text-anchor="middle">46</text><text x="572" y="139" font-size="10" fill="#5f6368" text-anchor="middle">18</text></svg></div>
+
+<p class="lead">В 17:00 и 18:00 заявка стоит 1,76 и 1,72 $. В 10:00 — 3,13 $.
+Разница почти вдвое.</p>
+<p class="note">Но смотрите на второй график: на 17–18 часов приходится 41 и 46 кликов, а на
+10–11 часов — 218 и 221. <b>Бюджет выгорает до обеда и до самых дешёвых часов не доживает.</b>
+Днём мы покупаем дорогие заявки, а вечером, когда они дешёвые, деньги уже кончились.</p>
+<p class="note"><b>Что уже сделано.</b> Вчера мы закрыли показы с 10:00 до 12:00 — это были
+самые дорогие часы. Сегодня видно, что работает: деньги дожили до 13:00, и расход идёт ровнее.
+Нужно ещё несколько дней, чтобы сказать наверняка.</p>
+
+<div class="sec"><h2>Компьютеры съедают деньги впустую</h2></div>
+<table>
+<tr><th>Устройство</th><th>Клики</th><th>Расход</th><th>Заявки</th><th>Конверсия</th><th>За заявку</th></tr>
+<tr class="good"><td>Телефоны</td><td>1 280</td><td>695,61 $</td><td>278,0</td><td>21,7 %</td><td>2,50 $</td></tr>
+<tr class="poor"><td>Компьютеры</td><td>73</td><td>19,15 $</td><td>2,0</td><td>2,7 %</td><td>9,57 $</td></tr>
+<tr><td>Планшеты</td><td>3</td><td>0,86 $</td><td>0,0</td><td>0 %</td><td>—</td></tr>
+</table>
+<p class="note">С компьютера заявка выходит в <b>9,57 $ против 2,50 $ с телефона</b> — почти
+вчетверо дороже. Денег там немного (19 $ за месяц, около 0,64 $ в день), но они уходят почти
+впустую: 73 клика дали две заявки.</p>
+<p class="warn">Оговорка: 73 клика — маленькая выборка, по ней нельзя судить уверенно.
+Но направление видно, и за месяц картина не менялась.</p>
+</div><div class="page">
+<div class="sec"><h2>Путь клиента: где теряем</h2></div>
+<div class="voronka">
+<div class="vstep"><span>Увидели объявление за 30 дней</span><b>11 586 показов</b></div>
+<div class="vstep"><span>Нажали и пришли на сайт</span><b>1 356 кликов · 11,7 %</b></div>
+<div class="vstep"><span>Позвонили или написали</span><b>280 обращений · 20,6 %</b></div>
+<div class="vstep drop"><span>Записались на сервис</span><b>данных нет</b></div>
+</div>
+<p class="warn"><b>Последний шаг мы не видим.</b> Google считает заявкой нажатие на номер
+телефона, переход в Viber или Telegram, отправку формы. Сколько из этих людей реально доехали
+до сервиса и заплатили — знаете только вы. Если из 280 обращений записались, скажем, 50 —
+стоимость реального клиента совсем другая, и считать надо от неё.</p>
+
+<div class="sec"><h2>Что делать дальше</h2></div>
+<div class="shema">
+<div class="step"><div class="n g">1</div><div class="t"><b>Ничего резкого до января</b>
+<span>Спад подтверждён двумя городами. Ломать настройки, которые работали весь месяц,
+на падающем спросе — верный способ потерять и то, что осталось. Доживаем до 9–10 января.</span></div></div>
+<div class="step"><div class="n">2</div><div class="t"><b>Смотрим, как отработало закрытие 10–12 часов</b>
+<span>Сегодня первый полный день с новым расписанием. Нужно 3–4 дня, чтобы сравнить цену
+заявки с прошлой неделей.</span></div></div>
+<div class="step"><div class="n">3</div><div class="t"><b>Предлагаю снизить ставки на компьютеры</b>
+<span>Заявка там 9,57 $ против 2,50 $ с телефона. Высвободится немного, около 0,64 $ в день,
+но эти деньги уйдут в мобильный трафик, который работает. <b>Жду вашего слова — сам не трогаю.</b></span></div></div>
+<div class="step"><div class="n o">4</div><div class="t"><b>Январь: вернуть развал-схождение и фары</b>
+<span>Обе под техосмотр, перед Новым годом их не ищут. В январе спрос вернётся:
+развал давал заявку по 2,24 $, фары по 1,69 $.</span></div></div>
+<div class="step"><div class="n o">5</div><div class="t"><b>SEO: 27 страниц лежат мёртвым грузом</b>
+<span>Весь поисковый трафик заходит только на главную. Страницы услуг и марок не приводят из
+поиска ни одного человека, хотя написаны полностью. Разбираться надо в Вебмастере.</span></div></div>
+<div class="step"><div class="n r">6</div><div class="t"><b>Следите за балансом</b>
+<span>Деньги на аккаунте скоро закончатся. Если открутка встанет, обучение кампаний
+собьётся и восстанавливаться будем неделю.</span></div></div>
+</div>
+<div class="ftr">Собрано 23 декабря 2026, 13:42 МСК · Google Ads API и Яндекс.Метрика ·
+в аккаунте без вашего согласия ничего не менялось</div>
+</div></body></html>
