@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>ДАСТО — SEO до и после статей</title><style>
+:root{
+  --paper:#E8EAED;--card:#F7F8F9;--ink:#0D1014;--muted:#59606A;--line:#CDD2D8;
+  --accent:#5BC46A;--accent-deep:#2F9A48;--accent-soft:#E1F4DF;
+  --dark:#0D1014;--dark-muted:#98A0AA;
+  --bad:#D8442F;--bad-soft:#FBE4E0;--warn:#C97A16;--warn-soft:#FBF0DC;
+  --blue:#1A73E8;--blue-soft:#E8F0FE;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--f-body);font-size:13px;line-height:1.5}
+.page{width:210mm;height:297mm;overflow:hidden;padding:13mm 12mm;margin:0 auto;background:#fff;page-break-after:always;position:relative}
+.page:last-child{page-break-after:auto}
+h1,h2{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.06;margin:0}
+h1{font-size:26px;font-weight:800}
+h2{font-size:17px;font-weight:800;margin:0 0 8px}
+p{margin:0 0 8px}
+.label{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);font-weight:300;font-size:13px}
+.mono{font-family:var(--f-mono)}
+.hero{background:var(--dark);color:#fff;margin:-13mm -12mm 7mm;padding:11mm 12mm 9mm}
+.hero .lead{color:var(--dark-muted);margin-top:7px;max-width:155mm}
+.hero .label{color:var(--dark-muted)}
+.sec{margin-bottom:6mm}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:5px}
+th{text-align:left;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 6px 5px 0;border-bottom:1px solid var(--line);font-weight:400}
+td{padding:6px 6px 6px 0;border-bottom:1px solid #E4E7EA;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{font-family:var(--f-mono);font-size:10px;color:var(--muted);white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-mono);font-size:10.5px}
+th.r,td.r{text-align:right}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--accent-soft);color:var(--accent-deep)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.blue{background:var(--blue-soft);color:var(--blue)}
+.note{border-left:3px solid var(--accent-deep);padding:8px 0 8px 12px;background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:0 9px 9px 0;margin:7px 0}
+.note.bad{border-left-color:var(--bad);background:linear-gradient(90deg,var(--bad-soft),transparent 70%)}
+.note.warn{border-left-color:var(--warn);background:linear-gradient(90deg,var(--warn-soft),transparent 70%)}
+.note.blue{border-left-color:var(--blue);background:linear-gradient(90deg,var(--blue-soft),transparent 70%)}
+.note b{font-size:13px}
+.ftr{position:absolute;bottom:6mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:8px;color:var(--muted);border-top:1px solid var(--line);padding-top:4px}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page{margin:0}}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:7px 0}
+.kpi .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.kpi .v{font-family:var(--f-display);font-size:22px;font-weight:800;line-height:1;margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:9.5px;color:var(--muted);margin-top:4px;font-family:var(--f-mono)}
+.bars{display:grid;gap:4px;margin-top:6px}
+.bar{display:grid;grid-template-columns:52px 1fr 92px;gap:8px;align-items:center;font-size:10.5px}
+.bar .d{font-family:var(--f-mono);color:var(--muted)}
+.bar .w{background:var(--paper);border-radius:4px;overflow:hidden;height:16px}
+.bar .t{height:16px;border-radius:4px;background:var(--accent)}
+.bar .t.hi{background:var(--accent-deep)}
+.bar .t.lo{background:#B9C0C8}
+.bar .v{font-family:var(--f-mono);font-size:10px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.var{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:7px;background:var(--card)}
+.var.pick{border-color:var(--accent-deep);border-width:2px;background:#fff}
+.var .h{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.var .num{font-family:var(--f-display);font-size:19px;font-weight:800;color:var(--accent-deep);line-height:1}
+.var .t{font-family:var(--f-display);font-size:14px;font-weight:800}
+.var p{font-size:11.5px;margin:0 0 5px}
+.var .meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+small{font-size:10.5px;color:var(--muted)}
+</style></head><body><div class="page"><div class="hero"><h1>SEO: до и после статей</h1><p>dasto.by · данные Google Search Console на 28 декабря 2026</p></div><div class="sec"><h2>Главное</h2><p class="lead">Сдвинулось, и сильно. Показов в поиске стало в два с половиной раза больше, средняя позиция поднялась с 12,4 до 10,9. Но кликов добавилось всего на четверть — потому что новые показы пришли от статей, а статьи почти не кликают.</p><div class="kpi"><div><div class="big">489</div><div>Показов в день</div><div class="note">было 195 · +151 %</div></div><div><div class="big">4,5</div><div>Кликов в день</div><div class="note">было 3,5 · +27 %</div></div><div><div class="big">10,9</div><div>Средняя позиция</div><div class="note">было 12,4</div></div><div><div class="big">0,9 %</div><div>CTR</div><div class="note">было 1,8 %</div></div></div><p class="note">Периоды: «было» — 5 октября – 28 ноября (55 дней, 195 кликов, 10,7 тыс показов). «Стало» — 29 ноября – 26 декабря (28 дней, 126 кликов, 13,7 тыс показов). Чтобы сравнивать разные по длине отрезки, всё приведено к одному дню.</p></div><div class="sec"><h2>Что именно изменилось</h2><p>В индексе появился раздел <span class="pill">/blog/</span> — девять страниц. Все их показы до единого пришлись на последние 28 дней: за три месяца и за месяц у них одни и те же цифры. Google сканировал их с 21 по 26 декабря.</p></div></div><div class="page"><div class="sec"><h2>Статьи в поиске</h2><table><tr><th>Статья</th><th>клики</th><th>показы</th><th>CTR</th><th>позиция</th></tr><tr><td>машину ведёт в сторону</td><td class="mono">2</td><td class="mono">238</td><td class="mono">0,8 %</td><td class="mono"><b>6,2</b></td></tr><tr><td>стук в подвеске</td><td class="mono">1</td><td class="mono">266</td><td class="mono">0,4 %</td><td class="mono"><b>5,3</b></td></tr><tr><td>когда менять колодки</td><td class="mono">1</td><td class="mono">166</td><td class="mono">0,6 %</td><td class="mono"><b>6,2</b></td></tr><tr><td>скрипят тормоза</td><td class="mono">0</td><td class="mono">275</td><td class="mono">0 %</td><td class="mono"><b>6,3</b></td></tr><tr><td>когда делать развал</td><td class="mono">0</td><td class="mono">193</td><td class="mono">0 %</td><td class="mono"><b>6,2</b></td></tr><tr><td>проточка или замена дисков</td><td class="mono">0</td><td class="mono">21</td><td class="mono">0 %</td><td class="mono"><b>11,5</b></td></tr><tr><td>как часто менять масло</td><td class="mono">0</td><td class="mono">9</td><td class="mono">0 %</td><td class="mono"><b>5,7</b></td></tr><tr><td>зачем регулировать фары</td><td class="mono">0</td><td class="mono">7</td><td class="mono">0 %</td><td class="mono"><b>7,4</b></td></tr><tr><td><b>Всего</b></td><td class="mono"><b>4</b></td><td class="mono"><b>1 175</b></td><td class="mono"><b>0,3 %</b></td><td class="mono"><b>6,3</b></td></tr></table><div class="warn"><b>Вот главное по статьям.</b> Они вышли в топ‑шестёрку — это первая страница выдачи, позиции 5–7. Для страниц, которым меньше месяца, это очень быстро. Но на 1 175 показов — всего 4 клика. Две статьи с самыми большими показами не дали ни одного.</div><p>Причина простая: запросы вроде «скрипят тормоза» или «стук в подвеске» человек задаёт, чтобы понять, что с машиной — и часто получает ответ прямо в выдаче, не заходя на сайт. Это не поломка, так работают информационные запросы.</p></div><div class="sec"><h2>Страницы услуг: кликов в день</h2><table><tr><th>Страница</th><th>было</th><th>стало</th><th>сдвиг</th></tr><tr><td>Главная</td><td class="mono">1,45</td><td class="mono">1,43</td><td class="mono" >ровно</td></tr><tr><td>Регулировка фар</td><td class="mono">0,13</td><td class="mono">0,43</td><td class="mono" style="color:#1a7f37;font-weight:700">втрое</td></tr><tr><td>Замена колодок</td><td class="mono">0,31</td><td class="mono">0,50</td><td class="mono" style="color:#1a7f37;font-weight:700">+61 %</td></tr><tr><td>Ремонт глушителей</td><td class="mono">0,22</td><td class="mono">0,39</td><td class="mono" style="color:#1a7f37;font-weight:700">+77 %</td></tr><tr><td>Проточка дисков</td><td class="mono">0,44</td><td class="mono">0,29</td><td class="mono" style="color:#b42318;font-weight:700">−34 %</td></tr><tr><td>Дубль www</td><td class="mono">0,56</td><td class="mono">0,29</td><td class="mono" style="color:#1a7f37;font-weight:700">−48 %</td></tr></table><p>Три страницы услуг заметно выросли, и сильнее всех — регулировка фар, втрое. Дубль www гаснет сам по себе, и это хорошо: он забирал клики у основного адреса. Проточка дисков просела — сезонное, зимой её ищут меньше.</p></div></div><div class="page"><div class="sec"><h2>Что из этого следует</h2><p class="lead">Статьи сработали на видимость, но пока не на посещаемость. Две вещи мешают превратить показы в людей на сайте.</p><p><b>Первое — заголовки статей в выдаче.</b> При позиции 5–7 и CTR 0,3 % проблема не в месте, а в том, что человек читает строчку и не жмёт. Норма на шестом месте — около 3 %, у нас в десять раз меньше.</p><p><b>Второе — сами запросы.</b> Статьи написаны под вопросы «почему скрипит» и «когда менять». Такой человек ещё не ищет сервис — он разбирается. Привести его можно, но заявку он оставит не сразу.</p><p>Поэтому сравнивать статьи с рекламой по заявкам нельзя: это разные люди на разных стадиях. По статьям мерим позиции и переходы, по рекламе — звонки.</p></div><div class="sec"><h2>Цифры, из которых всё считалось</h2><table><tr><th>Период</th><th>дней</th><th>клики</th><th>показы</th><th>CTR</th></tr><tr><td>5 окт – 26 дек (всё)</td><td class="mono">83</td><td class="mono">321</td><td class="mono">24 400</td><td class="mono">1,3 %</td></tr><tr><td>29 ноя – 26 дек</td><td class="mono">28</td><td class="mono">126</td><td class="mono">13 700</td><td class="mono">0,9 %</td></tr><tr><td>5 окт – 28 ноя (разница)</td><td class="mono">55</td><td class="mono">195</td><td class="mono">10 700</td><td class="mono">1,8 %</td></tr></table><p class="note">Ранний период получен вычитанием: Search Console не отдаёт произвольные даты через ссылку, поэтому взяты два его готовых отрезка и один вычтен из другого. Среднюю позицию так вычесть нельзя, поэтому для неё сравниваются средняя за всё время (12,4) и за последние 28 дней (10,9).</p></div><div class="ftr">ДАСТО · СТО в Уручье · отчёт по Google Search Console · 28 декабря 2026</div></div></body></html>
