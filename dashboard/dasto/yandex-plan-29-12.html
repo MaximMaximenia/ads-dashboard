@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточка ДАСТО в Яндексе — план правок</title>
+<style>
+:root{
+  --paper:#E8EAED;--card:#F7F8F9;--ink:#0D1014;--muted:#59606A;--line:#CDD2D8;
+  --accent:#5BC46A;--accent-deep:#2F9A48;--accent-soft:#E1F4DF;
+  --dark:#0D1014;--dark-muted:#98A0AA;
+  --bad:#D8442F;--bad-soft:#FBE4E0;--warn:#C97A16;--warn-soft:#FBF0DC;
+  --blue:#1A73E8;--blue-soft:#E8F0FE;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--f-body);font-size:13px;line-height:1.5}
+.page{width:210mm;height:297mm;overflow:hidden;padding:13mm 12mm;margin:0 auto;background:#fff;page-break-after:always;position:relative}
+.page:last-child{page-break-after:auto}
+h1,h2{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.06;margin:0}
+h1{font-size:26px;font-weight:800}
+h2{font-size:17px;font-weight:800;margin:0 0 8px}
+p{margin:0 0 8px}
+.label{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);font-weight:300;font-size:13px}
+.mono{font-family:var(--f-mono)}
+.hero{background:var(--dark);color:#fff;margin:-13mm -12mm 7mm;padding:11mm 12mm 9mm}
+.hero .lead{color:var(--dark-muted);margin-top:7px;max-width:155mm}
+.hero .label{color:var(--dark-muted)}
+.sec{margin-bottom:6mm}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:5px}
+th{text-align:left;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 6px 5px 0;border-bottom:1px solid var(--line);font-weight:400}
+td{padding:6px 6px 6px 0;border-bottom:1px solid #E4E7EA;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{font-family:var(--f-mono);font-size:10px;color:var(--muted);white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-mono);font-size:10.5px}
+th.r,td.r{text-align:right}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--accent-soft);color:var(--accent-deep)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.blue{background:var(--blue-soft);color:var(--blue)}
+.note{border-left:3px solid var(--accent-deep);padding:8px 0 8px 12px;background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:0 9px 9px 0;margin:7px 0}
+.note.bad{border-left-color:var(--bad);background:linear-gradient(90deg,var(--bad-soft),transparent 70%)}
+.note.warn{border-left-color:var(--warn);background:linear-gradient(90deg,var(--warn-soft),transparent 70%)}
+.note.blue{border-left-color:var(--blue);background:linear-gradient(90deg,var(--blue-soft),transparent 70%)}
+.note b{font-size:13px}
+.ftr{position:absolute;bottom:6mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:8px;color:var(--muted);border-top:1px solid var(--line);padding-top:4px}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page{margin:0}}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:7px 0}
+.kpi .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.kpi .v{font-family:var(--f-display);font-size:22px;font-weight:800;line-height:1;margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:9.5px;color:var(--muted);margin-top:4px;font-family:var(--f-mono)}
+.bars{display:grid;gap:4px;margin-top:6px}
+.bar{display:grid;grid-template-columns:52px 1fr 92px;gap:8px;align-items:center;font-size:10.5px}
+.bar .d{font-family:var(--f-mono);color:var(--muted)}
+.bar .w{background:var(--paper);border-radius:4px;overflow:hidden;height:16px}
+.bar .t{height:16px;border-radius:4px;background:var(--accent)}
+.bar .t.hi{background:var(--accent-deep)}
+.bar .t.lo{background:#B9C0C8}
+.bar .v{font-family:var(--f-mono);font-size:10px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.var{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:7px;background:var(--card)}
+.var.pick{border-color:var(--accent-deep);border-width:2px;background:#fff}
+.var .h{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.var .num{font-family:var(--f-display);font-size:19px;font-weight:800;color:var(--accent-deep);line-height:1}
+.var .t{font-family:var(--f-display);font-size:14px;font-weight:800}
+.var p{font-size:11.5px;margin:0 0 5px}
+.var .meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+small{font-size:10.5px;color:var(--muted)}
+
+/* дополнение 29.12 — план по Яндексу */
+.big{display:block;font-size:30px;font-weight:700;color:#1a4fa0;line-height:1.1;margin-bottom:4px}
+.step{margin:0 0 16px;padding:12px 14px;background:#f7f9fc;border-left:3px solid #1a4fa0;border-radius:0 6px 6px 0}
+.step h3{margin:0 0 5px;font-size:15px;color:#13203a;font-weight:700}
+.step p{margin:0;font-size:13px;color:#3d4a63;line-height:1.5}
+</style></head><body>
+<div class="page"><div class="hero">
+<h1>Карточка ДАСТО в Яндекс&nbsp;Картах</h1>
+<p class="lead">План правок на 29 декабря 2026. Ничего ещё не менял — жду вашего слова.</p>
+</div>
+<div class="kpi">
+<div class="c"><div class="v">34</div><div class="s">проложено маршрутов</div></div>
+<div class="c"><div class="v">16</div><div class="s">нажатий «Позвонить»</div></div>
+<div class="c"><div class="v">6</div><div class="s">переходов на сайт</div></div>
+<div class="c"><div class="v">4,4</div><div class="s">рейтинг, 78 отзывов</div></div>
+</div>
+<p class="note">Доступ к карточке есть — кабинет Яндекс Бизнеса под аккаунтом <span class="mono">serega228dikiy</span>, тот же, под которым лежит Директ. Правится всё: услуги, фото, отзывы, истории, публикации, акции.</p>
+<div class="warn"><strong>Канал живой.</strong> Тридцать четыре человека за период построили маршрут до Подлесной&nbsp;81 — это люди, которые физически поехали. Шестнадцать нажали «Позвонить». Карточка уже работает, просто с теми дефектами, которые ниже.</div>
+</div>
+<div class="page"><div class="sec">
+<h2>Главная проблема: цены в карточке ниже, чем на сайте</h2>
+<p>Сверил каждую услугу карточки с соответствующей страницей dasto.by. Расходятся семь из девяти, и почти везде карточка показывает дешевле.</p>
+<table><thead><tr><th>Услуга</th><th>На сайте</th><th>В карточке</th><th>Разница</th></tr></thead><tbody>
+<tr><td>Регулировка света фар</td><td>от 40 Br</td><td class="bad">35 BYN</td><td class="bad">-5</td></tr>
+<tr><td>3D развал-схождение</td><td>от 60 Br</td><td class="bad">45 BYN</td><td class="bad">-15</td></tr>
+<tr><td>Проточка тормозных дисков</td><td>от 45 Br</td><td class="bad">35 BYN</td><td class="bad">-10</td></tr>
+<tr><td>Ремонт глушителей</td><td>от 40 Br</td><td class="bad">32 BYN</td><td class="bad">-8</td></tr>
+<tr><td>Ремонт подвески</td><td>от 48 Br</td><td class="bad">32 BYN</td><td class="bad">-16</td></tr>
+<tr><td>Замена масла</td><td>от 50 Br</td><td class="bad">35 BYN</td><td class="bad">-15</td></tr>
+<tr><td>Компьютерная диагностика</td><td>от 20 Br</td><td>25 BYN</td><td>+5</td></tr>
+<tr><td>Ремонт двигателя</td><td>от 240 Br</td><td>240 BYN</td><td>совпадает</td></tr>
+<tr><td>Замена ГРМ</td><td>от 240 Br</td><td class="bad">нет</td><td class="bad">нет в карточке</td></tr>
+</tbody></table>
+<div class="warn"><strong>Почему это важнее всего остального.</strong> Человек находит вас в Картах, видит «развал-схождение 45», приезжает — а работа стоит от 60. Он не думает, что карточка устарела. Он думает, что ему накрутили на месте. Ровно об этом пишут в отзывах про наценки, и ровно это мы чиним одной правкой.</div>
+<p class="note">Только компьютерная диагностика в карточке дороже сайта — 25 против 20. Тут наоборот: теряем звонки на входе, потому что выглядим дороже, чем есть.</p>
+</div></div>
+<div class="page"><div class="sec">
+<h2>Что предлагаю сделать, по порядку</h2>
+<div class="step"><h3><span class="pill">1</span> Вернуть знак подтверждённых данных</h3><p>В кабинете висит «Знак был отозван». Это тот значок, который отличает живую карточку от собранной роботом, и Яндекс учитывает его в ранжировании. Возвращается кнопкой «Данные актуальны» после того, как приведём в порядок цены. 5 минут.</p></div>
+<div class="step"><h3><span class="pill">2</span> Свести цены с сайтом</h3><p>Главная правка. Сейчас в карточке цены ниже, чем на сайте, по семи услугам из девяти. Человек приезжает с ценой из Карт, слышит на месте другую — и это ровно то, на что жалуются в отзывах. Ставим «от» как на сайте.</p></div>
+<div class="step"><h3><span class="pill">3</span> Убрать «Все виды слесарных работ — 1 BYN»</h3><p>Эта строка стоит первой в карточке на Картах. Рубль за слесарные работы читается как развод на входе, до того как человек увидел хоть что-то хорошее.</p></div>
+<div class="step"><h3><span class="pill">4</span> Переписать описания</h3><p>Сейчас они выгружены из старого прайса капсом: «ВЫХЛОПНАЯ СИСТЕМА от 32р.». Пишем по-человечески: что делаем, сколько занимает, что считается отдельно. Тексты ниже — на ваше утверждение.</p></div>
+<div class="step"><h3><span class="pill">5</span> Добавить недостающие услуги</h3><p>Нет замены ГРМ и ремонта АКПП / DSG, хотя в особенностях карточки они перечислены. Это значит, что по этим запросам в Картах нас не находят по цене.</p></div>
+<div class="step"><h3><span class="pill">6</span> Ответить на отзыв без ответа</h3><p>Висит отзыв от 24 сентября — грубый, с переходом на личности («тюбики», «охламоны»). Такой нарушает правила Яндекса, на него можно пожаловаться. Если не снимут — ответить сухо и по делу, без спора.</p></div>
+<div class="step"><h3><span class="pill">7</span> Истории и публикации — отдельным этапом</h3><p>В карточке есть разделы «Истории», «Публикации», «События» и «Акции». Это рабочий бесплатный формат: показывать свои работы до и после. Но смысл в нём появляется только после первых шести пунктов — сначала надо убрать то, что отталкивает в первые пять секунд.</p></div>
+</div></div>
+<div class="page"><div class="sec">
+<h2>Тексты услуг на утверждение</h2>
+<p>Цены — как на сайте. Описания переписаны под то, что человек хочет знать до звонка: что именно делаем, сколько занимает, что считается отдельно. Правьте прямо в этом списке, я поставлю как скажете.</p>
+<table><thead><tr><th>Название</th><th>Цена</th><th>Описание</th></tr></thead><tbody>
+<tr><td><strong>Все виды слесарных работ</strong></td><td class="bad">УБРАТЬ</td><td>Цена 1 рубль. Строка стоит первой в карточке и читается как обман. Вместо неё — конкретные работы ниже.</td></tr>
+<tr><td><strong>Компьютерная диагностика</strong></td><td>от 20 Br</td><td>Считываем ошибки по всем блокам, показываем расшифровку на экране и объясняем, что из этого требует ремонта, а что можно отложить. Занимает около 30 минут.</td></tr>
+<tr><td><strong>Регулировка света фар</strong></td><td>от 40 Br</td><td>Настройка по ГОСТ на стенде — проходит техосмотр с первого раза. Основные фары и противотуманные считаются отдельно, скажем цену до начала работ.</td></tr>
+<tr><td><strong>3D развал-схождение</strong></td><td>от 60 Br</td><td>Стенд 3D, протокол «до и после» на руки. Одна ось — от 60 Br, полный круг — от 100 Br. Если машина ведёт в сторону, сначала бесплатно проверим подвеску.</td></tr>
+<tr><td><strong>Проточка тормозных дисков</strong></td><td>от 45 Br</td><td>Протачиваем без снятия с авто и со снятием. Уходит биение руля при торможении, диски не меняем, если их ещё можно спасти.</td></tr>
+<tr><td><strong>Ремонт подвески</strong></td><td>от 48 Br</td><td>Диагностика подвески бесплатно и по записи: поднимаем на подъёмник, показываем люфты своими глазами. Дальше — только то, что действительно стучит.</td></tr>
+<tr><td><strong>Замена масла</strong></td><td>от 50 Br</td><td>Двигатель, МКПП, АКПП и DSG. Можно со своим маслом. Перед заменой в АКПП смотрим состояние — иногда менять уже опаснее, чем оставить.</td></tr>
+<tr><td><strong>Замена ремня и цепи ГРМ</strong></td><td>от 240 Br</td><td>Ремень и цепь, с заменой помпы и роликов. Цена зависит от мотора — назовём точную по VIN до того, как машина встанет в бокс.</td></tr>
+<tr><td><strong>Ремонт глушителей</strong></td><td>от 40 Br</td><td>Сварка аргоном без замены всей системы: вваривам заплату или новую банку. Гудеть перестаёт в тот же день.</td></tr>
+<tr><td><strong>Ремонт двигателя</strong></td><td>от 240 Br</td><td>ГБЦ, ГРМ, прокладки, свечи, раскоксовка. Сначала диагностика, потом смета — вслепую не разбираем.</td></tr>
+<tr><td><strong>Система охлаждения</strong></td><td>от 56 Br</td><td>Радиатор, помпа, термостат, патрубки. Ищем, откуда уходит антифриз, под давлением.</td></tr>
+<tr><td><strong>Тормозная система</strong></td><td>от 32 Br</td><td>Колодки, диски, суппорты, шланги. Проверка тормозов бесплатно, если уже на подъёмнике.</td></tr>
+<tr><td><strong>Заправка кондиционера</strong></td><td>от 20 Br</td><td>Заправка 20 Br плюс 50 Br за каждые 100 г фреона. Сначала проверяем на утечку, иначе газ уйдёт снова.</td></tr>
+<tr><td><strong>Диагностика перед покупкой</strong></td><td>60 Br</td><td>Выездная проверка машины до сделки: тормоза, подвеска, ходовая, компьютерная диагностика, толщиномер по кузову. Отчёт на руки.</td></tr>
+<tr><td><strong>Ремонт АКПП и DSG</strong></td><td>по диагностике</td><td>ДОБАВИТЬ: в особенностях карточки эти работы указаны, а в услугах с ценой их нет. Человек, который ищет ремонт DSG, в Картах нас не находит.</td></tr>
+</tbody></table>
+<p class="note">Два пункта в списке — не тексты, а решения: убрать строку с рублём и добавить ремонт АКПП&nbsp;/&nbsp;DSG, которого в ценах нет.</p>
+</div></div>
+<div class="page"><div class="sec">
+<h2>Отзыв без ответа</h2>
+<p>Висит с 24 сентября, автор «Vyachik». Текст с переходом на личности: работников называет «тюбиками» и «охламонами», способными только «прокручивать трещотку». По существу претензии в нём нет — ни услуги, ни даты, ни машины.</p>
+<p>Правила Яндекса запрещают оскорбления, так что первый шаг — пожаловаться: такие отзывы снимают. Если не снимут, отвечать надо сухо, одной фразой, без спора и без оправданий — отвечаем мы не автору, а тем, кто это читает.</p>
+<div class="warn"><strong>Черновик ответа, если жалоба не пройдёт:</strong><br>«Жаль, что остались недовольны. По описанию не можем понять, о каком именно визите речь — ни услуги, ни даты. Напишите на +375 29 660-65-60, разберёмся по вашему заказ-наряду.»</div>
+<h2>Что останется на потом</h2>
+<p>В карточке 48 фото и отвеченных 46 отзывов из 78 — с этим работают, и неплохо. Разделы «Истории» и «Публикации» пустуют, и это бесплатный способ показывать работы, но браться за них есть смысл только после того, как цены перестанут врать. Иначе мы красиво оформим витрину, от которой человек всё равно уедет на месте.</p>
+<p class="note">Ссылка на карточку: yandex.by/maps/org/dasto/209513157692</p>
+</div></div>
+<div class="ftr">ДАСТО · Яндекс Карты · 29 декабря 2026</div>
+</body></html>
