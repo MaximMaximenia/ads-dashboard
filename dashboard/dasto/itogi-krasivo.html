@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ДАСТО — что принесла реклама</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#f7f4f0; color:#241f1c;
+  font-family:'Manrope',-apple-system,'Segoe UI',sans-serif;
+  padding:34px 20px 70px; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto}
+
+.top{text-align:center;margin:0 0 34px}
+.top .eyebrow{
+  display:inline-block;background:#e8613c;color:#fff;font-size:11px;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;padding:7px 16px;border-radius:100px;margin-bottom:16px;
+}
+.top h1{font-size:46px;font-weight:800;letter-spacing:-.025em;line-height:1.08;margin-bottom:12px}
+.top p{font-size:16px;color:#7a6f68;font-weight:500}
+
+.grid{column-count:3;column-gap:18px}
+@media(max-width:980px){.grid{column-count:2}}
+@media(max-width:640px){.grid{column-count:1}.top h1{font-size:32px}}
+
+.card{
+  break-inside:avoid; background:#fff; border-radius:20px; padding:24px;
+  margin:0 0 18px; box-shadow:0 1px 2px rgba(36,31,28,.04), 0 8px 24px rgba(36,31,28,.06);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(36,31,28,.05),0 14px 34px rgba(36,31,28,.10)}
+.card h2{font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#a8998f;margin-bottom:16px}
+.card p{font-size:14px;line-height:1.55;color:#4a413c}
+.card p + p{margin-top:9px}
+.card.tint{background:#fdf0ec}
+.card.dark{background:#241f1c;color:#fff}
+.card.dark h2{color:#9b8d85}
+.card.dark p{color:#d6cdc7}
+
+.huge{font-size:58px;font-weight:800;letter-spacing:-.04em;line-height:.95;font-variant-numeric:tabular-nums}
+.huge.orange{color:#e8613c}
+.huge.green{color:#2e8b57}
+.sub{font-size:13px;color:#8a7d75;margin-top:9px;font-weight:500;line-height:1.45}
+.card.dark .sub{color:#9b8d85}
+
+.pairs{display:flex;flex-direction:column;gap:13px}
+.pair{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  padding-bottom:12px;border-bottom:1px solid #f0eae5}
+.pair:last-child{border:0;padding-bottom:0}
+.pair .k{font-size:14px;color:#4a413c;font-weight:500}
+.pair .v{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pair .v.dim{color:#b9aba2;font-weight:600}
+.pair .v.bad{color:#d14836}
+.pair .v.ok{color:#2e8b57}
+
+.chart{position:relative;height:210px}
+.chart.tall{height:260px}
+
+.calc .row{margin:0 0 17px}
+.calc .lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.calc .lab span:first-child{font-size:13px;color:#7a6f68;font-weight:500}
+.calc .lab span:last-child{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{
+  -webkit-appearance:none;width:100%;height:5px;border-radius:10px;background:#efe8e3;outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:21px;height:21px;border-radius:50%;background:#e8613c;cursor:pointer;
+  border:3px solid #fff;box-shadow:0 2px 7px rgba(232,97,60,.45);
+}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:21px}
+.out div{background:#faf7f4;border-radius:13px;padding:14px 15px}
+.out .v{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
+.out .s{font-size:11px;color:#8a7d75;margin-top:4px;font-weight:600}
+.out .wide{grid-column:1 / -1;background:#e8613c}
+.out .wide .v{color:#fff;font-size:33px}
+.out .wide .s{color:#ffd9ce}
+
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:4px 11px;border-radius:100px;
+  background:#f3ede8;color:#7a6f68;margin:0 5px 5px 0}
+.badge.red{background:#fde8e4;color:#c2401f}
+.badge.green{background:#e4f3ea;color:#24704a}
+.foot{text-align:center;margin-top:34px;font-size:12px;color:#a8998f;font-weight:500}
+</style></head><body><div class="wrap">
+
+<div class="top">
+  <div class="eyebrow">Google Ads · 27 августа — 30 декабря 2026</div>
+  <h1>Что принесла реклама</h1>
+  <p>Четыре месяца работы автосервиса ДАСТО в цифрах</p>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <h2>Обращений</h2>
+    <div class="huge orange">668</div>
+    <div class="sub">Звонки, формы и мессенджеры за четыре месяца. В интерфейсе Google стоит 957, но 289 из них — просмотры страниц из аналитики, а не люди.</div>
+  </div>
+
+  <div class="card">
+    <h2>Динамика по месяцам</h2>
+    <div class="chart"><canvas id="c1"></canvas></div>
+    <div class="sub">Август и сентябрь слепые: цели ловили прокрутки вместо звонков. Реальный отсчёт — с октября.</div>
+  </div>
+
+  <div class="card tint">
+    <h2>Цена обращения</h2>
+    <div class="huge">3,01 $</div>
+    <div class="sub">За рабочий период с октября. Если считать вместе со слепыми месяцами — 4,66 $, но эта цифра врёт.</div>
+  </div>
+
+  <div class="card">
+    <h2>Как к вам приходят</h2>
+    <div class="chart"><canvas id="c2"></canvas></div>
+    <div class="sub">Восемь из десяти — звонок с телефона. Форму заполнили 23 раза за всё время.</div>
+  </div>
+
+  <div class="card dark">
+    <h2>Главный вывод</h2>
+    <p style="font-size:19px;font-weight:600;line-height:1.4;color:#fff">Вся реклама упирается в телефон.</p>
+    <p>86 % обращений — это нажатие на номер с мобильного. Не берут трубку — деньги сгорели. Проверять приём звонков важнее, чем крутить ставки.</p>
+  </div>
+
+  <div class="card calc">
+    <h2>Сколько это в деньгах</h2>
+    <div class="row"><div class="lab"><span>Каждое какое становится клиентом</span><span id="l1">3-е</span></div>
+      <input type="range" id="dolya" min="2" max="10" step="1" value="3"></div>
+    <div class="row"><div class="lab"><span>Средний чек</span><span id="l2">200 Br</span></div>
+      <input type="range" id="chek" min="50" max="600" step="10" value="200"></div>
+    <div class="row"><div class="lab"><span>Курс доллара</span><span id="l3">3,00</span></div>
+      <input type="range" id="kurs" min="2.5" max="3.8" step="0.01" value="3.00"></div>
+    <div class="row"><div class="lab"><span>Период</span><span id="l4">с октября</span></div>
+      <input type="range" id="period" min="0" max="1" step="1" value="1"></div>
+    <div class="out">
+      <div class="wide"><div class="v" id="o_pribyl">—</div><div class="s">рублей сверх вложенного</div></div>
+      <div><div class="v" id="o_klient">—</div><div class="s">клиентов</div></div>
+      <div><div class="v" id="o_roi">—</div><div class="s">на вложенный рубль</div></div>
+      <div><div class="v" style="color:#2e8b57" id="o_vyr">—</div><div class="s">оборот, Br</div></div>
+      <div><div class="v" style="color:#b9aba2" id="o_zat">—</div><div class="s">вложено, Br</div></div>
+    </div>
+    <div class="sub">Оборот по среднему чеку, не прибыль: запчасти и работа не вычтены.</div>
+  </div>
+
+  <div class="card">
+    <h2>Что если крутить дальше</h2>
+    <div class="chart tall"><canvas id="c3"></canvas></div>
+    <div class="sub">Прогноз на три месяца вперёд по темпу октября–декабря, если ничего не менять. Двигайте ползунки выше — пересчитается.</div>
+  </div>
+
+  <div class="card">
+    <h2>Куда ушёл бюджет</h2>
+    <div class="chart tall"><canvas id="c4"></canvas></div>
+    <div class="sub">Длина — потраченные доллары, цветом отмечено, сколько обращений принесла каждая кампания.</div>
+  </div>
+
+  <div class="card tint">
+    <h2>Деньги впустую</h2>
+    <div class="huge orange">897 $</div>
+    <div class="sub">Столько съели две старые кампании — «Поиск точное на весь Минск» и «Развал сход». Шесть обращений по 145–153 $. Обе закрыты.</div>
+    <div style="margin-top:13px">
+      <span class="badge red">почти треть бюджета</span>
+      <span class="badge">слепой период</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Лучшие кампании</h2>
+    <div class="pairs">
+      <div class="pair"><span class="k">Регулировка фар</span><span class="v ok">2,31 $</span></div>
+      <div class="pair"><span class="k">СТО — по маркам</span><span class="v ok">2,56 $</span></div>
+      <div class="pair"><span class="k">Развал-схождение</span><span class="v">3,29 $</span></div>
+      <div class="pair"><span class="k">СТО — общая</span><span class="v">3,46 $</span></div>
+      <div class="pair"><span class="k">Проточка дисков</span><span class="v dim">5,26 $</span></div>
+      <div class="pair"><span class="k">Ремонт подвески</span><span class="v bad">6,69 $</span></div>
+    </div>
+    <div class="sub">Цена одного обращения. Фары — лучшие, но сезонные: работают под техосмотр.</div>
+  </div>
+
+  <div class="card">
+    <h2>Телефон против компьютера</h2>
+    <div class="pairs">
+      <div class="pair"><span class="k">С телефона</span><span class="v ok">3,03 $</span></div>
+      <div class="pair"><span class="k">С компьютера</span><span class="v bad">9,55 $</span></div>
+    </div>
+    <div class="sub">С компьютеров пришло 32 обращения из 668 — и каждое втрое дороже.</div>
+  </div>
+
+  <div class="card">
+    <h2>Что дальше</h2>
+    <p><strong>До 4 января пауза</strong> — автоматика поднимет рекламу сама, руками ничего не нужно.</p>
+    <p><strong>На счету ~74 $</strong>, это два с половиной дня. Пополнить нужно в первую же неделю.</p>
+    <p><strong>Карточка в Яндекс Картах</strong> даёт 34 маршрута и 16 звонков бесплатно, но цены там разошлись с сайтом по семи услугам.</p>
+  </div>
+
+</div>
+<div class="foot">Собрано 30 декабря 2026 · данные из Google Ads API</div>
+</div>
+
+<script>
+var SHRIFT = "'Manrope', sans-serif";
+Chart.defaults.font.family = SHRIFT;
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#8a7d75';
+Chart.defaults.plugins.tooltip.backgroundColor = '#241f1c';
+Chart.defaults.plugins.tooltip.padding = 10;
+Chart.defaults.plugins.tooltip.cornerRadius = 8;
+Chart.defaults.plugins.tooltip.titleFont = {family:SHRIFT, weight:'800'};
+Chart.defaults.plugins.tooltip.bodyFont = {family:SHRIFT};
+
+var SETKA = {color:'#f0eae5', drawTicks:false};
+var BEZ   = {display:false};
+
+// 1. обращения по месяцам
+new Chart(document.getElementById('c1'), {
+  type:'bar',
+  data:{ labels:['авг','сен','окт','ноя','дек'],
+    datasets:[{ data:[0,11,170,258,229],
+      backgroundColor:['#e5ddd7','#e5ddd7','#f0a68f','#e8613c','#e8613c'],
+      borderRadius:7, borderSkipped:false }]},
+  options:{ responsive:true, maintainAspectRatio:false,
+    plugins:{legend:BEZ, tooltip:{callbacks:{label:function(c){return c.parsed.y+' обращений'}}}},
+    scales:{ y:{beginAtZero:true, grid:SETKA, border:BEZ, ticks:{padding:7}},
+             x:{grid:BEZ, border:BEZ, ticks:{font:{weight:'700'}}} } }
+});
+
+// 2. способы обращения
+new Chart(document.getElementById('c2'), {
+  type:'doughnut',
+  data:{ labels:['Звонок','Телеграм','Форма','Инстаграм','Вайбер','Номер и почта'],
+    datasets:[{ data:[572,23,23,20,19,11],
+      backgroundColor:['#e8613c','#f0a68f','#f5c4b3','#c9b8ae','#ddd2ca','#eee7e2'],
+      borderWidth:3, borderColor:'#fff' }]},
+  options:{ responsive:true, maintainAspectRatio:false, cutout:'62%',
+    plugins:{ legend:{position:'right', labels:{boxWidth:9, boxHeight:9, usePointStyle:true,
+      pointStyle:'circle', padding:9, font:{size:11}}} } }
+});
+
+// 3. прогноз — рисуется из ползунков
+var PROGNOZ = new Chart(document.getElementById('c3'), {
+  type:'line',
+  data:{ labels:['окт','ноя','дек','янв','фев','мар'],
+    datasets:[
+      { label:'факт', data:[170,258,229,null,null,null], borderColor:'#e8613c',
+        backgroundColor:'rgba(232,97,60,.09)', borderWidth:3, fill:true, tension:.35,
+        pointRadius:4, pointBackgroundColor:'#e8613c', pointBorderColor:'#fff', pointBorderWidth:2 },
+      { label:'прогноз', data:[null,null,229,219,219,219], borderColor:'#c9b8ae',
+        borderWidth:3, borderDash:[6,5], fill:false, tension:.35, pointRadius:3,
+        pointBackgroundColor:'#c9b8ae', pointBorderColor:'#fff', pointBorderWidth:2 }
+    ]},
+  options:{ responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{labels:{boxWidth:22, boxHeight:2, padding:13, font:{weight:'700'}}} },
+    scales:{ y:{beginAtZero:true, grid:SETKA, border:BEZ, ticks:{padding:7}},
+             x:{grid:BEZ, border:BEZ, ticks:{font:{weight:'700'}}} } }
+});
+
+// 4. бюджет по кампаниям
+new Chart(document.getElementById('c4'), {
+  type:'bar',
+  data:{ labels:['По маркам','СТО общая','Развал сход*','Точное Минск*','Фары','Развал','Развал стар.','Подвеска'],
+    datasets:[{ data:[763.65,474.20,460.80,436.01,336.16,178.82,131.81,73.60],
+      backgroundColor:['#e8613c','#e8613c','#d14836','#d14836','#e8613c','#e8613c','#e8613c','#f0a68f'],
+      borderRadius:6, borderSkipped:false }]},
+  options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:BEZ, tooltip:{callbacks:{
+      label:function(c){ var ob=[298,137,3,3,146,54,209,11][c.dataIndex];
+        return c.parsed.x.toFixed(0)+' $  ·  '+ob+' обращений'; }}}},
+    scales:{ x:{beginAtZero:true, grid:SETKA, border:BEZ, ticks:{padding:5}},
+             y:{grid:BEZ, border:BEZ, ticks:{font:{weight:'600'}}} } }
+});
+
+// калькулятор
+var D=document.getElementById('dolya'), C=document.getElementById('chek'),
+    K=document.getElementById('kurs'), P=document.getElementById('period');
+var DANNYE={ 0:[668,3112.24], 1:[657,1977.85] };
+function f(n){ return Math.round(n).toLocaleString('ru-RU'); }
+function schet(){
+  var d=+D.value, c=+C.value, k=+K.value, p=+P.value;
+  var ob=DANNYE[p][0], usd=DANNYE[p][1];
+  var kl=ob/d, vyr=kl*c, zat=usd*k;
+  document.getElementById('l1').textContent=d+'-е';
+  document.getElementById('l2').textContent=c+' Br';
+  document.getElementById('l3').textContent=k.toFixed(2).replace('.',',');
+  document.getElementById('l4').textContent=p?'с октября':'всё время';
+  document.getElementById('o_klient').textContent=f(kl);
+  document.getElementById('o_vyr').textContent=f(vyr);
+  document.getElementById('o_zat').textContent=f(zat);
+  document.getElementById('o_pribyl').textContent=f(vyr-zat);
+  document.getElementById('o_roi').textContent=(vyr/zat).toFixed(1).replace('.',',')+' Br';
+  // прогноз: держим темп декабря
+  var bud = 229;
+  PROGNOZ.data.datasets[1].data=[null,null,229,bud,bud,bud];
+  PROGNOZ.update('none');
+}
+[D,C,K,P].forEach(function(e){ e.addEventListener('input',schet); });
+schet();
+</script></body></html>
