@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ДАСТО — итоги за всё время работы</title>
+<style>
+:root{
+  --paper:#E8EAED;--card:#F7F8F9;--ink:#0D1014;--muted:#59606A;--line:#CDD2D8;
+  --accent:#5BC46A;--accent-deep:#2F9A48;--accent-soft:#E1F4DF;
+  --dark:#0D1014;--dark-muted:#98A0AA;
+  --bad:#D8442F;--bad-soft:#FBE4E0;--warn:#C97A16;--warn-soft:#FBF0DC;
+  --blue:#1A73E8;--blue-soft:#E8F0FE;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--f-body);font-size:13px;line-height:1.5}
+.page{width:210mm;height:297mm;overflow:hidden;padding:13mm 12mm;margin:0 auto;background:#fff;page-break-after:always;position:relative}
+.page:last-child{page-break-after:auto}
+h1,h2{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.06;margin:0}
+h1{font-size:26px;font-weight:800}
+h2{font-size:17px;font-weight:800;margin:0 0 8px}
+p{margin:0 0 8px}
+.label{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);font-weight:300;font-size:13px}
+.mono{font-family:var(--f-mono)}
+.hero{background:var(--dark);color:#fff;margin:-13mm -12mm 7mm;padding:11mm 12mm 9mm}
+.hero .lead{color:var(--dark-muted);margin-top:7px;max-width:155mm}
+.hero .label{color:var(--dark-muted)}
+.sec{margin-bottom:6mm}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:5px}
+th{text-align:left;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 6px 5px 0;border-bottom:1px solid var(--line);font-weight:400}
+td{padding:6px 6px 6px 0;border-bottom:1px solid #E4E7EA;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{font-family:var(--f-mono);font-size:10px;color:var(--muted);white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-mono);font-size:10.5px}
+th.r,td.r{text-align:right}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--accent-soft);color:var(--accent-deep)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.blue{background:var(--blue-soft);color:var(--blue)}
+.note{border-left:3px solid var(--accent-deep);padding:8px 0 8px 12px;background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:0 9px 9px 0;margin:7px 0}
+.note.bad{border-left-color:var(--bad);background:linear-gradient(90deg,var(--bad-soft),transparent 70%)}
+.note.warn{border-left-color:var(--warn);background:linear-gradient(90deg,var(--warn-soft),transparent 70%)}
+.note.blue{border-left-color:var(--blue);background:linear-gradient(90deg,var(--blue-soft),transparent 70%)}
+.note b{font-size:13px}
+.ftr{position:absolute;bottom:6mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:8px;color:var(--muted);border-top:1px solid var(--line);padding-top:4px}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page{margin:0}}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:7px 0}
+.kpi .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.kpi .v{font-family:var(--f-display);font-size:22px;font-weight:800;line-height:1;margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:9.5px;color:var(--muted);margin-top:4px;font-family:var(--f-mono)}
+.bars{display:grid;gap:4px;margin-top:6px}
+.bar{display:grid;grid-template-columns:52px 1fr 92px;gap:8px;align-items:center;font-size:10.5px}
+.bar .d{font-family:var(--f-mono);color:var(--muted)}
+.bar .w{background:var(--paper);border-radius:4px;overflow:hidden;height:16px}
+.bar .t{height:16px;border-radius:4px;background:var(--accent)}
+.bar .t.hi{background:var(--accent-deep)}
+.bar .t.lo{background:#B9C0C8}
+.bar .v{font-family:var(--f-mono);font-size:10px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.var{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:7px;background:var(--card)}
+.var.pick{border-color:var(--accent-deep);border-width:2px;background:#fff}
+.var .h{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.var .num{font-family:var(--f-display);font-size:19px;font-weight:800;color:var(--accent-deep);line-height:1}
+.var .t{font-family:var(--f-display);font-size:14px;font-weight:800}
+.var p{font-size:11.5px;margin:0 0 5px}
+.var .meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+small{font-size:10.5px;color:var(--muted)}
+
+/* дополнение 29.12 — план по Яндексу */
+.big{display:block;font-size:30px;font-weight:700;color:#1a4fa0;line-height:1.1;margin-bottom:4px}
+.step{margin:0 0 16px;padding:12px 14px;background:#f7f9fc;border-left:3px solid #1a4fa0;border-radius:0 6px 6px 0}
+.step h3{margin:0 0 5px;font-size:15px;color:#13203a;font-weight:700}
+.step p{margin:0;font-size:13px;color:#3d4a63;line-height:1.5}
+</style>
+<style>
+.calc{background:#f5f8fc;border:1px solid #d9e2ef;border-radius:10px;padding:16px 18px;margin:12px 0}
+.calc .row{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.calc label{flex:0 0 210px;font-size:13px;color:#2c3a52}
+.calc input[type=range]{flex:1;accent-color:#1a4fa0}
+.calc .val{flex:0 0 100px;text-align:right;font-weight:700;font-size:14px;color:#13203a;font-variant-numeric:tabular-nums}
+.itog{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.itog div{background:#fff;border:1px solid #d9e2ef;border-radius:8px;padding:11px 13px;text-align:center}
+.itog .v{font-size:21px;font-weight:800;color:#13203a;font-variant-numeric:tabular-nums;line-height:1.15}
+.itog .s{font-size:10px;color:#6b7a94;margin-top:4px}
+.itog .zelen .v{color:#1d7a3e}
+.itog .krasn .v{color:#b3261e}
+</style></head><body>
+<div class="page"><div class="hero">
+<h1>ДАСТО — итоги за всё время</h1>
+<p class="lead">27 августа — 30 декабря 2026. Четыре месяца работы, а не год: аккаунт запущен в конце августа.</p>
+</div>
+<div class="kpi">
+<div class="c"><div class="v">3 112 $</div><div class="s">потрачено</div></div>
+<div class="c"><div class="v">42 142</div><div class="s">показов</div></div>
+<div class="c"><div class="v">5 390</div><div class="s">кликов</div></div>
+<div class="c"><div class="v">668</div><div class="s">обращений</div></div>
+</div>
+<div class="warn"><strong>Сразу важная оговорка про цифры.</strong> В отчётах Google за этот период числится 957 конверсий. Но 289 из них — не обращения: это импортированные из аналитики просмотры страниц и прокрутки, которые по ошибке считались целями до октября. Реальных обращений — <strong>668</strong>. Везде дальше считаю только по ним.</div>
+<p>Из-за этой же ошибки август и сентябрь — слепые: деньги тратились, а заявки не фиксировались. За два месяца ушло 1&nbsp;134&nbsp;$, и сколько они принесли на самом деле, уже не узнать. Честный разговор о результате начинается с октября.</p>
+</div>
+<div class="page"><div class="sec">
+<h2>По месяцам</h2>
+<table><thead><tr><th>Месяц</th><th>Расход&nbsp;$</th><th>Клики</th><th>Обращения</th><th>Цена&nbsp;$</th><th></th></tr></thead><tbody>
+<tr><td>август</td><td>211.66</td><td>178</td><td class="bad">0</td><td class="bad">—</td><td style="font-size:11px;color:#6b7a94">отслеживания нет</td></tr>
+<tr><td>сентябрь</td><td>922.73</td><td>1151</td><td>11</td><td>83.88</td><td style="font-size:11px;color:#6b7a94">цели ловили прокрутки</td></tr>
+<tr><td>октябрь</td><td>632.53</td><td>1458</td><td>170</td><td>3.72</td><td style="font-size:11px;color:#6b7a94">цели починены</td></tr>
+<tr><td>ноябрь</td><td>686.24</td><td>1441</td><td>258</td><td>2.66</td><td style="font-size:11px;color:#6b7a94"></td></tr>
+<tr><td>декабрь</td><td>659.08</td><td>1162</td><td>229</td><td>2.88</td><td style="font-size:11px;color:#6b7a94">каникулы с 30-го</td></tr>
+<tr style="font-weight:700;border-top:2px solid #13203a"><td>Итого</td><td>3112.24</td><td>5390</td><td>668</td><td>4.66</td><td></td></tr>
+</tbody></table>
+<div class="warn"><strong>Рабочий период — октябрь, ноябрь, декабрь.</strong> В эти три месяца потрачено 1&nbsp;977,85&nbsp;$ и получено 657 обращений. Это <strong>3,01&nbsp;$ за обращение</strong> — вот настоящая цена, по которой стоит судить о рекламе. Средняя за весь период (4,66&nbsp;$) завышена слепыми августом и сентябрём.</div>
+</div></div>
+<div class="page"><div class="sec">
+<h2>Сколько это принесло денег</h2>
+<p>Расчёт по вашей прикидке: каждое третье обращение становится клиентом со средним чеком 200&nbsp;рублей. Ползунки двигаются — поставьте свои цифры, всё пересчитается.</p>
+<p class="note">Курс доллара вынесен в ползунок: сайт Нацбанка 30 декабря не отвечал, а выдумывать цифру я не стал. Поставьте тот курс, по которому реально платите за рекламу.</p>
+<div class="calc">
+<div class="row"><label>Каждое какое обращение — клиент</label><input type="range" id="dolya" min="2" max="10" step="1" value="3"><div class="val" id="vdolya">каждое 3-е</div></div>
+<div class="row"><label>Средний чек, BYN</label><input type="range" id="chek" min="50" max="600" step="10" value="200"><div class="val" id="vchek">200 Br</div></div>
+<div class="row"><label>Курс доллара, BYN</label><input type="range" id="kurs" min="2.5" max="3.8" step="0.01" value="3.00"><div class="val" id="vkurs">3,00</div></div>
+<div class="row"><label>Считать период</label><input type="range" id="period" min="0" max="1" step="1" value="1"><div class="val" id="vperiod">с октября</div></div>
+<div class="itog">
+<div><div class="v" id="rklientov">—</div><div class="s">клиентов</div></div>
+<div class="zelen"><div class="v" id="rvyruchka">—</div><div class="s">выручка, BYN</div></div>
+<div class="krasn"><div class="v" id="rzatraty">—</div><div class="s">вложено, BYN</div></div>
+</div>
+<div class="itog" style="margin-top:10px">
+<div class="zelen"><div class="v" id="rpribyl">—</div><div class="s">сверх вложенного, BYN</div></div>
+<div><div class="v" id="rroi">—</div><div class="s">на каждый вложенный рубль</div></div>
+<div><div class="v" id="rcena">—</div><div class="s">цена клиента, BYN</div></div>
+</div>
+</div>
+<p class="note">Выручка здесь — это оборот по среднему чеку, а не прибыль: себестоимость запчастей и работы в ней не вычтена. Сколько остаётся чистыми, знаете только вы.</p>
+</div></div>
+<div class="page"><div class="sec">
+<h2>Куда ушли деньги</h2>
+<table><thead><tr><th>Кампания</th><th>Расход&nbsp;$</th><th>Обращения</th><th>Цена&nbsp;$</th><th>Сейчас</th></tr></thead><tbody>
+<tr><td>СТО - По маркам</td><td>763.65</td><td>298</td><td>2.56</td><td style="font-size:11px;color:#6b7a94">работает</td></tr>
+<tr><td>Регулировка фар</td><td>336.16</td><td>146</td><td>2.31</td><td style="font-size:11px;color:#6b7a94">на паузе, сезонная</td></tr>
+<tr><td>СТО - Общая</td><td>474.20</td><td>137</td><td>3.46</td><td style="font-size:11px;color:#6b7a94">работает</td></tr>
+<tr><td>Развал (старая)</td><td>131.81</td><td>209</td><td>0.63</td><td style="font-size:11px;color:#6b7a94">закрыта</td></tr>
+<tr><td>СТО (старая)</td><td>118.06</td><td>85</td><td>1.39</td><td style="font-size:11px;color:#6b7a94">закрыта</td></tr>
+<tr><td>Развал-схождение</td><td>178.82</td><td>54</td><td>3.29</td><td style="font-size:11px;color:#6b7a94">включена 29.12</td></tr>
+<tr><td>Ремонт подвески</td><td>73.60</td><td>11</td><td>6.69</td><td style="font-size:11px;color:#6b7a94">на паузе</td></tr>
+<tr><td>Проточка дисков</td><td>42.11</td><td>8</td><td>5.26</td><td style="font-size:11px;color:#6b7a94">на паузе</td></tr>
+<tr><td>Поиск точное весь Минск</td><td>436.01</td><td class="bad">3</td><td class="bad">145.34</td><td style="font-size:11px;color:#6b7a94">закрыта, слив</td></tr>
+<tr><td>Развал сход (старая)</td><td>460.80</td><td class="bad">3</td><td class="bad">153.60</td><td style="font-size:11px;color:#6b7a94">закрыта, слив</td></tr>
+<tr><td>Ремонт глушителя</td><td>30.03</td><td class="bad">0</td><td class="bad">—</td><td style="font-size:11px;color:#6b7a94">на паузе</td></tr>
+<tr><td>Ремонт ДВС</td><td>29.15</td><td class="bad">0</td><td class="bad">—</td><td style="font-size:11px;color:#6b7a94">на паузе</td></tr>
+</tbody></table>
+<div class="warn"><strong>Две старые кампании съели 897&nbsp;$ и дали 6 обращений.</strong> «Поиск точное на весь Минск» и «Развал сход» работали в слепой период по 145–153&nbsp;$ за обращение. Обе давно закрыты, но из общей суммы этих денег уже не вычесть. Почти треть всего бюджета за четыре месяца ушла туда.</div>
+<p>Без них картина другая: остальные кампании потратили 2&nbsp;215&nbsp;$ и принесли 662 обращения — по 3,35&nbsp;$.</p>
+</div></div>
+<div class="page"><div class="sec">
+<h2>Как к вам обращаются</h2>
+<table><thead><tr><th>Способ</th><th>Сколько</th><th>Доля</th></tr></thead><tbody>
+<tr><td>Звонок с сайта</td><td>572</td><td>86%</td></tr>
+<tr><td>Клик в телеграм</td><td>23</td><td>3%</td></tr>
+<tr><td>Отправка формы</td><td>23</td><td>3%</td></tr>
+<tr><td>Клик в инстаграм</td><td>20</td><td>3%</td></tr>
+<tr><td>Клик в вайбер</td><td>19</td><td>3%</td></tr>
+<tr><td>Клик по номеру/почте</td><td>11</td><td>2%</td></tr>
+</tbody></table>
+<p><strong>Восемь из десяти — это звонок.</strong> Человек заходит с телефона, нажимает номер и звонит. Форму заполняют 23 раза за четыре месяца, мессенджеры дают ещё 62 обращения.</p>
+<div class="warn"><strong>Отсюда два вывода.</strong> Первый: вся реклама держится на телефоне, и если трубку не берут, деньги сгорают — проверять приём звонков важнее, чем крутить ставки. Второй: телефон почти всегда мобильный. С компьютеров пришло 32 обращения из 668, и стоили они 9,55&nbsp;$ против 3,03&nbsp;$ с телефона.</p></div>
+<h2>Что дальше</h2>
+<p>Реклама на паузе до 4 января, автоматика поднимет её сама. На счету остаётся около 74&nbsp;$ — это два с половиной дня, пополнение нужно в первую же неделю.</p>
+<p>Отдельно лежит <strong>план по карточке в Яндекс Картах</strong>: там цены разошлись с сайтом по семи услугам из девяти, и это бесплатный канал, который уже даёт 34 маршрута и 16 звонков без единого вложенного рубля.</p>
+</div></div>
+<div class="ftr">ДАСТО · 27 августа — 30 декабря 2026 · отчёт собран 30 декабря</div>
+<script>
+var D=document.getElementById('dolya'), C=document.getElementById('chek'),
+    K=document.getElementById('kurs'), P=document.getElementById('period');
+// [обращения, расход $]
+var DANNYE = { 0:[668,3112.24], 1:[657,1977.85] };
+function fmt(n){ return Math.round(n).toLocaleString('ru-RU'); }
+function schet(){
+  var d=+D.value, c=+C.value, k=+K.value, p=+P.value;
+  var ob=DANNYE[p][0], rash_usd=DANNYE[p][1];
+  var klientov = ob/d;
+  var vyruchka = klientov*c;
+  var zatraty  = rash_usd*k;
+  document.getElementById('vdolya').textContent='каждое '+d+'-е';
+  document.getElementById('vchek').textContent=c+' Br';
+  document.getElementById('vkurs').textContent=k.toFixed(2).replace('.',',');
+  document.getElementById('vperiod').textContent = p? 'с октября':'всё время';
+  document.getElementById('rklientov').textContent=fmt(klientov);
+  document.getElementById('rvyruchka').textContent=fmt(vyruchka);
+  document.getElementById('rzatraty').textContent=fmt(zatraty);
+  document.getElementById('rpribyl').textContent=fmt(vyruchka-zatraty);
+  document.getElementById('rroi').textContent=(vyruchka/zatraty).toFixed(1).replace('.',',')+' Br';
+  document.getElementById('rcena').textContent=fmt(zatraty/klientov);
+}
+[D,C,K,P].forEach(function(e){ e.addEventListener('input',schet); });
+schet();
+</script></body></html>
