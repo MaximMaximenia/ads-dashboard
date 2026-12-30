@@ -70,12 +70,12 @@ input[type=range]::-webkit-slider-thumb{
   border:3px solid #fff;box-shadow:0 2px 7px rgba(232,97,60,.45);
 }
 .out{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:21px}
-.out div{background:#faf7f4;border-radius:13px;padding:14px 15px}
-.out .v{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
+.out > div{background:#faf7f4;border-radius:13px;padding:14px 15px}
+.out .v{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .out .s{font-size:11px;color:#8a7d75;margin-top:4px;font-weight:600}
-.out .wide{grid-column:1 / -1;background:#e8613c}
-.out .wide .v{color:#fff;font-size:33px}
-.out .wide .s{color:#ffd9ce}
+.out > .wide{grid-column:1 / -1;background:#e8613c}
+.out .wide .v{color:#fff;font-size:32px}
+.out .wide .s{color:#fff;opacity:.82}
 
 .badge{display:inline-block;font-size:11px;font-weight:700;padding:4px 11px;border-radius:100px;
   background:#f3ede8;color:#7a6f68;margin:0 5px 5px 0}
